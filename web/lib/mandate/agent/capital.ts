@@ -215,7 +215,7 @@ export const realCapital: CapitalPort = {
   institutions: async (market) => {
     try {
       try {
-        // the newest name / parent correction (migrations 044, 045) wins over the value as first loaded;
+        // the newest name / parent / role (= the unit's REMIT) correction (migrations 044, 045, 047) wins over the value as first loaded;
         // a same_as correction (047) merges an alias into its canonical body (see mergeAliases)
         return mergeAliases(await pgQuery<InstitutionRow & { same_as: string | null }>(
           `SELECT key,
@@ -226,7 +226,10 @@ export const realCapital: CapitalPort = {
                   COALESCE((SELECT c.value FROM graph_corrections c WHERE c.table_name = 'institutions'
                               AND c.row_key = i.key AND c.column_name = 'name'
                             ORDER BY c.recorded_at DESC, c.id DESC LIMIT 1), name) AS name,
-                  role, website, citations,
+                  COALESCE((SELECT c.value FROM graph_corrections c WHERE c.table_name = 'institutions'
+                              AND c.row_key = i.key AND c.column_name = 'role'
+                            ORDER BY c.recorded_at DESC, c.id DESC LIMIT 1), role) AS role,
+                  website, citations,
                   (SELECT c.value FROM graph_corrections c WHERE c.table_name = 'institutions'
                      AND c.row_key = i.key AND c.column_name = 'same_as'
                    ORDER BY c.recorded_at DESC, c.id DESC LIMIT 1) AS same_as
@@ -1086,13 +1089,14 @@ export async function findStakeholders(port: CapitalPort, input: { market: strin
   }
   const people = port.stakeholders ? await port.stakeholders([...under]) : [];
   const unitName = new Map(rows.map((r) => [r.key, r.name]));
+  const unitRemit = new Map(rows.filter((r) => r.role).map((r) => [r.key, r.role as string]));   // what the unit handles, from its official source
   const parentOf = new Map(rows.map((r) => [r.key, r.parent_key]));
   const depthOf = (k: string): number => { let d = 0; let c: string | null | undefined = k; while (c && c !== root.key && d < 12) { c = parentOf.get(c); d++; } return d; };
   let words = queryWords(input.query ?? "");
   // someone the newest reading of their chart no longer lists is simply gone: no row (a register's
   // placeholder, by contrast, is evidence of a vacant post and is shown as one)
   const current = people.filter((p) => p.holder_name || (p.citations[0] as { association?: string } | undefined)?.association !== "absent_from_newest_reading");
-  let fit = current.filter((p) => !words.length || words.some((w) => fold(`${p.role} ${unitName.get(p.institution_key) ?? ""} ${p.holder_name ?? ""}`).includes(w)));
+  let fit = current.filter((p) => !words.length || words.some((w) => fold(`${p.role} ${unitName.get(p.institution_key) ?? ""} ${unitRemit.get(p.institution_key) ?? ""} ${p.holder_name ?? ""}`).includes(w)));
   let queryNote: string | undefined;
   if (words.length && !fit.length && current.length) {
     // never an empty answer for a body that has people (24 Nov: "Kredit Haftung Förderung" on LfA
@@ -1110,6 +1114,7 @@ export async function findStakeholders(port: CapitalPort, input: { market: strin
   for (const { p, depth, rank } of ranked.slice(0, PEOPLE_LIMIT)) {
     // a post whose register names no one ("-- --", "Vacante") has no holder: say so, never print a placeholder
     out.push({ role: p.role, holder: p.holder_name, ...(p.holder_name ? {} : { holder_note: "the official source names no holder for this post (vacant or not stated)" }), unit: unitName.get(p.institution_key) ?? p.institution_key, unit_key: p.institution_key,
+      ...(unitRemit.get(p.institution_key) ? { remit: unitRemit.get(p.institution_key) } : {}),
       level: depth, seniority: ["head", "deputy", "director / unit head", "other", "staff"][rank], as_of: p.last_verified,
       // a register the bodies fill in themselves is only as current as they keep it (IndicePA: 118 of
       // 527 bodies not updated since before 2024): say so, so the brain says "verify before contacting"

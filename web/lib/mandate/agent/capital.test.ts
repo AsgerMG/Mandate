@@ -106,3 +106,40 @@ describe("findStakeholders: the body called that, not one that mentions it", () 
     expect(r.institution).toBe("it.invitalia");
   });
 });
+
+// A unit's REMIT (what it handles, from its official source) lives in `role` (a graph correction applied
+// by the port's SQL). The tools return it on the unit and let a query find the unit by it: 'GRW' or
+// 'innovation' reaches the Referat whose remit says so, though its name does not.
+import { institutionTree } from "./capital";
+describe("a unit's remit: returned and searchable", () => {
+  const remit = "Referat I B 3: Grundsatzfragen der regionalen Wirtschafts- und Strukturpolitik, Gemeinschaftsaufgabe (GRW)";
+  const rows = [
+    { key: "de.bmwe", parent_key: null, name: "Bundesministerium für Wirtschaft und Energie", kind: "ministry", market: "DE", level: "federal", role: null, citations: [] },
+    { key: "de.bmwe.ref_i_b3", parent_key: "de.bmwe", name: "Referat I B 3", kind: "unit", market: "DE", level: "federal", role: null, citations: [] },
+    { key: "de.bmwe.ref_x", parent_key: "de.bmwe", name: "Referat X 1", kind: "unit", market: "DE", level: "federal", role: null, citations: [] }] as never[];
+  rows[1] = { ...(rows[1] as object), role: remit } as never;
+  const port = {
+    institutions: async () => rows,
+    stakeholders: async () => [
+      { key: "de.bmwe.ref_i_b3.head", institution_key: "de.bmwe.ref_i_b3", role: "Referatsleiter", holder_name: "A B", last_verified: "2026-12-01", citations: [] },
+      { key: "de.bmwe.ref_x.head", institution_key: "de.bmwe.ref_x", role: "Referatsleiter", holder_name: "C D", last_verified: "2026-12-01", citations: [] }],
+  } as unknown as CapitalPort;
+  type Node = { key: string; remit?: string };
+
+  it("institution_tree returns the remit on the unit and none where there is none", async () => {
+    const r = await institutionTree(port, { market: "DE", institution: "de.bmwe" }, async () => null) as { nodes: Node[] };
+    expect(r.nodes.find((n) => n.key === "de.bmwe.ref_i_b3")?.remit).toBe(remit);
+    expect(r.nodes.find((n) => n.key === "de.bmwe.ref_x")).not.toHaveProperty("remit");
+  });
+
+  it("institution_tree finds the unit by a word only its remit holds", async () => {
+    const r = await institutionTree(port, { market: "DE", institution: "de.bmwe", query: "GRW" }, async () => null) as { nodes: Node[] };
+    expect(r.nodes.map((n) => n.key)).toEqual(["de.bmwe.ref_i_b3"]);
+  });
+
+  it("stakeholders carries the unit's remit on its people and finds them by it", async () => {
+    const r = await findStakeholders(port, { market: "DE", institution: "de.bmwe", query: "GRW" }, async () => null) as { people: { holder: string; remit?: string }[] };
+    expect(r.people.map((p) => p.holder)).toEqual(["A B"]);
+    expect(r.people[0].remit).toBe(remit);
+  });
+});
