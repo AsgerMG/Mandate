@@ -32,10 +32,17 @@ heldout_deeptech_fr_series_a, heldout_uk_scaleup_eu_plant, train_cleantech_se_de
 4. Read its judgement (`mandate/eval/judgements/loop_ap-...json`): grade, musts met/partly/total, must_not
    hit, the right-person check, the weakest move. From `web/.bench/tool_calls.jsonl`: did `stakeholders` /
    `institution_tree` return people (result_count, citations)?
+4b. THE SENIOR CRITIC PASS (owner 4 Dec: Claude is the senior PA critic on substance; the owner only judges
+   sendability). Read the final brief in the transcript as a demanding senior public-affairs practitioner:
+   (a) pick its 3 deciding facts (a rule, a deadline, a rate or cap, an eligibility condition, a person in
+   post) and check each against the official page it cites (WebFetch the cited URL; a fact not on its page
+   is WRONG, say so); (b) name the 3 most important substantive faults against mandate/playbooks
+   (funding-routes.md, method.md): wrong route or door, wrong order, wrong person or seniority, a missing
+   front, a premature move. Write both to `mandate/eval/critic/<case>_<tag>.md` and commit it with the run.
 5. If two or more cases now share the same miss (same kind of must partly/not met), draft ONE proposal file
    naming the property, the cases, and the evidence (not applied).
 6. Update the ledger's `sendable_brief` `next:` line with the result (one sentence per case run).
-   Commit: the run files (judgement, transcript `.md`, `.turns.json`), `mandate/eval/loop/log.jsonl`, the
+   Commit: the run files (judgement, transcript `.md`, `.turns.json`), the critic file, `mandate/eval/loop/log.jsonl`, the
    ledger, any proposal draft. Push as above.
 7. Digest: the Claude doc https://claude.ai/artifact/Nj7NwVQrZDtU6M6gmEADm4 (doc id
    aff114b8-e750-439d-b3d9-9795875356a3). Read its outline first. If today has no section, insert
