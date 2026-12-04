@@ -1,90 +1,432 @@
-Einwilligungserklärung
-Wir nutzen auf unserer Website den Webanalyse-Dienst „Matomo“ zur statistischen Analyse der Website-Nutzung. Dabei werden durch Technologien wie „Cookies“ oder „Browser-Fingerprinting“ auch Informationen auf den Endgeräten der Nutzer gespeichert oder es wird auf solche Informationen zugegriffen. Anschließend werden diese zur Webanalyse verarbeitet. Weitere Informationen zur Funktionsweise und der Speicherdauer finden Sie unter Cookie-Einstellungen.
-Mit der Auswahl „Webanalyse akzeptieren“ stimmen Sie der Nutzung des Webanalyse-Dienstes „Matomo“ auf der Website des Bundesministeriums für wirtschaftliche Entwicklung und Zusammenarbeit (BMZ) zu. Diese Einwilligung ist freiwillig, für die Nutzung der Website des BMZ nicht erforderlich und kann jederzeit für die Zukunft unter Cookie-Einstellungen widerrufen werden.
-Webanalyse akzeptieren
-Webanalyse ablehnen
-Weitere Einstellungen
-Startseite des Bundesministeriums für wirtschaftliche Zusammenarbeit und Entwicklung
-Leerer Warenkorb
-Schließen
-Schließen
-Warenkorb
-Inhalt dieser Seite
-Das Bundesentwicklungsministerium (BMZ)
-Im Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung arbeiten aktuell 1.160 Mitarbeiterinnen und Mitarbeiter an den beiden Dienstsitzen in Bonn und Berlin. Ein Teil der BMZ-Mitarbeitenden ist zudem weltweit für die deutsche Entwicklungspolitik an den deutschen Auslandsvertretungen oder bei internationalen Organisationen tätig.
-Stellenangebote
-Unsere aktuellen Stellenangebote finden Sie hier.
-In dieser Rubrik finden Sie Informationen über das Ministerium, seine Leitung, seine Aufgaben, Arbeitsweise und Geschichte und über die Möglichkeit, das BMZ zu besuchen oder hier zu arbeiten.
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Die Leitung des Ministeriums
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Arbeiten im BMZ
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Aufbau und Struktur
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Grundsätze und Ziele
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Geschichte des BMZ
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Arbeitsweise
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Zahlen und Fakten
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Evaluierung
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Revision
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Besucherdienst des BMZ
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Europäisches Medienfreiheitsgesetz (EMFA)
-Interner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Die Nationale Sicherheitsstrategie der Bundesregierung
-Interner Link
-Die Bundesregierung hat im Juni 2023 ihre Nationale Sicherheitsstrategie vorgestellt. Mit einer Politik der Integrierten Sicherheit⁠ will sie Deutschlands Wehrhaftigkeit gewährleisten, die Resilienz⁠ seiner Gesellschaft stärken und einen nachhaltigen Umgang mit unseren Lebensgrundlagen erreichen. Wichtige Aufgaben übernimmt dabei die deutsche Entwicklungspolitik. Das Bundesentwicklungsministerium (BMZ) war daher maßgeblich an der Erarbeitung der Strategie beteiligt.
-Die Durchführungsorganisationen der deutschen Entwicklungszusammenarbeit
-Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)Externer Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-KfW EntwicklungsbankExterner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Centrum für internationale Migration und Entwicklung (CIM)Externer Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Deutsche Investitions- und Entwicklungsgesellschaft (DEG)Externer Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Bundesanstalt für Geowissenschaften und Rohstoffe (BGR)Externer Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Physikalisch-Technische Bundesanstalt (PTB)Externer Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Engagement GlobalExterner Link
-Bildinformationen einblenden
-Bildinformationen ausblenden
-Zu den vorherigen Teasern wechseln
-Zu den nächsten Teasern wechseln
+# institution: de.bmz
+# sha256: 61816d9bc630be8b1ac10666fe43ba19461a1e22a206b708c56338ea7ca6c10b
+# url: https://www.bmz.de/resource/blob/16042/organisationsplan-bmz.pdf
+# ---
+Parlamentarische Staatssekretärin
+Dr. Bärbel Kofler
+Parlamentarische Staatssekretärin
+Dr. Bärbel Kofler Johann Saathoff
+Parlamentarischer Staatssekretär
+Johann Saathoff
+Parlamentarischer Staatssekretär
+Niels Annen
+Staatssekretär
+Niels Annen
+Staatssekretär
+Büro StaatssekretärInterne Revision
+Datenschutzbeauftragte PG EZ-Reform
+Zentralabteilung
+Dr. Marc Schattenmann
+Abteilung Z
+Zentralabteilung
+Dr. Marc Schattenmann
+Abteilung Z
+Referat Z11 
+Allgemeine 
+Personalangelegenheiten
+Referat Z10 Referat Z20
+Bau- und Liegenschafts-
+management
+Referat Z12 
+Personal Ausland, 
+Ausbildung, 
+Gesundheitsmanagement
+Referat Z13 
+Personalentwicklung, 
+Diversität, Gleichstellung
+Referat Z15 
+Haushalt**
+Referat Z14 
+Justiziariat, Datenschutz, 
+Reisestelle, 
+Personalausgaben*
+Referat Z21 
+Innerer Dienst, 
+Veranstaltungen, 
+Bürgerservice
+Referat Z22 
+Informations- und 
+Kommunikationstechnik
+Referat Z23 
+IT-Entwicklung und 
+IT-Organisation
+Referat Z25
+Vergabestelle, Klima- und 
+Umweltmanagement**
+Referat Z24 
+Sprachendienst
+Gleichstellungs-
+beauftragte
+Stab 
+Digitalisierung 
+und Staats-
+modernisierung
+Flexi-Team
+Abteilung G
+Grundsätze
+Volker Meier
+Abteilung G
+Grundsätze
+Volker Meier
+Unterabteilung G1 
+Grundsätze und 
+Verfahren der 
+bilateralen 
+Zusammenarbeit
+Unterabteilung G1 
+Grundsätze und 
+Verfahren der 
+bilateralen 
+Zusammenarbeit
+Referat G20 
+Wirksamkeit, 
+Transparenz, Evidenz
+Referat G10 
+Grundsätze der 
+bilateralen und 
+sektoralen Steuerung
+Referat G11 
+Planung und 
+Finanzmanagement der 
+bilateralen EZ
+Referat G12 
+KfW, DEG, FZ-
+Instrumente
+Referat G13 
+GIZ, TZ-Instrumente
+Referat G21 
+ Datenmanagement, 
+ODA-Daten und IATI-
+Daten
+Referat G23 
+ Ressortforschung, 
+Evaluierung, DEval und 
+IDOS
+Referat G30
+Zivilgesellschaftliche 
+Grundsatzfragen, 
+Förderung 
+zivilgesellschaftlicher 
+Organisationen
+Referat G31 
+Kirchen, politische 
+Stiftungen, 
+Zivilgesellschaftsdialog
+Referat G32 
+Bürgerschaftliches 
+Engagement, 
+Freiwilligenprogramme, 
+Engagement Global
+Referat G33 
+Länder, Kommunen
+Referat G22
+Datenlabor, KI
+Referat G14 
+Außenrevision, 
+Koordinierung 
+Compliance
+Referat G34 
+Entwicklungspolitische 
+Bildungsarbeit, 
+Gewerkschaften 
+Nachhaltige Entwicklung, 
+Klima
+Birgit Pickel
+Abteilung 1
+Nachhaltige Entwicklung, 
+Klima
+Birgit Pickel
+Abteilung 1
+Referat 100 
+Zukunft der 
+Entwicklungspolitik, 
+Armut und Ungleichheit
+Referat 110 
+Klimapolitik
+Referat 111 
+Klimafinanzierung
+Referat 112 
+Energie, 
+Stadtentwicklung, 
+Mobilität
+Referat 113
+Umwelt, Biodiversität, 
+Wald, Meere
+Referat 114 
+Gesundheitspolitik und -
+finanzierung
+Referat 115 
+Pandemieprävention, 
+sexuelle und 
+reproduktive Gesundheit 
+und Rechte
+Stab Neue globale 
+Partnerschaften 
+Referat 103
+Landwirtschaft, ländliche 
+Entwicklung
+Referat 101 
+Demokratie, Governance, 
+Medien
+Referat 102 
+Menschenrechte, 
+Gender, Kinder- und 
+Jugendrechte, 
+Grundbildung
+Referat 104 
+Ernährungssicherheit, 
+Wasser
+Bilaterale Zusammenarbeit, 
+Afrika, Asien, Lateinamerika
+Christine Toetzke
+Abteilung 3
+Bilaterale Zusammenarbeit, 
+Afrika, Asien, Lateinamerika
+Christine Toetzke
+Abteilung 3
+Referat 300 
+Grundsätze Afrika, 
+Afrikanische Union
+Globale Allianzen, 
+Europäische Union, 
+wirtschaftliche 
+Zusammenarbeit
+Dr. Katharina Stasch
+Abteilung 4
+Globale Allianzen, 
+Europäische Union, 
+wirtschaftliche 
+Zusammenarbeit
+Dr. Katharina Stasch
+Abteilung 4
+Referat 400 
+Grundsätze und 
+Steuerung multilateraler 
+Entwicklungspolitik
+Referat 301 
+Westafrika 
+Referat 302 
+Zentral- und Ostafrika
+Referat 303 
+Südliches Afrika
+Referat 311 
+Südostasien
+Referat 312 
+Südasien
+Referat 313 
+Zentralasien, Pakistan, 
+Afghanistan
+Referat 314 
+Lateinamerika, Karibik
+Referat 403 
+Vereinte Nationen
+Referat 404 
+Weltbankgruppe, IWF
+Referat 405
+Regionale 
+Entwicklungsbanken
+Referat 414
+Beschäftigung, berufliche 
+Bildung, 
+Fachkräftegewinnung
+Referat 412 
+Handelspolitik
+Referat 413 
+Globale Lieferketten, 
+Rohstoffe und 
+Kreislaufwirtschaft
+Referat 411 
+Zusammenarbeit mit der 
+Wirtschaft
+Referat 410
+ Wirtschaftliche 
+Entwicklung, öffentliche 
+Finanzen und 
+Finanzsysteme
+Referat 310 
+Grundsätze Asien, 
+Lateinamerika, Karibik
+Referat 402 
+Strategische Allianzen, 
+G7/G20, OECD/DAC, 
+Agenda 2030 
+StäV 
+EU
+Referat 200 
+ Grundsätze der 
+Zusammenarbeit MENA, 
+Mittelmeerpolitik
+Referat 202 
+Naher Osten I
+Referat 203 
+Naher Osten II
+Wiederaufbau und Stabilität, 
+MENA, Sahel, Horn von Afrika, 
+Osteuropa
+Volker Oel
+Abteilung 2
+Wiederaufbau und Stabilität, 
+MENA, Sahel, Horn von Afrika, 
+Osteuropa
+Volker Oel
+Abteilung 2
+Referat 220 
+Nationaler Sicherheitsrat, 
+Krisenfrüherkennung
+Referat 221 
+Flucht und Migration
+Referat 222 
+Krisenbewältigung, 
+Wiederaufbau, 
+Übergangshilfe
+Referat 212
+Südost- und Osteuropa, 
+Südkaukasus
+Referat 210
+Horn von Afrika
+Referat 213
+Ukraine
+Referat 223
+Friedenspolitik
+Referat 201 
+Nordafrika
+Referat 211
+Sahel
+Geheimschutz-
+beauftragter Informationssicherheits-
+beauftragter
+Nationales Krisenmanagement, Geheimschutz, 
+Informationssicherheit
+Ansprechperson für 
+Korruptionsprävention
+Personalratsvorsitzende
+Vertrauensperson der 
+schwerbehinderten 
+Menschen
+Jugend- und 
+Auszubildenden-
+vertretung
+Referat 401
+ EU-Entwicklungspolitik
+AGG-Beschwerdestelle
+Referat K1
+Presse
+ Kommunikationsstab 
+Referat K2
+Öffentlichkeitsarbeit
+Referat K3
+Reden und Texte
+Referat K4
+Digitale Kommunikation
+Referat L1
+Büro der Ministerin
+Leitungsstab
+Referat L2
+Politische Planung und 
+Strategie
+Referat L3
+Parlament und Kabinett
+Referat L4
+Protokoll und
+internationale Reisen
+Ministerin
+Reem Alabali Radovan
+Ministerin
+Reem Alabali Radovan
+Unterabteilung Z1
+Haushalt, Personal, 
+Organisation
+Unterabteilung Z1
+Haushalt, Personal, 
+Organisation
+Unterabteilung Z2
+Zentrale Dienste, IT*
+Unterabteilung Z2
+Zentrale Dienste, IT*
+Unterabteilung G2
+Daten und 
+Wirksamkeit
+Unterabteilung G2
+Daten und 
+Wirksamkeit
+Unterabteilung G3
+Zivilgesellschaft, 
+Kirchen, Länder, 
+Kommunen, 
+Stiftungen
+Unterabteilung G3
+Zivilgesellschaft, 
+Kirchen, Länder, 
+Kommunen, 
+Stiftungen
+Zukunftsfragen, 
+Armut und Ungleich-
+heit, Governance
+Unterabteilung 10
+Zukunftsfragen, 
+Armut und Ungleich-
+heit, Governance
+Unterabteilung 10 Unterabteilung 11
+Klima, Umwelt, 
+Gesundheit
+Unterabteilung 11
+Klima, Umwelt, 
+Gesundheit
+Unterabteilung 20
+MENA
+Unterabteilung 20
+MENA
+Unterabteilung 21
+Sahel, Horn von 
+Afrika, Osteuropa
+Unterabteilung 21
+Sahel, Horn von 
+Afrika, Osteuropa
+Unterabteilung 22
+Wiederaufbau, 
+Krisenprävention und 
+-bewältigung
+Unterabteilung 22
+Wiederaufbau, 
+Krisenprävention und 
+-bewältigung
+Unterabteilung 30
+Afrika
+Unterabteilung 30
+Afrika
+Unterabteilung 31
+Asien, Lateinamerika
+Unterabteilung 31
+Asien, Lateinamerika
+Unterabteilung 40
+Vereinte Nationen, 
+EU, Entwicklungs-
+banken, multilaterale 
+Allianzen
+Unterabteilung 40
+Vereinte Nationen, 
+EU, Entwicklungs-
+banken, multilaterale 
+Allianzen
+Unterabteilung 41
+Wirtschaftliche 
+Zusammenarbeit
+Unterabteilung 41
+Wirtschaftliche 
+Zusammenarbeit
+Organisationsplan
+Stand: 17. Juni 2026
+Organisation, 
+Organisationsentwicklung, 
+interne Kommunikation
+Aufgaben werden in Bonn und Berlin 
+wahrgenommen. 
+Persönliche Referentin Persönliche Referentin
+Persönliche Referentin
+* Diversitätsbeauftragter 
+** gleichzeitig Beauftragter für den 
+Haushalt (§ 9 BHO)
+* Nationaler Krisenmanagement-
+beauftragter
+**gleichzeitig Umwelt- und 
+Klimamanagementbeauftragter
