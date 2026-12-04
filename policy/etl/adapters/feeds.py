@@ -186,6 +186,7 @@ FEED_SPECS: list[FeedSpec] = [
         jurisdiction=Jurisdiction.EU,
         document_type=DocumentType.OTHER,
         filter_tech=True,
+        retired="4 Dec 2026: the EP Think Tank answers this RSS with 202 and an empty body (anti-bot, as EUR-Lex) since 23 Nov; no other EPRS feed answers (publications-eprs RSS: 'This feed does not exist'). Reopens when an EP source serves plain RSS again (ledger regina_feeds).",
     ),
     FeedSpec(
         key="berec_news",

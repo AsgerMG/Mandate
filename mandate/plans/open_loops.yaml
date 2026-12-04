@@ -49,22 +49,10 @@ loops:
     state: parked
     trigger: "Database passes 3.5 GB (owner, 19 Nov). Vectors are already half precision (336 MB + 329 MB index); out-of-scope countries would save 47 MB of 1.7 GB. The weekly health check flags it (target database_max_gb)."
   # ---- Health check breaches (GitHub issue #31, read 19 Nov) ----
-  - id: health_store_schema
-    title: "Guard store_schema red"
-    brain: both
-    state: parked
-    trigger: "Fixed 23 Nov: its DDL reader dropped columns named `key` (6 false findings; test in capital CI); graph_corrections was missing only because capital-etl runs the 19 Nov image. After deploy_services.sh: the run of Sun 29 Nov should be green."
+  - {id: health_store_schema, title: "Guard store_schema red", brain: wincent, state: done, closed: "2026-12-04", note: "green since the 24 Nov deploy (health check 4 Dec: not in breach)"}
   - {id: health_eurlex_feeds, title: "Regina's three EUR-Lex RSS feeds empty since 11 Nov (anti-bot)", brain: regina, state: done, closed: "2026-11-19", note: "retired in code (FeedSpec.retired): the same acts reach Regina through the SPARQL eurlex adapter; adapters kept for parsing what they brought in"}
-  - id: health_politico
-    title: "Politico newsletters (free, kept for Regina): five of nine failed on HTTP 429 on 22 Nov"
-    brain: regina
-    state: parked
-    trigger: "The 19 Nov fix never ran: Regina still runs the 11 Nov commit. After deploy_services.sh: the run of Sun 29 Nov, all nine ok."
-  - id: health_edpb
-    title: "EDPB news feed answers a bot-check page (503 'Sorry') six runs in a row"
-    brain: regina
-    state: parked
-    trigger: "A JavaScript-rendering fetch (headless Chrome) in the census, or an EDPB route that serves plain RSS."
+  - {id: health_politico, title: "Politico newsletters failing on HTTP 429", brain: regina, state: done, closed: "2026-12-04", note: "run 126 (29 Nov): all ok with the per-host delay and weekly rotation"}
+  - {id: health_edpb, title: "EDPB news feed answered a bot-check page", brain: regina, state: done, closed: "2026-12-04", note: "run 126 (29 Nov): ok again, no change needed"}
   - id: health_embeddings
     title: "2,290 grounding passages and 125 instruments without a vector (Voyage, allowed)"
     brain: both
@@ -120,10 +108,10 @@ loops:
     state: parked
     trigger: "After the census week. Inputs: table sizes and readers (grounding 336 MB vectors + 329 MB index, public_funding_events 319 MB, passages 178 MB, document_versions 108 MB, companies 89 MB, satr_staging 81 MB), Railway usage per service (memory is ~90% of usage; pgvector ~65%). Archive = the backup bucket (cheaper than a live volume)."
   - id: regina_new_failures
-    title: "Two Regina feeds new on 22 Nov: eprs_blog (empty document), eu_law_live (HTTP 415)"
+    title: "Regina feeds failing since 22 Nov: eprs_blog (EP Think Tank: 202, empty body); eu_law_live fixed"
     brain: regina
     state: parked
-    trigger: "The run of Sun 29 Nov on current code: still failing, then fix the feed URL or accept header."
+    trigger: "eu_law_live ok on 29 Nov. eprs_blog RETIRED 4 Dec (FeedSpec.retired: anti-bot 202 like EUR-Lex; no other EPRS feed answers). Reopens when an EP source serves plain RSS; the EUR-Lex timeouts of 29 Nov were transient."
   - id: regina_interview
     title: "Regina's expert interview"
     brain: regina
