@@ -93,3 +93,16 @@ describe("findStakeholders: a post the register names no one for", () => {
     expect(r.people.filter((p) => p.holder === null)).toHaveLength(1);
   });
 });
+
+describe("findStakeholders: the body called that, not one that mentions it", () => {
+  it("resolves 'Invitalia' to Invitalia, not to 'Infratel Italia (Invitalia group)'", async () => {
+    const port = {
+      institutions: async () => [
+        { key: "it.infratel", parent_key: null, name: "Infratel Italia (Invitalia group, broadband subsidies)", kind: "institution", market: "IT" },
+        { key: "it.invitalia", parent_key: null, name: "Invitalia", kind: "institution", market: "IT" }],
+      stakeholders: async () => [{ key: "it.invitalia.ad", institution_key: "it.invitalia", role: "Amministratore delegato", holder_name: "A B", last_verified: "2026-11-23", citations: [] }],
+    } as unknown as CapitalPort;
+    const r = await findStakeholders(port, { market: "IT", institution: "Invitalia" }, async () => null) as { institution: string };
+    expect(r.institution).toBe("it.invitalia");
+  });
+});

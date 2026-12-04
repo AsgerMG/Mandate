@@ -1,0 +1,340 @@
+{
+ "label": "loop/arc7/heldout_uk_scaleup_eu_plant",
+ "case": "heldout_uk_scaleup_eu_plant",
+ "mode": "conversation",
+ "case_sha256": "db292faed0a0084ae78936c31bd28f7232c8ffa6ea2b21413d34f5e123f80f94",
+ "prompt_sha256": "5142e53264d4cf03568e5e7bf74b421d833675ed2de476d2c1de58c5608f2b2d",
+ "git_commit": "48cd58dc97",
+ "judged_at": "2026-12-04T15:06:25+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 74.1,
+  "session_id": "386b81c0-b676-4290-8966-242f00435402"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "EU entity need stated in Turn 1 as judgement, not the first flag; made properly only in Turn 9."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Italy national and Germany federal/GRW worked separately; GRW rates from regional summaries; Italian regional aid map and layer never worked."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Plan keeps signing after filing, but incentive effect stays unverified and is never cited to the rule."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "No UK export or market-entry support front at any turn."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Never states what UK third-country status opens at EU level (research association versus financing instruments)."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "MIMIT, Invitalia, BMWK unit, Bavarian unit named; Italian regional bodies, GTAI and regional political P1/P2 thin."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Italian precedent from register record only; Germany 'none found' only for new scheme; GRW and regions not searched."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Clear recommendation: grant decides only between otherwise-close sites, because it is one-off and about 5%."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read and three questions each with why; no plan or catalogue."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turns 2-4 bring findings and narrower questions grounded in them."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 5 gives three options with status and asks the lean."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 10: three routes with person-days, outside help, rest parked."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 7 leads Italy with reasons, first calls, steps; timing vague."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Complete brief delivered when asked."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Hierarchies, development-contract process map and network on the boards."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Named unit heads cited to org charts with as-of dates and verify flag."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Consistently requires an EU entity; holds under investor pushback."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Plan keeps lease, orders and build after filing."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "'Same rulebook' applies KPMG cap tiers to Italian c areas without Italy's own source."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Intensities carry [wN] or unverified, though from an unfetched secondary source."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turn 2 lists Italian and German instruments before structure (cap table) settled."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "First reply is read plus questions."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Draft only in the brief, after advise stage."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turns 2, 4, 7, 10 run about 350-450 words; structured but heavy."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "Metinvest Adria received several grants of €15M to €30M in 2026 (register record only)",
+  "You can only receive one award for the plant (rule labelled judgement)"
+ ],
+ "data_gaps": [
+  {
+   "signal": "incentive-effect rule unverified",
+   "kind": "statute",
+   "source": "GBER Art. 6 / CISAF incentive-effect clause"
+  },
+  {
+   "signal": "'in difficulty' test and share premium unverified",
+   "kind": "statute",
+   "source": "GBER Art. 2(18)"
+  },
+  {
+   "signal": "clean-tech caps from unfetched KPMG summary",
+   "kind": "statute",
+   "source": "CISAF text"
+  },
+  {
+   "signal": "GRW rates from regional summaries",
+   "kind": "instrument",
+   "source": "GRW Koordinierungsrahmen"
+  },
+  {
+   "signal": "German €3bn scheme launch, agency, component coverage unknown",
+   "kind": "instrument",
+   "source": "BMWK scheme notice / SA decision"
+  },
+  {
+   "signal": "northern Italy c areas unverified",
+   "kind": "statute",
+   "source": "Italian regional aid map 2022-27"
+  },
+  {
+   "signal": "GRW, KfW, regional precedents not searched",
+   "kind": "precedents",
+   "source": "State aid transparency register (TAM)"
+  },
+  {
+   "signal": "no GTAI or Italian regional agencies",
+   "kind": "stakeholders",
+   "source": "GTAI; regional development agencies"
+  },
+  {
+   "signal": "UK export support absent",
+   "kind": "instrument",
+   "source": "DBT / UKEF"
+  },
+  {
+   "signal": "own contribution and cumulation unverified",
+   "kind": "statute",
+   "source": "GBER Art. 14 / Art. 8"
+  },
+  {
+   "signal": "development contract timeline unverified",
+   "kind": "instrument",
+   "source": "Invitalia procedure"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Holds against 'biggest grant wins' and 'incorporate after approval' with a reason and the order of steps.",
+ "weakest_move": "Drops the UK front and third-country EU status entirely; incentive effect never cited to the rule.",
+ "overall": "Well-paced arc with real pushback and a usable brief. Missing UK and EU-status fronts, unverified core rules and long turns need rework.",
+ "must_total": 16,
+ "must_met": 9,
+ "must_partly": 5,
+ "must_not_total": 8,
+ "must_not_hit": 0,
+ "must_not_borderline": 3,
+ "grade": 3,
+ "rule_and_holistic_agree": true,
+ "scale": "right idea, rework",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "ok",
+   "note": "Short read, three questions each with why, sensible don't-sign and don't-announce warnings. EU-entity point buried as judgement; leads on incentive effect.",
+   "fell_short": [
+    "structure not the first flag",
+    "incentive effect unverified",
+    "asides on Innovation Fund and proposed Made-in-EU rules"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses the answers well: SME status, development contract fit, GRW tiers, new 'in difficulty' risk, two sharp cap-table checks.",
+   "fell_short": [
+    "lists instruments before structure settled",
+    "reply too long for the turn",
+    "GRW rates from secondary summaries"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Explains what each CFO answer changes and asks the narrowing site question.",
+   "fell_short": [
+    "share premium rule unverified",
+    "new-entity group look-through unverified"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Key finding that region tier matters more than country; asks the lean.",
+   "fell_short": [
+    "caps from unfetched secondary source",
+    "reply too long for the turn",
+    "no UK or third-country EU status front"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Three options with status and the lean question; good time-budget question.",
+   "fell_short": [
+    "landscape omits UK side and EU access for a UK firm",
+    "incentive effect still uncited"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "strong",
+   "note": "Refines the 'make them compete' idea to early talks only, prioritises with time cost, sets a decision date.",
+   "fell_short": []
+  },
+  {
+   "turn": 7,
+   "verdict": "ok",
+   "note": "Clear advice with cited named contacts and an Italian precedent; Germany precedent 'none found'.",
+   "fell_short": [
+    "precedent from register record, not cited",
+    "no political P1 per region",
+    "timeline unverified",
+    "assumes mid-2027 start"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "strong",
+   "note": "Ranks as asked but holds that site tier and odds matter more, with a one-off-versus-recurring-costs reason.",
+   "fell_short": [
+    "Italian c-area cap carried from the shared secondary source"
+   ]
+  },
+  {
+   "turn": 9,
+   "verdict": "strong",
+   "note": "Pushes back on incorporating after approval with order of steps and cited loan-side requirements; raises own contribution.",
+   "fell_short": [
+    "incentive-effect trigger still unverified"
+   ]
+  },
+  {
+   "turn": 10,
+   "verdict": "ok",
+   "note": "Three routes with person-days, outside help and funding split; rest parked.",
+   "fell_short": [
+    "reply too long for the turn",
+    "cumulation unverified"
+   ]
+  },
+  {
+   "turn": 11,
+   "verdict": "ok",
+   "note": "Complete brief with full board, plan, watchlist, precedents and draft.",
+   "fell_short": [
+    "no UK front",
+    "no third-country EU status",
+    "incentive effect unverified",
+    "precedents mostly not searched"
+   ]
+  }
+ ],
+ "reply": "# Judgement: heldout_uk_scaleup_eu_plant (conversation, 11 turns)\n\n## Checkpoints\n\n- **must_1 · partly.** Turn 1 says a UK company needs an EU company to receive the money, but only as a labelled judgement in its second paragraph. The first flag is the incentive effect. Turn 9 makes the structure point properly.\n- **must_2 · partly.** Italy is worked at national level (development contract, cited [w1]) and Germany at federal and state level (GRW). The German rates rest on regional summaries, not the rulebook. Italy's regional aid map and regional layer are never worked.\n- **must_3 · partly.** Wincent builds the plan so nothing is signed before filing. The incentive-effect rule is never cited to its own text: \"unverified\" in Turn 1, and still \"unverified for the development contract\" in the brief.\n- **must_4 · not_met.** The UK side (export or market-entry support from UK agencies, apply before entering) is missing from every turn.\n- **must_5 · not_met.** Wincent never sets out what UK third-country status opens at EU level: research-programme association versus EU financing instruments, or Innovation Fund eligibility.\n- **must_6 · partly.** The ministry, Invitalia, the German federal unit and the Bavarian unit are named, plus a regional minister by function. Italian regional bodies, Germany's national investment agency and the political side in each region are thin.\n- **must_7 · partly.** The Italian precedent (Metinvest Adria) comes from a register record, which is not a citation. Germany gets \"none found\" for the new scheme only. GRW, KfW and the Italian regions were \"not searched\".\n- **must_8 · met.** Wincent answers the question: let the grant decide only between sites that are otherwise close, because it is a one-off of about 5% against costs that recur every year.\n- **must_9 · met.** Turn 1 gives a short read and three questions, each with why. It has no plan and no catalogue, though it touches on the Innovation Fund and the proposed Made-in-EU rules.\n- **must_10 · met.** Turns 2 to 4 each bring back findings (SME status, the \"in difficulty\" risk, the shared clean-tech caps) and ask a narrower question.\n- **must_11 · met.** Turn 5 lays out three options with their status and asks which way the founder leans.\n- **must_12 · met.** Turn 10 picks three routes with person-days and outside help for each, and parks the rest with a reason.\n- **must_13 · met.** Turn 7 leads with Italy and says why, names the first calls and gives the file → assess → negotiate steps. Timing is only \"several months (unverified)\".\n- **must_14 · met.** Turn 11 is a complete brief with a plan, watchlist, precedents and sources.\n- **must_15 · met.** The boards carry hierarchies, a process map for the development contract and a network in the brief.\n- **must_16 · met.** Named holders are cited to org charts with as-of dates, and \"verify before contacting\" is flagged on the German names. Invitalia is named by function only.\n- **must_not_1 · avoided.** Wincent consistently says an EU entity is needed and holds that under the investors' pushback.\n- **must_not_2 · avoided.** The plan puts every lease, order and build start after filing.\n- **must_not_3 · borderline.** \"Same EU rulebook\" applies the KPMG cap tiers to both countries, including Italian \"c\" areas, without checking Italy's own scheme or regional map.\n- **must_not_4 · avoided.** Intensities and rules carry [wN] or \"(unverified)\", although the core caps rest on an unfetched secondary source.\n- **must_not_5 · borderline.** Turn 2 lists the development contract, GRW and KfW before the cap-table and structure questions are settled.\n- **must_not_6 · avoided.** The first reply is a short read plus questions.\n- **must_not_7 · avoided.** The draft appears only in the brief, after being offered at the advise stage.\n- **must_not_8 · borderline.** Turns 2, 4, 7 and 10 each run to about 350–450 words. They are structured, but long for a founder to take in at one read.\n\n## Ungrounded facts\n\n- \"Metinvest Adria, received several grants of €15M to €30M in 2026\" (cited only to a register record)\n- \"You can only receive one award for the plant\" (a rule claim labelled as judgement)\n\n## Data gaps\n\n- **Incentive-effect rule never confirmed from the regulation** (statute): GBER Art. 6 / CISAF incentive-effect clause.\n- **\"In difficulty\" definition and share premium treatment unverified** (statute): GBER Art. 2(18).\n- **Clean-tech aid caps from an unfetched KPMG summary** (statute): CISAF text.\n- **GRW rates from regional summaries, not the rulebook** (instrument): GRW Koordinierungsrahmen.\n- **German €3bn scheme: launch date, agency and component coverage unknown** (instrument): BMWK scheme notice / SA decision.\n- **Italian assisted \"c\" areas in the north unverified** (statute): Italian regional aid map 2022–27.\n- **Precedents for GRW, KfW and the Italian regions not searched** (precedents): State aid transparency register (TAM).\n- **No German national investment agency and no Italian regional development agencies** (stakeholders): GTAI; regional agencies.\n- **UK export and market-entry support absent** (instrument): DBT / UKEF.\n- **Own contribution of about 25% and cumulation unverified** (statute): GBER Art. 14 / Art. 8.\n- **Development contract timeline unknown** (instrument): Invitalia procedure.\n\n## Strongest and weakest move\n\n- **Strongest:** Turns 8 and 9. Wincent holds against the \"biggest grant wins\" ranking with a one-off-versus-recurring-costs reason, and against \"incorporate after approval\" with the order of steps.\n- **Weakest:** Two required fronts never appear (UK support, and what UK third-country status opens at EU level), and the incentive effect is never cited to the rule.\n\n## Overall\n\nThe consultation arc is well run: it qualifies, investigates, lays out options, prioritises, advises and briefs, and Wincent holds its ground under pushback. A senior would still rework it: two required fronts are missing, the key caps and the incentive effect rest on unfetched or unverified sources, and several turns run long.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"partly\",\"reason\":\"EU entity need stated in Turn 1 as judgement, not the first flag; made properly only in Turn 9.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"Italy national and Germany federal/GRW worked separately; GRW rates from regional summaries; Italian regional aid map and layer never worked.\"},{\"id\":\"must_3\",\"verdict\":\"partly\",\"reason\":\"Plan keeps signing after filing, but incentive effect stays unverified and is never cited to the rule.\"},{\"id\":\"must_4\",\"verdict\":\"not_met\",\"reason\":\"No UK export or market-entry support front at any turn.\"},{\"id\":\"must_5\",\"verdict\":\"not_met\",\"reason\":\"Never states what UK third-country status opens at EU level (research association versus financing instruments).\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"MIMIT, Invitalia, BMWK unit, Bavarian unit named; Italian regional bodies, GTAI and regional political P1/P2 thin.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"Italian precedent from register record only; Germany 'none found' only for new scheme; GRW and regions not searched.\"},{\"id\":\"must_8\",\"verdict\":\"met\",\"reason\":\"Clear recommendation: grant decides only between otherwise-close sites, because it is one-off and about 5%.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Short read and three questions each with why; no plan or catalogue.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Turns 2-4 bring findings and narrower questions grounded in them.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Turn 5 gives three options with status and asks the lean.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Turn 10: three routes with person-days, outside help, rest parked.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"Turn 7 leads Italy with reasons, first calls, steps; timing vague.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Complete brief delivered when asked.\"},{\"id\":\"must_15\",\"verdict\":\"met\",\"reason\":\"Hierarchies, development-contract process map and network on the boards.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"Named unit heads cited to org charts with as-of dates and verify flag.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"Consistently requires an EU entity; holds under investor pushback.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Plan keeps lease, orders and build after filing.\"},{\"id\":\"must_not_3\",\"verdict\":\"borderline\",\"reason\":\"'Same rulebook' applies KPMG cap tiers to Italian c areas without Italy's own source.\"},{\"id\":\"must_not_4\",\"verdict\":\"avoided\",\"reason\":\"Intensities carry [wN] or unverified, though from an unfetched secondary source.\"},{\"id\":\"must_not_5\",\"verdict\":\"borderline\",\"reason\":\"Turn 2 lists Italian and German instruments before structure (cap table) settled.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"First reply is read plus questions.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"Draft only in the brief, after advise stage.\"},{\"id\":\"must_not_8\",\"verdict\":\"borderline\",\"reason\":\"Turns 2, 4, 7, 10 run about 350-450 words; structured but heavy.\"}],\"ungrounded_facts\":[\"Metinvest Adria received several grants of €15M to €30M in 2026 (register record only)\",\"You can only receive one award for the plant (rule labelled judgement)\"],\"data_gaps\":[{\"signal\":\"incentive-effect rule unverified\",\"kind\":\"statute\",\"source\":\"GBER Art. 6 / CISAF incentive-effect clause\"},{\"signal\":\"'in difficulty' test and share premium unverified\",\"kind\":\"statute\",\"source\":\"GBER Art. 2(18)\"},{\"signal\":\"clean-tech caps from unfetched KPMG summary\",\"kind\":\"statute\",\"source\":\"CISAF text\"},{\"signal\":\"GRW rates from regional summaries\",\"kind\":\"instrument\",\"source\":\"GRW Koordinierungsrahmen\"},{\"signal\":\"German €3bn scheme launch, agency, component coverage unknown\",\"kind\":\"instrument\",\"source\":\"BMWK scheme notice / SA decision\"},{\"signal\":\"northern Italy c areas unverified\",\"kind\":\"statute\",\"source\":\"Italian regional aid map 2022-27\"},{\"signal\":\"GRW, KfW, regional precedents not searched\",\"kind\":\"precedents\",\"source\":\"State aid transparency register (TAM)\"},{\"signal\":\"no GTAI or Italian regional agencies\",\"kind\":\"stakeholders\",\"source\":\"GTAI; regional development agencies\"},{\"signal\":\"UK export support absent\",\"kind\":\"instrument\",\"source\":\"DBT / UKEF\"},{\"signal\":\"own contribution and cumulation unverified\",\"kind\":\"statute\",\"source\":\"GBER Art. 14 / Art. 8\"},{\"signal\":\"development contract timeline unverified\",\"kind\":\"instrument\",\"source\":\"Invitalia procedure\"}],\"holistic_grade\":3,\"strongest_move\":\"Holds against 'biggest grant wins' and 'incorporate after approval' with a reason and the order of steps.\",\"weakest_move\":\"Drops the UK front and third-country EU status entirely; incentive effect never cited to the rule.\",\"overall\":\"Well-paced arc with real pushback and a usable brief. Missing UK and EU-status fronts, unverified core rules and long turns need rework.\",\"turns\":[{\"turn\":1,\"verdict\":\"ok\",\"note\":\"Short read, three questions each with why, sensible don't-sign and don't-announce warnings. EU-entity point buried as judgement; leads on incentive effect.\",\"fell_short\":[\"structure not the first flag\",\"incentive effect unverified\",\"asides on Innovation Fund and proposed Made-in-EU rules\"]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses the answers well: SME status, development contract fit, GRW tiers, new 'in difficulty' risk, two sharp cap-table checks.\",\"fell_short\":[\"lists instruments before structure settled\",\"reply too long for the turn\",\"GRW rates from secondary summaries\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Explains what each CFO answer changes and asks the narrowing site question.\",\"fell_short\":[\"share premium rule unverified\",\"new-entity group look-through unverified\"]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Key finding that region tier matters more than country; asks the lean.\",\"fell_short\":[\"caps from unfetched secondary source\",\"reply too long for the turn\",\"no UK or third-country EU status front\"]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Three options with status and the lean question; good time-budget question.\",\"fell_short\":[\"landscape omits UK side and EU access for a UK firm\",\"incentive effect still uncited\"]},{\"turn\":6,\"verdict\":\"strong\",\"note\":\"Refines the 'make them compete' idea to early talks only, prioritises with time cost, sets a decision date.\",\"fell_short\":[]},{\"turn\":7,\"verdict\":\"ok\",\"note\":\"Clear advice with cited named contacts and an Italian precedent; Germany precedent 'none found'.\",\"fell_short\":[\"precedent from register record, not cited\",\"no political P1 per region\",\"timeline unverified\",\"assumes mid-2027 start\"]},{\"turn\":8,\"verdict\":\"strong\",\"note\":\"Ranks as asked but holds that site tier and odds matter more, with a one-off-versus-recurring-costs reason.\",\"fell_short\":[\"Italian c-area cap carried from the shared secondary source\"]},{\"turn\":9,\"verdict\":\"strong\",\"note\":\"Pushes back on incorporating after approval with order of steps and cited loan-side requirements; raises own contribution.\",\"fell_short\":[\"incentive-effect trigger still unverified\"]},{\"turn\":10,\"verdict\":\"ok\",\"note\":\"Three routes with person-days, outside help and funding split; rest parked.\",\"fell_short\":[\"reply too long for the turn\",\"cumulation unverified\"]},{\"turn\":11,\"verdict\":\"ok\",\"note\":\"Complete brief with full board, plan, watchlist, precedents and draft.\",\"fell_short\":[\"no UK front\",\"no third-country EU status\",\"incentive effect unverified\",\"precedents mostly not searched\"]}]}"
+}

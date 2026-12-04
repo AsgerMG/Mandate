@@ -973,7 +973,12 @@ function findNode(rows: InstitutionRow[], q: string): InstitutionRow | undefined
   if (exact) return exact;
   const words = t.split(/\s+/).filter(Boolean);
   const hits = rows.filter((r) => words.every((w) => `${r.name} ${r.key}`.toLowerCase().includes(w)));
-  return hits.sort((a, b) => a.key.split(".").length - b.key.split(".").length)[0];
+  // the body CALLED that beats a body that only mentions it (4 Dec: "Invitalia" resolved to "Infratel
+  // Italia (Invitalia group, ...)", which has no people, and the brain got an empty answer)
+  const main = (r: InstitutionRow) => fold(r.name.replace(/\([^)]*\)/g, " ")).replace(/\s+/g, " ").trim();
+  const ft = fold(t);
+  const score = (r: InstitutionRow) => main(r) === ft ? 0 : main(r).startsWith(ft) ? 1 : words.every((w) => main(r).includes(fold(w))) ? 2 : 3;
+  return hits.sort((a, b) => score(a) - score(b) || a.key.split(".").length - b.key.split(".").length)[0];
 }
 
 /**
