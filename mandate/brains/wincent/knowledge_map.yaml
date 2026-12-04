@@ -504,9 +504,9 @@ markets:
   IT:
     institutions:
       - {key: it.stato, name: Italian state, kind: ministry, level: national}
-      - {key: it.mimit, name: Ministry of Enterprises and Made in Italy (MIMIT), kind: ministry, parent: it.stato, level: national}
-      - {key: it.mimit.dgiai, name: MIMIT Directorate General for Business Incentives (DGIAI), kind: division, parent: it.mimit, level: national}
-      - {key: "it.mimit.dgind", name: "MIMIT Directorate General for Industrial Policy, Innovation and SMEs (DGIND)", kind: "division", parent: "it.mimit", level: "national"}
+      - {key: it.mimit, name: Ministry of Enterprises and Made in Italy (MIMIT), kind: ministry, parent: it.stato, level: national, register: "it_indicepa:m_svec"}
+      - {key: it.mimit.dgiai, name: MIMIT Directorate General for Business Incentives (DGIAI), kind: division, parent: it.mimit, level: national, register: "it_indicepa:F7BW21"}
+      - {key: "it.mimit.dgind", name: "MIMIT Directorate General for Industrial Policy, Innovation and SMEs (DGIND)", kind: "division", parent: "it.mimit", level: "national", register: "it_indicepa:EW3UOD"}
       - {key: it.fdg, name: SME Guarantee Fund (Fondo di Garanzia per le PMI) and its management board, kind: programme, parent: it.mimit, level: national}
       - {key: it.mef, name: Ministry of Economy and Finance (MEF), kind: ministry, parent: it.stato, level: national}
       - {key: it.mur, name: Ministry of University and Research (MUR), kind: ministry, parent: it.stato, level: national}
