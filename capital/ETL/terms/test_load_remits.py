@@ -34,3 +34,24 @@ assert name_carries_code("REF I A 1: Aufstellung", "I A 1")
 box = "Referat E B 3\nWirtschaftspolitische\nKoordinierung\nAufbau- und Resilienz-\nfazilität\nMDg Steinheuer"
 assert box_task(box) == "Wirtschaftspolitische Koordinierung Aufbau- und Resilienzfazilität", box_task(box)
 print("load_remits: ok")
+
+# FR arretes: an article that assigns tasks to a named unit is that unit's remit
+from load_remits import fold_txt, find_head, remit_segments, segment_remit, unit_tokens  # noqa: E402
+assert unit_tokens("SOUS-DIRECTION DE L’INNOVATION") == ["sous", "direction", "de", "l", "innovation"]   # the curly apostrophe is not dropped
+assert unit_tokens("Bureau de l'informatique et des infrastructures - BII") == unit_tokens("Bureau de l’informatique et des infrastructures")
+units = {"sous direction de l innovation": unit_tokens("Sous-direction de l'innovation"),
+         "bureau du budget": unit_tokens("Bureau du budget"), "sous direction du tourisme": unit_tokens("Sous-direction du tourisme")}
+lines = ["La sous-direction de l'innovation propose, met en œuvre et évalue la politique d'innovation et coordonne les relations avec les instances de gouvernance.",
+         "Elle définit les mesures en faveur du développement de la recherche dans les entreprises.",
+         "Dans les limites des attributions du ministère chargé de l'industrie, la sous-direction du tourisme assure le suivi de la politique du tourisme et veille à son application.",
+         "- la sous-direction de l'innovation ;",                      # a bare list item: neither a heading nor a remit
+         "Avec le concours du bureau du budget, elle prépare le budget."]   # a mention in a sentence, not a heading
+seg = remit_segments(lines, units)
+assert set(seg) == {"sous direction de l innovation", "sous direction du tourisme"}, set(seg)
+assert len(seg["sous direction de l innovation"]) == 2                 # heading + the 'Elle ...' line that follows
+r = segment_remit(seg["sous direction de l innovation"], units["sous direction de l innovation"])
+assert r and r.startswith("La sous-direction de l'innovation propose") and "recherche" in r, r
+# a heading with nothing but the name, or a list item in lower case, is no remit
+assert segment_remit(["Le bureau du budget."], units["bureau du budget"]) is None
+assert segment_remit(["- le bureau du budget assure la gestion des crédits ouverts en lois de finances et suit leur exécution ;"], units["bureau du budget"]) is None
+print("load_remits arretes: ok")

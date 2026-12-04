@@ -21,6 +21,15 @@ roles only: e-mail addresses and telephone numbers are stripped from a text befo
           placed the unit is re-located in the held chart first.
         - a unit whose name already is "<code>: <task>" (Laender charts) needs nothing: the remit is in the
           name the tools show and search. Counted, not written.
+  FR (second source, market FR_ARRETES)  the arretes d'organisation of the directions: the article that assigns
+      tasks to a named sous-direction / service / bureau is that unit's remit, joined by name under its
+      direction (accents, case, apostrophes and a trailing acronym ignored; a name borne by several units
+      goes only to those whose parent is named in the same arrete). legifrance.gouv.fr refuses automated
+      requests (Cloudflare challenge, also to headless Chrome), so the texts are read from the DILA open
+      data of the same consolidated texts (echanges.dila.gouv.fr/OPENDATA/LEGI, no credentials, the
+      publisher of Legifrance); the cited page is that article file, the citation also gives its Legifrance URL.
+        python3 capital/ETL/terms/load_remits.py --database-url URL --market FR --legi-scan LEGI.tar.gz OUT.jsonl
+        python3 capital/ETL/terms/load_remits.py --database-url URL --market FR_ARRETES --legi-articles OUT.jsonl
   EU  Whoiswho (Publications Office SPARQL) carries labels, acronyms and positions but NO responsibilities
       text for any DG, directorate or unit (checked 4 Dec 2026): nothing to load. Reported, never invented.
 
@@ -34,6 +43,7 @@ import datetime as dt
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -392,11 +402,290 @@ def run_eu(con, *, apply: bool, bucket, src) -> tuple[dict, list[str]]:
                           "plans, not per unit: not loaded."}, [])
 
 
-RUNNERS = {"FR": run_fr, "DE": run_de, "EU": run_eu}
+# ---------- FR: the arretes d'organisation (Legifrance, via the DILA open data of the same texts) ----------
+#
+# legifrance.gouv.fr answers every automated request with a Cloudflare challenge (HTTP 403, and headless Chrome
+# is served the "Just a moment" page: 4 Dec 2026). The same texts are published by the same publisher (DILA,
+# who runs Legifrance) as open data without credentials: echanges.dila.gouv.fr/OPENDATA/LEGI, the consolidated
+# in-force texts as XML, one file per article, with the article's Legifrance id. That file IS the cited page;
+# the citation also names the Legifrance article URL a reader can open. No third-party copy.
+
+LEGI_URL = "https://echanges.dila.gouv.fr/OPENDATA/LEGI/"
+TOP_WORDS = {"direction", "service", "secretariat", "delegation", "commissariat", "inspection", "agence", "mission", "sous", "bureau", "departement", "pole", "cellule", "centre", "institut", "conseil", "cabinet"}
+# bodies the hand-made map names in English only: the French name the arretes use
+BODY_ALIASES = {"fr.dgtresor": ["direction generale du tresor"]}
+UNIT_WORDS = {"direction", "service", "bureau", "mission", "departement", "pole", "delegation", "cellule", "division", "section", "centre", "cabinet", "secretariat", "inspection", "agence", "unite"}
+HEAD_LEAD = {"le", "la", "l", "les", "a", "b", "c", "d", "e", "f", "g", "h", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "-", "ier", "er", "o", "de", "du", "des", "au", "aux"}
+VERB_HINT = re.compile(r"\b(charg|assure|propose|elabore|prepare|veille|met en|participe|conduit|pilote|coordonne|suit|contribue|gere|anime|definit|instruit|exerce|intervient|a pour|responsable|traite|analyse|produit|organise|concoit|supervise|represente|controle|negocie|evalue|etudie|mene|conseille|exploite|assiste|instaure|apporte|prend|fixe|garantit|developpe|realise|assume|en matiere|competent)", re.I)
+
+
+def fold_txt(s: str) -> str:
+    import unicodedata  # noqa: PLC0415
+    s = (s or "").replace("\u2019", "'").replace("\u2018", "'").replace("`", "'")   # before the ASCII fold, which would drop them
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\(.*?\)", " ", s)
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def unit_tokens(name: str) -> list[str]:
+    """The unit's name as the arretes print it: accents, case, apostrophes, a trailing acronym (' - BII') and
+    a leading ordinal ('1re Sous-direction -') dropped."""
+    n = re.sub(r"\s+[-–]\s+[A-Z0-9]{2,12}\s*$", "", name or "")
+    n = re.sub(r"\s*\([^)]*\)", "", n)
+    toks = fold_txt(n).split()
+    if toks and re.fullmatch(r"\d+(re|e|er|ere|eme)?", toks[0]):
+        toks = toks[1:]
+    return toks
+
+
+def article_lines(xml: str) -> list[str]:
+    """The article's body as lines (paragraphs and <br/> breaks), tags removed, entities decoded."""
+    import html as _html  # noqa: PLC0415
+    m = re.search(r"<BLOC_TEXTUEL>\s*<CONTENU>(.*?)</CONTENU>", xml, re.S)
+    if not m:
+        return []
+    t = re.sub(r"</p>|<br\s*/?>|</li>|</tr>", "\n", m.group(1))
+    t = _html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return [re.sub(r"[ \t ]+", " ", x).strip() for x in t.split("\n") if x.strip()]
+
+
+def find_head(line: str, units: dict[str, list[str]]) -> str | None:
+    """The unit this line is the heading of, or None. A line is a heading when a unit's full name opens it,
+    after at most a short lead ('Dans les limites des attributions du ministere charge de X, la sous-direction ...',
+    'a) le bureau ...', '- Le bureau ...'). The longest name wins ('bureau du budget' over 'bureau')."""
+    toks = fold_txt(line).split()
+    best = None
+    for key, u in units.items():
+        n = len(u)
+        if not n or n > len(toks):
+            continue
+        for i in range(0, min(len(toks) - n, 24) + 1):
+            if toks[i:i + n] == u:
+                lead = toks[:i]
+                if i == 0 or (toks[i - 1] in ("le", "la", "l", "les") and (len(lead) <= 3 or (lead[0] in ("dans", "au", "pour") and "," in line[:200]))):
+                    if best is None or len(u) > len(units[best]):
+                        best = key
+                break
+    return best
+
+
+def remit_segments(lines: list[str], units: dict[str, list[str]]) -> dict[str, list[str]]:
+    """unit key -> its lines: the heading line and what follows until the next heading of any unit."""
+    out: dict[str, list[str]] = {}
+    cur = None
+    for ln in lines:
+        h = find_head(ln, units)
+        if h and len(fold_txt(ln).split()) <= len(units[h]) + 3:   # a bare mention ("- la sous-direction X ;"): a list of components, not a heading
+            cur = None
+            continue
+        if h:
+            cur = h
+            out.setdefault(cur, []).append(ln)
+        elif cur and not re.match(r"^(article|chapitre|titre)\b", ln, re.I):
+            out[cur].append(ln)
+    return out
+
+
+def segment_remit(seg: list[str], unit_name_tokens: list[str]) -> str | None:
+    """The segment as a remit: needs real content beyond the name (a list of sous-directions is not a remit)."""
+    text = " ".join(seg)
+    body = " ".join(fold_txt(text).split()[len(unit_name_tokens):])
+    if len(body) < 60 or not VERB_HINT.search(fold_txt(text)):
+        return None
+    r = clean_remit(re.sub(r"^(?:[-\u2013\u2022]\s*|[IVX]+\.\s*-?\s*|\d+\s*[°o]\s*|[a-z]\)\s*)+", "", text))
+    return r if r and r[0].isupper() else None   # a line that opens in lower case is an item of a list, not a statement of tasks
+
+
+def quote_of(seg: list[str], stripped: str) -> str | None:
+    """A verbatim first sentence of the heading line (as the stored text prints it), or None."""
+    line = seg[0]
+    for sent in re.split(r"(?<=[.;:])\s+", line):
+        if len(sent) >= QUOTE_MIN:
+            q = sent[:QUOTE_MAX].rsplit(" ", 1)[0] if len(sent) > QUOTE_MAX else sent
+            sp = locate_loose(stripped, q)
+            if sp:
+                return stripped[sp[0]:sp[1]]
+    sp = locate_loose(stripped, line[:QUOTE_MAX])
+    return stripped[sp[0]:sp[1]] if sp else None
+
+
+def legi_scan(tar_path: str, out_path: str, title_re: str | None = None, cids: set[str] | None = None) -> int:
+    """One pass over the LEGI dump (a tar.gz of XML, streamed): keep the in-force articles of the texts whose
+    title is about the organisation of a direction/service (or whose text id is in `cids`)."""
+    import html as _html, tarfile  # noqa: E401,PLC0415
+    tit = re.compile(r"<TITRE_TXT[^>]*>([^<]*)</TITRE_TXT>")
+    unit = re.compile(r"direction|service|secr[ée]tariat|d[ée]l[ée]gation|commissariat|inspection|agence|mission|centre|institut|conseil", re.I)
+    k = 0
+    with tarfile.open(tar_path, "r|gz") as tf, open(out_path, "w") as fo:
+        for m in tf:
+            if not m.isfile() or "/article/" not in m.name or not m.name.endswith(".xml"):
+                continue
+            b = tf.extractfile(m).read()
+            if b"<ETAT>VIGUEUR</ETAT>" not in b:
+                continue
+            s = b.decode("utf-8", "replace")
+            t = tit.search(s)
+            cm = re.search(r'<TEXTE[^>]*cid="([A-Z]+\d+)"', s)
+            if not t:
+                continue
+            title = _html.unescape(t.group(1))
+            wanted = bool(cids and cm and cm.group(1) in cids) or bool(
+                re.match(r"(Arr[êe]t[ée]|D[ée]cret)", title) and re.search(r"organisation", title, re.I) and unit.search(title))
+            if not wanted:
+                continue
+            i = re.search(r"<ID>(LEGIARTI\d+)</ID>", s)
+            n = re.search(r"<NUM>([^<]*)</NUM>", s)
+            d = re.search(r"<DATE_DEBUT>([^<]*)</DATE_DEBUT>", s)
+            fo.write(json.dumps({"id": i.group(1) if i else None, "num": (n.group(1) if n else "").strip(), "title": re.sub(r"\s+", " ", title),
+                                 "text_cid": cm.group(1) if cm else None, "date_debut": d.group(1) if d else "", "member": m.name, "xml": s},
+                                ensure_ascii=False) + "\n")
+            k += 1
+    return k
+
+
+def load_articles(paths: list[str]) -> list[dict]:
+    seen, out = set(), []
+    for p in paths:
+        for ln in open(p):
+            d = json.loads(ln)
+            if d["id"] in seen or re.search(r"\bmodifi", d["title"], re.I):   # an article of a modifying text only says what it replaces
+                continue
+            seen.add(d["id"])
+            if not d.get("date_debut"):
+                m = re.search(r"<DATE_DEBUT>([^<]*)</DATE_DEBUT>", d["xml"])
+                d["date_debut"] = m.group(1) if m else ""
+            out.append(d)
+    return out
+
+
+def run_fr_arretes(con, *, apply: bool, bucket, src, articles_paths: list[str] | None = None) -> tuple[dict, list[str]]:
+    held = held_remits(con, "FR")
+    rows = con.execute("SELECT key, parent_key, name, kind FROM institutions WHERE market = 'FR'").fetchall()
+    by_key = {r[0]: r for r in rows}
+    kids: dict[str, list[str]] = {}
+    for k, par, _, _ in rows:
+        if par:
+            kids.setdefault(par, []).append(k)
+    units_total = sum(1 for r in rows if r[3] == "unit")
+    arts = load_articles(articles_paths or [])
+    by_text: dict[str, list[dict]] = {}
+    for a in arts:
+        by_text.setdefault(a["title"], []).append(a)
+
+    _alias_cache: dict[str, list[str]] = {}
+
+    def aliases(key: str) -> list[str]:
+        if key in _alias_cache:
+            return _alias_cache[key]
+        name = by_key[key][2] or ""
+        parts = [name] + [x.strip(" )") for x in name.split("(")[1:]] + [name.split("(")[0]]
+        al = {fold_txt(p) for p in parts if p} | {" ".join(unit_tokens(p)) for p in parts if p} | set(BODY_ALIASES.get(key, []))
+        _alias_cache[key] = [a for a in al if len(a) >= 15 and set(a.split()) & TOP_WORDS]
+        return _alias_cache[key]
+
+    def descendants(key: str) -> list[str]:
+        out, q = [], list(kids.get(key, []))
+        while q:
+            k = q.pop()
+            out.append(k)
+            q += kids.get(k, [])
+        return out
+
+    batch = "remits_fr_arretes_" + dt.date.today().strftime("%Y_%m_%d")
+    # which body does each text organise: the bodies (with children) whose French name the title carries
+    text_body: dict[str, set[str]] = {}
+    alias_index: dict[str, list[str]] = {}
+    for k in kids:
+        for a in aliases(k):
+            alias_index.setdefault(a, []).append(k)
+    long_alias = {k: [a for a in aliases(k) if len(a) >= 25] for k in kids}
+    for title, group in by_text.items():
+        ft = " " + fold_txt(title) + " "
+        for a, ks in alias_index.items():
+            if f" {a} " in ft:
+                text_body.setdefault(title, set()).update(ks)
+        if re.search(r"administration centrale|organisation (interne )?du secr[ée]tariat g[ée]n[ée]ral|missions et .*organisation", title, re.I):
+            # a text that organises a whole ministry's central administration names each direction in its articles
+            body_text = " " + fold_txt(" ".join(" ".join(article_lines(a["xml"])) for a in group)) + " "
+            for k, als in long_alias.items():
+                if any(f" {a} " in body_text for a in als):
+                    text_body.setdefault(title, set()).add(k)
+    cand: dict[str, tuple[str, dict, list[str], str]] = {}   # unit key -> (remit, article, segment, title)
+    for title, bodies in text_body.items():
+        units: dict[str, list[str]] = {}      # token string -> tokens (one entry per distinct name)
+        owners: dict[str, list[str]] = {}     # token string -> the units (keys) that bear that name
+        for b in bodies:
+            for d in [*descendants(b), *([b] if by_key[b][1] else [])]:   # the body itself too (a direction named in its own arrete), never a market's top
+                u = unit_tokens(by_key[d][2])
+                if len(u) >= 2 and (len(u) >= 3 or u[0] in UNIT_WORDS):
+                    units[" ".join(u)] = u
+                    owners.setdefault(" ".join(u), []).append(d)
+        if not units:
+            continue
+        group_lines = [article_lines(a["xml"]) for a in by_text[title]]
+        group_text = " " + fold_txt(title + " " + " ".join(" ".join(x) for x in group_lines)) + " "
+
+        def belongs(key: str) -> bool:
+            """A name borne by several units (the same body held twice in the map, or two services each with a
+            'bureau des ressources humaines'): the unit takes the text only when its parent is named in the
+            same arrete. A name borne once needs no check."""
+            par = by_key[key][1]
+            return bool(par) and (par in by_key) and any(f" {a} " in group_text for a in aliases(par))
+
+        for a, lines in zip(by_text[title], group_lines):
+            for tk, seg in remit_segments(lines, units).items():
+                r = segment_remit(seg, units[tk])
+                if not r:
+                    continue
+                ks = owners[tk]
+                for key in ks if len(ks) == 1 else [k for k in ks if belongs(k)]:
+                    if key not in cand or (a["date_debut"], len(r)) > (cand[key][1]["date_debut"], len(cand[key][0])):
+                        cand[key] = (r, a, seg, title)
+    if os.environ.get("REMITS_DUMP"):     # review aid: every candidate, one JSON per line
+        Path(os.environ["REMITS_DUMP"]).write_text("\n".join(json.dumps({"key": k, "name": by_key[k][2], "remit": v[0], "title": v[3], "art": v[1]["num"]}, ensure_ascii=False) for k, v in sorted(cand.items())))
+    c = dict(new=0, new_units=0, already=0, no_quote=0)
+    per_body: dict[str, int] = {}
+    samples: list[str] = []
+    for key, (remit, a, seg, title) in sorted(cand.items()):
+        lines = article_lines(a["xml"])
+        stripped = "\n".join(lines)
+        q = quote_of(seg, stripped)
+        if not q:
+            c["no_quote"] += 1
+            continue
+        if key in held:
+            c["already"] += 1
+            continue
+        raw = a["xml"].encode()
+        url = f"https://www.legifrance.gouv.fr/loda/article_lc/{a['id']}"
+        sha = store_page(con, raw, url, stripped, src, bucket, apply, "legi-article-xml-v1", "application/xml")
+        cite = {"sha256": sha, "url": url, "located": True, "quote": q, "legifrance_article": a["id"], "text": title,
+                "article": a["num"], "fetched_via": LEGI_URL + " (DILA open data of the Legifrance texts; legifrance.gouv.fr itself refuses automated requests)",
+                "member": a["member"]}
+        write_remit(con, key, remit, cite, batch, f"Article {a['num']} of the {title}: the tasks assigned to this unit", apply)
+        c["new"] += 1
+        c["new_units"] += by_key[key][3] == "unit"
+        top = key.split(".")[1] if key.count(".") else key
+        per_body[top] = per_body.get(top, 0) + 1
+        if len(samples) < 3:
+            samples.append(f"{key}: {remit[:200]}")
+    before = len(held_in(held, con, "FR"))
+    counts = {"units in the map": units_total, "units with a remit before": before,
+              "arretes read (in-force organisation texts)": len(by_text), "of which matched to a body in the map": len(text_body),
+              "remits new (units + divisions)": c["new"], "of which units": c["new_units"], "already held (kept)": c["already"],
+              "units with a remit after (this source alone)": before + c["new_units"],
+              "unmatched: unit not found as a heading of an in-force article": units_total - c["new_units"] - c["already"] - before,
+              "unmatched: heading found, quote not located": c["no_quote"],
+              "new by ministry/body": ", ".join(f"{k} {v}" for k, v in sorted(per_body.items(), key=lambda x: -x[1])[:12])}
+    return counts, [f"  sample: {x}" for x in samples]
+
+
+RUNNERS = {"FR": run_fr, "DE": run_de, "EU": run_eu, "FR_ARRETES": run_fr_arretes}
 BUCKET = None
 
 
-def load(db_url: str, *, apply: bool, market: str) -> tuple[dict, list[str]]:
+def load(db_url: str, *, apply: bool, market: str, articles: list[str] | None = None) -> tuple[dict, list[str]]:
     from mandate.grounding.bucket import bucket_from_env  # noqa: PLC0415
     if market not in RUNNERS:
         raise Drift(f"no remit source for {market} yet (FR, DE, EU)")
@@ -404,7 +693,8 @@ def load(db_url: str, *, apply: bool, market: str) -> tuple[dict, list[str]]:
     with psycopg.connect(db_url) as con:
         con.execute("SET search_path = capital, public")
         src = ensure_source(con, "capital.remits", "Official remit texts of units (registers and ministry charts)", publisher="various official") if apply else None
-        counts, report = RUNNERS[market](con, apply=apply, bucket=bucket, src=src)
+        kw = {"articles_paths": articles} if market == "FR_ARRETES" else {}
+        counts, report = RUNNERS[market](con, apply=apply, bucket=bucket, src=src, **kw)
         if not apply:
             con.rollback()
     return counts, report
@@ -415,9 +705,14 @@ def main() -> int:
     ap.add_argument("--database-url", required=True)
     ap.add_argument("--market", required=True)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--legi-articles", action="append", default=[], help="FR_ARRETES: JSONL of in-force organisation articles (see --legi-scan)")
+    ap.add_argument("--legi-scan", nargs=2, metavar=("DUMP.tar.gz", "OUT.jsonl"), help="FR_ARRETES: build the JSONL from the DILA LEGI dump (%s)" % LEGI_URL)
     a = ap.parse_args()
+    if a.legi_scan:
+        print(f"{legi_scan(*a.legi_scan)} articles kept")
+        return 0
     try:
-        counts, report = load(a.database_url, apply=a.apply, market=a.market.upper())
+        counts, report = load(a.database_url, apply=a.apply, market=a.market.upper(), articles=a.legi_articles)
     except Drift as e:
         print(f"REFUSED (drift): {e}", file=sys.stderr)
         return 3
