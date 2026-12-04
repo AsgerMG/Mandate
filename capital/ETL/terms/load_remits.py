@@ -310,7 +310,7 @@ def run_de(con, *, apply: bool, bucket, src) -> tuple[dict, list[str]]:
         r = con.execute("SELECT text FROM grounding.document_versions WHERE sha256 = %s", (sha,)).fetchone()
         charts[key] = {"sha256": sha, "url": url, "text": (r[0] if r else "") or ""}
     batch = "remits_de_" + dt.date.today().strftime("%Y_%m_%d")
-    c = dict(new=0, already=0, name_is_remit=0, no_structure=0, no_task=0, no_quote=0, no_chart=0)
+    c = dict(new=0, new_units=0, already=0, name_is_remit=0, no_structure=0, no_task=0, no_quote=0, no_chart=0)
     per_min: dict[str, int] = {}
     samples: list[str] = []
     boxes: dict[str, dict] = {}   # chart key -> {boxes, derived text, sha}
@@ -364,15 +364,16 @@ def run_de(con, *, apply: bool, bucket, src) -> tuple[dict, list[str]]:
                 reason = "Task line printed in the ministry's Organisationsplan beside the unit's code"
             write_remit(con, key, text, cite, batch, reason, apply)
             c["new"] += 1
+            c["new_units"] += kind == "unit"
             m = key.split(".")[1]
             per_min[m] = per_min.get(m, 0) + 1
             if len(samples) < 3 and (task or len(samples) < 2):
                 samples.append(f"{key}: {text[:200]}")
     before = len(held_in(held, con, "DE"))
-    counts = {"units in the map": units_total, "with a remit before": before, "remits new": c["new"],
-              "units with a remit after (incl. divisions written)": before + c["new"], "already held (kept)": c["already"],
+    counts = {"units in the map": units_total, "with a remit before": before, "remits new (units + divisions)": c["new"], "of which units": c["new_units"],
+              "units with a remit after": before + c["new_units"], "already held (kept)": c["already"],
               "name already is code + task (nothing to add)": c["name_is_remit"],
-              "unmatched: no code in the structure file (name only)": c["no_structure"],
+              "no code printed in the chart (the name is the task line)": c["no_structure"],
               "unmatched: code-only name, no task line found in the chart": c["no_task"],
               "unmatched: chart quote not located": c["no_quote"], "unmatched: no chart held": c["no_chart"],
               "new by body": ", ".join(f"{k} {v}" for k, v in sorted(per_min.items(), key=lambda x: -x[1]))}
