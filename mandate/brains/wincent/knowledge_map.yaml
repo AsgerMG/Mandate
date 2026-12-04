@@ -504,9 +504,9 @@ markets:
   IT:
     institutions:
       - {key: it.stato, name: Italian state, kind: ministry, level: national}
-      - {key: it.mimit, name: Ministry of Enterprises and Made in Italy (MIMIT), kind: ministry, parent: it.stato, level: national}
-      - {key: it.mimit.dgiai, name: MIMIT Directorate General for Business Incentives (DGIAI), kind: division, parent: it.mimit, level: national}
-      - {key: "it.mimit.dgind", name: "MIMIT Directorate General for Industrial Policy, Innovation and SMEs (DGIND)", kind: "division", parent: "it.mimit", level: "national"}
+      - {key: it.mimit, name: Ministry of Enterprises and Made in Italy (MIMIT), kind: ministry, parent: it.stato, level: national, register: "it_indicepa:m_svec"}
+      - {key: it.mimit.dgiai, name: MIMIT Directorate General for Business Incentives (DGIAI), kind: division, parent: it.mimit, level: national, register: "it_indicepa:F7BW21"}
+      - {key: "it.mimit.dgind", name: "MIMIT Directorate General for Industrial Policy, Innovation and SMEs (DGIND)", kind: "division", parent: "it.mimit", level: "national", register: "it_indicepa:EW3UOD"}
       - {key: it.fdg, name: SME Guarantee Fund (Fondo di Garanzia per le PMI) and its management board, kind: programme, parent: it.mimit, level: national}
       - {key: it.mef, name: Ministry of Economy and Finance (MEF), kind: ministry, parent: it.stato, level: national}
       - {key: it.mur, name: Ministry of University and Research (MUR), kind: ministry, parent: it.stato, level: national}
@@ -981,6 +981,8 @@ markets:
       - {key: uk.tsc, name: Treasury Committee, kind: committee, parent: uk.commons, level: national}
       - {key: "uk.sit", name: "Science, Innovation and Technology Committee", kind: "committee", parent: "uk.commons", level: "national"}
       - {key: "uk.bist", name: "Department for Business, Innovation, Science and Trade (BIST; replaced DBT and DSIT in 2026)", kind: "ministry", parent: "uk.gov", level: "national"}
+      - {key: "uk.bist.organogram", name: "BIST senior-staff organogram (Director General, Director and Deputy Director posts of the former DBT, 30 September 2026)", kind: "division", parent: "uk.bist", level: "national"}  # carries the organogram chart; the posts hang under the body by reports-to
+      - {key: "uk.ukef.organogram", name: "UKEF senior-staff organogram (September 2025)", kind: "division", parent: "uk.ukef", level: "national"}  # carries the UKEF senior post dataset
       - {key: "uk.dcms", name: "Department for Digital, Culture, Media and Sport (DCMS)", kind: "ministry", parent: "uk.gov", level: "national"}
       - {key: "uk.desnz", name: "Department for Energy Security and Net Zero (DESNZ)", kind: "ministry", parent: "uk.gov", level: "national"}
       - {key: "uk.mod", name: "Ministry of Defence", kind: "ministry", parent: "uk.gov", level: "national"}
@@ -1131,6 +1133,8 @@ markets:
       - {key: "uk.tsc", url: "https://committees-api.parliament.uk/api/Committees/158/Members?MembershipStatus=Current", cadence: "monthly"}  # Parliament committees API, current members of the Treasury Committee (id 158); chair Dame Meg Hillier
       - {key: "uk.sit", url: "https://committees-api.parliament.uk/api/Committees/135/Members?MembershipStatus=Current", cadence: "monthly"}  # Parliament committees API, current members of the Commons Science and Technology Committee (id 135); chair Dame Chi Onwurah
       - {key: "uk.bist", url: "https://www.gov.uk/government/organisations/department-for-business-innovation-science-and-trade/about/our-governance", cadence: "monthly"}  # loaded; Board chaired by the Secretary of State, committees
+      - {key: "uk.bist.organogram", url: "https://s3-eu-west-1.amazonaws.com/datagovuk-production-ckan-organogram/organogram-department-for-international-trade/resources/2026-11-19T11-43-07Z-2026-09-30-organogram-senior.csv", cadence: "monthly"}  # data.gov.uk dataset under the BIST organisation, "Organogram of Staff Roles & Salaries for the department for Business and Trade", senior posts at 30 Sep 2026 (published 19 Nov 2026); BIST has no organogram of its own yet. Names shown for SCS posts that disclose them, N/D otherwise
+      - {key: "uk.ukef.organogram", url: "https://assets.publishing.service.gov.uk/media/692edcd0a245b0985f0343eb/September_2025_Senior_Post_Dataset.csv", cadence: "monthly"}  # GOV.UK UKEF staff data and organogram, senior post dataset, September 2025 (newest published; collection updated 10 Dec 2025)
       - {key: "uk.desnz", url: "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero/about/our-governance", cadence: "monthly"}  # loaded
       - {key: "uk.mod", url: "https://www.gov.uk/government/organisations/ministry-of-defence/about/our-governance", cadence: "monthly"}  # loaded
       - {key: "uk.dcms", url: "https://www.gov.uk/government/organisations/department-for-digital-culture-media-sport/about/our-governance", cadence: "monthly"}  # loaded
