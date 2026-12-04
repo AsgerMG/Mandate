@@ -81,6 +81,18 @@ def ocr_pdf(data: bytes) -> str:
 def extract(data: bytes, mime: str) -> tuple[str | None, str | None]:
     """The grounding extractor, with an OCR fallback for charts published as images in a PDF
     (owner, 18 Nov). The extractor name says which one produced the text."""
+    if (mime or "").startswith("image/"):  # a chart published as a bare image (Invitalia's organigramma PNG): OCR, line mode
+        import shutil
+        import subprocess
+        import tempfile
+        if shutil.which("tesseract"):
+            with tempfile.TemporaryDirectory() as d:
+                img = Path(d) / "chart"
+                img.write_bytes(data)
+                r = subprocess.run(["tesseract", str(img), "-", "-l", "ita+eng" if "ita" in subprocess.run(["tesseract", "--list-langs"], capture_output=True, text=True).stdout else "eng", "--psm", "6"],
+                                   capture_output=True, text=True)
+                if r.stdout.strip():
+                    return r.stdout, "ocr.tesseract.image.psm6.v1"
     text, name = extractor(data, mime)
     is_pdf = (mime or "").startswith("application/pdf") or data[:5] == b"%PDF-"
     if is_pdf and len(text or "") < OCR_MIN_CHARS_PER_PAGE * pdf_pages(data):
