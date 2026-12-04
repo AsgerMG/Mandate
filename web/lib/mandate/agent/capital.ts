@@ -1010,7 +1010,19 @@ export async function institutionTree(port: CapitalPort, input: { market: string
     const depthOf = (k: string) => { let d = 0; let c = rows.find((x) => x.key === k)?.parent_key; while (c && d < 12 && c !== root?.key) { d++; c = rows.find((x) => x.key === c)?.parent_key; } return d; };
     const scored = scope.map((r) => ({ r, s: words.filter((w) => fold(`${r.name} ${r.role ?? ""} ${r.key}`).includes(w)).length }))
       .filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.r.key.length - b.r.key.length).slice(0, NODE_LIMIT);
-    for (const { r } of scored) out.push({ ...r, citations: undefined, depth: depthOf(r.key) } as never);
+    // each hit comes WITH its chain of parents up to the root (4 Dec: hits came back as a flat list, so the brief
+    // and the board stayed at one layer while the graph holds 5-7: the brain never saw ministry > directorate > unit)
+    const byKeyQ = new Map(rows.map((r) => [r.key, r]));
+    const seen = new Set<string>();
+    for (const { r } of scored) {
+      const chain: InstitutionRow[] = [];
+      for (let c: InstitutionRow | undefined = r; c && chain.length < 12; c = c.parent_key ? byKeyQ.get(c.parent_key) : undefined) {
+        chain.unshift(c);
+        if (root && c.key === root.key) break;
+      }
+      for (const c of chain) if (!seen.has(c.key)) { seen.add(c.key); out.push({ ...c, citations: undefined, depth: depthOf(c.key), ...(c.key === r.key ? { match: true } : {}) } as never); }
+      if (out.length >= NODE_LIMIT) break;
+    }
     if (!out.length) queryNote = `no body or unit matched '${input.query}'; the top of the tree is shown instead: ask by a body's name or key`;
   }
   const walk = (r: InstitutionRow, d: number) => {
@@ -1023,12 +1035,13 @@ export async function institutionTree(port: CapitalPort, input: { market: string
   const nodes = [];
   for (const n of out) {
     const r = byKey.get(n.key)!;
-    nodes.push({ key: r.key, parent: r.parent_key, kind: r.kind, level: r.level, name: r.name,
+    nodes.push({ key: r.key, parent: r.parent_key, kind: r.kind, level: r.level, name: r.name, depth: n.depth,
+      ...((n as { match?: boolean }).match ? { match: true } : {}),
       ...(r.role ? { remit: r.role } : {}), ...(r.website ? { website: r.website } : {}),
       children: (kids.get(r.key) ?? []).length, ...(await citeAll(r.citations, r.name, cite)) });
   }
   return { market, root: root?.key ?? null, depth, nodes, truncated: out.length >= NODE_LIMIT,
-    ...(queryNote ? { query_note: queryNote } : {}), note: "From the institutions' official org charts. Draw it as a `hierarchies` entry; ask for a sub-node (institution: its key) to go deeper." };
+    ...(queryNote ? { query_note: queryNote } : {}), note: "From the institutions' official org charts. With a query, each match (match: true) comes with its chain of parents: draw the chain from the ministry down to the unit as a `hierarchies` entry. Ask for a sub-node (institution: its key) or a higher depth (up to 4) to go deeper." };
 }
 
 /**
@@ -1113,7 +1126,11 @@ export async function findStakeholders(port: CapitalPort, input: { market: strin
   const out = [];
   for (const { p, depth, rank } of ranked.slice(0, PEOPLE_LIMIT)) {
     // a post whose register names no one ("-- --", "Vacante") has no holder: say so, never print a placeholder
-    out.push({ role: p.role, holder: p.holder_name, ...(p.holder_name ? {} : { holder_note: "the official source names no holder for this post (vacant or not stated)" }), unit: unitName.get(p.institution_key) ?? p.institution_key, unit_key: p.institution_key,
+    // the unit's full path from the body asked about ("BMWE > Abteilung I > Unterabteilung I B > Referat I B 3"):
+    // the chain a client is walked down (4 Dec: briefs stopped at one layer)
+    const path: string[] = [];
+    for (let c: string | null | undefined = p.institution_key; c && path.length < 12; c = c === root.key ? null : parentOf.get(c)) path.unshift(unitName.get(c) ?? c);
+    out.push({ unit_path: path.join(" > "), role: p.role, holder: p.holder_name, ...(p.holder_name ? {} : { holder_note: "the official source names no holder for this post (vacant or not stated)" }), unit: unitName.get(p.institution_key) ?? p.institution_key, unit_key: p.institution_key,
       ...(unitRemit.get(p.institution_key) ? { remit: unitRemit.get(p.institution_key) } : {}),
       level: depth, seniority: ["head", "deputy", "director / unit head", "other", "staff"][rank], as_of: p.last_verified,
       // a register the bodies fill in themselves is only as current as they keep it (IndicePA: 118 of

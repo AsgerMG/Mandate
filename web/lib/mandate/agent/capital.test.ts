@@ -134,12 +134,33 @@ describe("a unit's remit: returned and searchable", () => {
 
   it("institution_tree finds the unit by a word only its remit holds", async () => {
     const r = await institutionTree(port, { market: "DE", institution: "de.bmwe", query: "GRW" }, async () => null) as { nodes: Node[] };
-    expect(r.nodes.map((n) => n.key)).toEqual(["de.bmwe.ref_i_b3"]);
+    // the hit comes with its chain of parents (here the ministry above it)
+    expect(r.nodes.map((n) => n.key)).toEqual(["de.bmwe", "de.bmwe.ref_i_b3"]);
   });
 
   it("stakeholders carries the unit's remit on its people and finds them by it", async () => {
     const r = await findStakeholders(port, { market: "DE", institution: "de.bmwe", query: "GRW" }, async () => null) as { people: { holder: string; remit?: string }[] };
     expect(r.people.map((p) => p.holder)).toEqual(["A B"]);
     expect(r.people[0].remit).toBe(remit);
+  });
+});
+
+describe("the org chain, not just the top", () => {
+  const rows = [
+    { key: "de.bmwe", parent_key: null, name: "BMWE", kind: "ministry", market: "DE", citations: [] },
+    { key: "de.bmwe.i", parent_key: "de.bmwe", name: "Abteilung I", kind: "division", market: "DE", citations: [] },
+    { key: "de.bmwe.ib", parent_key: "de.bmwe.i", name: "Unterabteilung I B", kind: "unit", market: "DE", citations: [] },
+    { key: "de.bmwe.ib3", parent_key: "de.bmwe.ib", name: "Referat I B 3: Regionale Wirtschaftspolitik; GRW", kind: "unit", market: "DE", citations: [] }];
+  it("returns a search hit with its chain of parents, the hit marked", async () => {
+    const port = { institutions: async () => rows } as unknown as CapitalPort;
+    const r = await institutionTree(port, { market: "DE", query: "GRW" }, async () => null) as { nodes: { key: string; match?: boolean }[] };
+    expect(r.nodes.map((n) => n.key)).toEqual(["de.bmwe", "de.bmwe.i", "de.bmwe.ib", "de.bmwe.ib3"]);
+    expect(r.nodes.find((n) => n.match)?.key).toBe("de.bmwe.ib3");
+  });
+  it("gives each person the path from the body down to their unit", async () => {
+    const port = { institutions: async () => rows,
+      stakeholders: async () => [{ key: "de.bmwe.ib3.head", institution_key: "de.bmwe.ib3", role: "Referatsleiter", holder_name: "Dr. Alm", last_verified: "2026-11-18", citations: [] }] } as unknown as CapitalPort;
+    const r = await findStakeholders(port, { market: "DE", institution: "de.bmwe" }, async () => null) as { people: { unit_path: string }[] };
+    expect(r.people[0].unit_path).toBe("BMWE > Abteilung I > Unterabteilung I B > Referat I B 3: Regionale Wirtschaftspolitik; GRW");
   });
 });
