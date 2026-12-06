@@ -20,6 +20,7 @@ No model, no API credits.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -39,6 +40,12 @@ MARKET = "DE"  # default; --market picks another; input capital/reference/graph_
 def load(db_url: str, *, apply: bool, market: str = MARKET) -> tuple[dict, list[str]]:
     MARKET_ = market
     d = yaml.safe_load((REPO / "capital" / "reference" / f"graph_{market.lower()}" / "structure.yaml").read_text())
+    # the database accepts only keys matching ^[a-z0-9_.]+$ (institutions_key_check): say so in the DRY RUN, not at
+    # apply (6 Dec: 54 UK organogram keys with capitals passed the dry run and failed the approved apply)
+    bad = sorted({x.get(f) for sec in ("units", "people") for x in d.get(sec) or [] for f in ("key", "parent", "unit")
+                  if isinstance(x.get(f), str) and not re.fullmatch(r"[a-z0-9_.]+", x[f])})
+    if bad:
+        raise SystemExit(f"{len(bad)} keys the database refuses (only a-z, 0-9, _ and .): {', '.join(bad[:8])}")
     units, people = d.get("units") or [], d.get("people") or []
     report: list[str] = []
     counts: dict = {}
