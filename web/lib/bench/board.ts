@@ -599,6 +599,11 @@ export function mergeBoard(base: Board, next: Board, fresh: Set<string> | null =
       ...base.roadmap, ...r,
       tracks: byId(base.roadmap?.tracks, r.tracks, null, "track", (x, y) => ({ ...x, ...y, steps: byId(x.steps, y.steps, null, "") })),
     };
+    // a step id is unique across the roadmap: a later block that places a step in another track MOVES it there
+    // (4 Dec: "Fund the EU company" moved from Q2 2027 to Later and was drawn in both, a duplicate React key)
+    const placedIn = new Map<string, string>();
+    for (const t of r.tracks) for (const s of t.steps) placedIn.set(s.id, t.id);
+    out.roadmap.tracks = out.roadmap.tracks.map((t) => ({ ...t, steps: t.steps.filter((s) => !placedIn.has(s.id) || placedIn.get(s.id) === t.id) }));
     for (const t of r.tracks) for (const s of t.steps) fresh?.add(`roadmap:${s.id}`);
   }
   if (next.stakeholders) {

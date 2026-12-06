@@ -266,3 +266,12 @@ describe("hierarchies, networks and gates", () => {
     expect(readBoard({ stage: "prioritise" }).stage).toBe("prioritise");
   });
 });
+
+describe("the roadmap across turns", () => {
+  it("moves a step that a later turn places in another track, never shows it twice", () => {
+    const turn = (track: string, start: number) => ({ role: "agent", text: "ok\n" + fence({ roadmap: { tracks: [{ id: track, label: track, steps: [{ id: "capital", label: "Fund the EU company", owner: "client", status: "planned", start, end: start + 1 }] }] } }) });
+    const b = foldBoard([turn("q2", 6), { role: "user", text: "later then" }, turn("later", 9)]).board;
+    const where = b.roadmap!.tracks.filter((t) => t.steps.some((s) => s.id === "capital")).map((t) => t.id);
+    expect(where).toEqual(["later"]);
+  });
+});
