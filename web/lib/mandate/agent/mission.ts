@@ -13,6 +13,7 @@
  * and the refusal comes back to the model as a tool error to fix.
  */
 import type Anthropic from "@anthropic-ai/sdk";
+import { checkBrief } from "./briefcheck";
 import { currentCost } from "@/lib/intelligence/cost";
 import type { CompanyProfile } from "../profile";
 import type {
@@ -224,6 +225,11 @@ export function wincentTools(ctx: Ctx) {
         depth: { type: "number", description: "levels below the start, 1-4, default 2" },
         query: str("optional: words in a unit's name or remit, e.g. 'Mittelstand', 'Gründung'"),
       }, ["market"]),
+      tool("check_brief", "The pre-send check, run BEFORE sending: a brief (kind 'brief', with the fronts the client named, e.g. ['Germany', 'Italy', 'United Kingdom']) or any reply (kind 'turn'). Returns ok and the problems: page one over 450 words, a missing page-one section, moves without a date, a named front with no row in 'Who to talk to' (the Route column names the country) and no parked line, no regional body, an unchecked 'by function' row, too many 'unverified' on page one, a turn's prose over 250 words. Fix every problem and check again until ok.", {
+        text: str("the full reply or brief as you would send it"),
+        kind: str("'brief' or 'turn'"),
+        fronts: { type: "array", items: { type: "string" }, description: "for a brief: every country, region or option the client named" },
+      }, ["text"]),
       tool("network", "How an institution is tied to others: who oversees, funds, mandates, owns, sits on, appoints to or delegates to whom, each tie cited to the official page; plus the people who appear in the org charts of more than one institution (bridges). Draw it as a `networks` entry.", {
         market: str("ISO2 or country name, e.g. DE"),
         institution: str("a node key or name from institution_tree, e.g. 'de.kfw' or 'BMWE'"),
@@ -274,6 +280,7 @@ export function wincentTools(ctx: Ctx) {
         (sha, quote, label, span) => cite(ctx, "wincent", "match_status")(sha, null, quote, label, span)) },
       institution_tree: { required: ["market"], run: (i: Record<string, unknown>) => institutionTree(c, i as never,
         (sha, quote, label, span) => cite(ctx, "wincent", "institution_tree")(sha, null, quote, label, span)) },
+      check_brief: { required: ["text"], run: async (i: Record<string, unknown>) => checkBrief({ text: String(i.text ?? ""), kind: i.kind === "turn" ? "turn" : "brief", fronts: Array.isArray(i.fronts) ? i.fronts.map(String) : [] }) },
       network: { required: ["market", "institution"], run: (i: Record<string, unknown>) => findNetwork(c, i as never,
         (sha, quote, label, span) => cite(ctx, "wincent", "network")(sha, null, quote, label, span)) },
       processes: { required: ["market"], run: (i: Record<string, unknown>) => findProcesses(c, i as never,

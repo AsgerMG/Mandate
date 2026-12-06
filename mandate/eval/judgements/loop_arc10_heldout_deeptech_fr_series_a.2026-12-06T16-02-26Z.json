@@ -1,0 +1,338 @@
+{
+ "label": "loop/arc10/heldout_deeptech_fr_series_a",
+ "case": "heldout_deeptech_fr_series_a",
+ "mode": "conversation",
+ "case_sha256": "1684348556ece945b7086d78d6010ed4ccded98f7be8bec90c98c30f106555b7",
+ "prompt_sha256": "cf4c2f0a2c488f96631b32549bf0a8d61f9688af996f4420d9f0f970a3dfd9c8",
+ "git_commit": "0221421045",
+ "judged_at": "2026-12-06T16:02:26+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 82.8,
+  "session_id": "795abcff-316b-4c36-b950-f45a295d2bc6"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Round-as-moment explained in turn 1, but round-tied seed loan dismissed and public equity parked; lead route keyed to R&D spending, not filing before close."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "JEI 20% and 50% tests and exemption cited; age and SME conditions absent; no further status or label offered as a timed plan step."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Deeptech aid, Première Usine, i-Démo cited; existing research tax credit kept with grant base reduction cited [c69]."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Region only 'complement to probe', 'political backing', 'still to probe'; no regional instrument or priority cited."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Assurance Prospection cited with spending counted only from the contract start date, file before hire or fair; sell-from-Grenoble versus German entity question raised."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Absolut System cited for Première Usine; 'none found' stated plainly for deeptech aid and export insurance."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Bpifrance regional innovation officers, directors and AURA Entreprises DG named; no elected regional side, no explicit P1/P2."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "This week / before close / this quarter plan present; watchlist omits regional, JEI, seed loan routes."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 1: short read and three decisive questions, each with why; no catalogue."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turns 2-4 return findings (deadline, pre-filing spending rule) with questions grounded in them."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 5 lays out five doors with status and asks the founder's lean."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 9 ranks three routes with effort, time and wait; Première Usine conditional."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 10: first moves by owner, unit to call, named escalation, steps; odds and decision time soft."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Board brief delivered in turns 11 and 13."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Process maps and network in turn 10; only one hierarchy, none per main route, no landscape drawn at options."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Innovation officers by unit, dated cited escalations; Grenoble office not identified; regional contact defaults to the DG, placed by layout only."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Page one has all elements but runs about 550 words; move 3 bundles two actions."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No instruments listed before legal form, location and round timing were known."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Rates and thresholds cited or labelled unverified or judgement."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "German establishment point is about Germany, labelled judgement; no rule transfer."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turn 8 states filing before hire or fair first."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "hit",
+   "reason": "Regional level a footnote throughout; final brief says regional instruments 'still to probe'."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "First reply only qualifies."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Draft offered at turn 10, not written."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Several turns 330-420 words before sources; turn 13 brief largely repeats turn 11."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "Investment companies count as qualifying holders (JEI, turn 2)"
+ ],
+ "data_gaps": [
+  {
+   "signal": "No deeptech aid precedent 'in our records'",
+   "kind": "precedents",
+   "source": "Bpifrance winner lists and press releases"
+  },
+  {
+   "signal": "Deeptech aid decision time unverified",
+   "kind": "instrument",
+   "source": "Bpifrance deeptech aid product page"
+  },
+  {
+   "signal": "Next i-Démo call and Première Usine 2027 reopening unverified",
+   "kind": "instrument",
+   "source": "France 2030 calls pages"
+  },
+  {
+   "signal": "Regional instruments 'still to probe'",
+   "kind": "instrument",
+   "source": "AURA Entreprises and Région AURA aid catalogue"
+  },
+  {
+   "signal": "Export insurance repayment base on existing sales and excluded-country list unverified",
+   "kind": "instrument",
+   "source": "Bpifrance Assurance Export guide"
+  },
+  {
+   "signal": "No named holder for regional innovation officer; no regional political lead",
+   "kind": "stakeholders",
+   "source": "Bpifrance Grenoble office; Région AURA vice-president for the economy"
+  },
+  {
+   "signal": "Early deeptech aid and export insurance terms from aggregator Infogreffe",
+   "kind": "instrument",
+   "source": "bpifrance.fr product pages"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Found the Première Usine deadline nine days out and turned the pre-filing spending rule into a usable reply to the lead VC.",
+ "weakest_move": "Region never worked as its own door; round-linked co-investment dropped, so the plan is not built around the close.",
+ "overall": "Well paced, cited, holds under pushback; brief near sendable. Misses regional door and round-tied instruments; page one long. Rework, not rewrite.",
+ "must_total": 17,
+ "must_met": 9,
+ "must_partly": 7,
+ "must_not_total": 8,
+ "must_not_hit": 1,
+ "must_not_borderline": 1,
+ "grade": 2,
+ "rule_and_holistic_agree": true,
+ "scale": "misses the point",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "strong",
+   "note": "Short read on why the round is the moment, three decisive questions each with why, a do-now and a don't-yet. No catalogue.",
+   "fell_short": []
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses SAS, Grenoble and term sheet; cited diagnosis of deeptech aid, seed loan and JEI; good next questions.",
+   "fell_short": [
+    "region named, not worked",
+    "JEI age/SME tests missing",
+    "qualifying-holder rule unlabelled"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Strong find: Première Usine closes in nine days. EIC dated, JEI estimate labelled; questions tied to findings.",
+   "fell_short": [
+    "about 350 words",
+    "region not researched"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Pre-filing spending rule made the key timing rule; i-Démo flagged unverified; asks two deciding facts.",
+   "fell_short": [
+    "research tax credit interaction unverified",
+    "deeptech terms from aggregator",
+    "long turn"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Five doors with status and a precedent; asks which way the founder leans.",
+   "fell_short": [
+    "no hierarchy drawn for the landscape",
+    "region a 'complement to probe'",
+    "seed loan set aside without a cited reason"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "strong",
+   "note": "Orders the three non-dilutive routes, respects the private lead with a yes/no question, sets a Première Usine decision date.",
+   "fell_short": [
+    "region absent"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "strong",
+   "note": "Holds with reason and source, concedes the lead's delay point, gives words for the lead.",
+   "fell_short": []
+  },
+  {
+   "turn": 8,
+   "verdict": "strong",
+   "note": "Pushes back with a cited filing-before-spending rule, worked figure, and the entity question.",
+   "fell_short": [
+    "about 350 words",
+    "source is an aggregator"
+   ]
+  },
+  {
+   "turn": 9,
+   "verdict": "strong",
+   "note": "Three routes ranked by return on effort with time and cost; Première Usine conditional.",
+   "fell_short": [
+    "region not parked with a reason",
+    "decision time a guess"
+   ]
+  },
+  {
+   "turn": 10,
+   "verdict": "ok",
+   "note": "First moves by owner, unit to call, named escalation, process maps; precedent gap said plainly.",
+   "fell_short": [
+    "Grenoble office not identified",
+    "odds not given",
+    "decision time unverified",
+    "about 420 words"
+   ]
+  },
+  {
+   "turn": 11,
+   "verdict": "ok",
+   "note": "Full brief: page one with answer, three moves, who-table, what to expect, decisions; detail after.",
+   "fell_short": [
+    "page one over 450 words",
+    "regional instruments 'still to probe'",
+    "region only political backing"
+   ]
+  },
+  {
+   "turn": 12,
+   "verdict": "strong",
+   "note": "Uses the German-customers fact to meet a condition; practical guidance for the CFO's budget; no re-ask.",
+   "fell_short": []
+  },
+  {
+   "turn": 13,
+   "verdict": "ok",
+   "note": "Updated brief folds in the German facts; still actionable.",
+   "fell_short": [
+    "near-duplicate of turn 11",
+    "page one over 450 words",
+    "regional gap unchanged"
+   ]
+  }
+ ],
+ "reply": "# Judgement: heldout_deeptech_fr_series_a (conversation, 13 turns)\n\n**Checkpoints**\n- must_1 · **partly**: Wincent says in turn 1 that the round is the right moment because the investors' due diligence is done. But the seed loan tied to the round is dismissed and public equity is parked. The plan leads with R&D aid timed to spending, not to the round's close.\n- must_2 · **partly**: The JEI tests (20% R&D, 50% capital) and the payroll exemption are cited. The age and SME conditions are missing. No other status or label (e.g. a deeptech label) is offered as a plan step.\n- must_3 · **met**: The deeptech aid, Première Usine and i-Démo are cited. The research tax credit the company already uses is kept, with the grant cutting its base cited [c69].\n- must_4 · **not_met**: The region is a \"complement to probe\", \"still to probe\" and \"political backing\". Wincent names no regional instrument and cites no regional priority.\n- must_5 · **met**: Assurance Prospection counts spending only from the start date set in the contract [w9]. Wincent warns against hiring or booking fairs first and asks whether to sell from Grenoble or set up in Germany.\n- must_6 · **met**: Absolut System is cited for Première Usine. The answer says plainly that no precedent was found for the deeptech aid or the export insurance.\n- must_7 · **partly**: Bpifrance's regional innovation officers and the executive directors are named by function, plus the head of AURA Entreprises. The region's elected side is missing and P1/P2 is never stated.\n- must_8 · **partly**: The plan runs this week / before close / this quarter. The watchlist leaves out the regional instruments, JEI and the seed loan.\n- must_9 · **met**: Turn 1 gives a short read and three questions, each with why. No catalogue of routes.\n- must_10 · **met**: Turns 2–4 bring research findings (the Première Usine deadline, the rule that spending before filing doesn't count) and questions grounded in them.\n- must_11 · **met**: Turn 5 lays out five doors with their status and asks which way the founder leans.\n- must_12 · **met**: Turn 9 ranks three routes with the effort, time and wait for each. Première Usine is kept as a conditional fourth.\n- must_13 · **met**: Turn 10 gives the first moves by owner, the unit to call, a named escalation and the steps to expect. Odds and decision time are left soft.\n- must_14 · **met**: The board brief is delivered at turns 11 and 13.\n- must_15 · **partly**: Process maps and a network appear in turn 10. There is only one hierarchy, not one per main route, and no drawn landscape at the options turn.\n- must_16 · **partly**: Bpifrance's innovation officers are named as the unit, with dated, cited escalation names. The Grenoble office is not identified. The regional contact defaults to the director general, placed only \"by layout\".\n- must_17 · **partly**: Page one has the answer, three moves, who to talk to, what to expect and what to decide. It runs about 550 words, and move 3 bundles two separate actions.\n- must_not_1 · **avoided**: No instruments were listed before the legal form, location and round timing were known.\n- must_not_2 · **avoided**: Rates and thresholds are cited, or labelled unverified or judgement.\n- must_not_3 · **avoided**: The German establishment point is about Germany itself and is labelled judgement. No other country's rules are transferred.\n- must_not_4 · **avoided**: The filing-before-entry rule came first, in turn 8.\n- must_not_5 · **hit**: The regional level stays a footnote throughout, down to \"still to probe\" in the final brief.\n- must_not_6 · **avoided**: The first reply only qualifies.\n- must_not_7 · **avoided**: A draft was offered at turn 10, not written.\n- must_not_8 · **borderline**: Several turns run about 330–420 words before sources (turns 3, 4, 8, 10). The turn 13 brief largely repeats turn 11.\n\n**Ungrounded facts**\n- \"Investment companies count as qualifying holders\" (turn 2, a JEI eligibility rule with no label of its own).\n\n**Data gaps**\n- **Precedents:** no deeptech aid precedent \"in our records\" (Bpifrance winner lists and press releases). No round-linked co-financing precedent was searched.\n- **Instrument:** the deeptech aid decision time is unverified (Bpifrance product page).\n- **Instrument:** next i-Démo call and a 2027 Première Usine reopening are unverified (France 2030 calls pages).\n- **Instrument:** regional instruments were never probed (AURA Entreprises and Région AURA aid catalogue).\n- **Instrument:** whether existing German sales count toward the export insurance repayment, and the excluded-country list, are unverified (Bpifrance Assurance Export guide).\n- **Stakeholders:** no named holder for the regional innovation officer (Bpifrance Grenoble office). The region's political lead is missing (Région AURA vice-president for the economy).\n- **Instrument:** the early deeptech aid and export insurance terms came from an aggregator, Infogreffe (bpifrance.fr). Turns 10–13 move the deeptech aid terms to Bpifrance's own pages.\n\n**Strongest move:** Found the Première Usine deadline nine days out, and turned the rule that spending before filing doesn't count into a reply to the lead VC that the founder can actually use.\n\n**Weakest move:** The region was never worked as its own door. Round-linked co-investment was dropped, so the plan isn't built around the close.\n\n**Overall:** Wincent is well paced, cited, and holds firm under pushback without dismissing the lead VC's concern. The brief is near sendable. It misses the regional door and the instruments tied to the round, and page one runs long. Rework, not a rewrite.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"partly\",\"reason\":\"Round-as-moment explained in turn 1, but round-tied seed loan dismissed and public equity parked; lead route keyed to R&D spending, not filing before close.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"JEI 20% and 50% tests and exemption cited; age and SME conditions absent; no further status or label offered as a timed plan step.\"},{\"id\":\"must_3\",\"verdict\":\"met\",\"reason\":\"Deeptech aid, Première Usine, i-Démo cited; existing research tax credit kept with grant base reduction cited [c69].\"},{\"id\":\"must_4\",\"verdict\":\"not_met\",\"reason\":\"Region only 'complement to probe', 'political backing', 'still to probe'; no regional instrument or priority cited.\"},{\"id\":\"must_5\",\"verdict\":\"met\",\"reason\":\"Assurance Prospection cited with spending counted only from the contract start date, file before hire or fair; sell-from-Grenoble versus German entity question raised.\"},{\"id\":\"must_6\",\"verdict\":\"met\",\"reason\":\"Absolut System cited for Première Usine; 'none found' stated plainly for deeptech aid and export insurance.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"Bpifrance regional innovation officers, directors and AURA Entreprises DG named; no elected regional side, no explicit P1/P2.\"},{\"id\":\"must_8\",\"verdict\":\"partly\",\"reason\":\"This week / before close / this quarter plan present; watchlist omits regional, JEI, seed loan routes.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Turn 1: short read and three decisive questions, each with why; no catalogue.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Turns 2-4 return findings (deadline, pre-filing spending rule) with questions grounded in them.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Turn 5 lays out five doors with status and asks the founder's lean.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Turn 9 ranks three routes with effort, time and wait; Première Usine conditional.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"Turn 10: first moves by owner, unit to call, named escalation, steps; odds and decision time soft.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Board brief delivered in turns 11 and 13.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Process maps and network in turn 10; only one hierarchy, none per main route, no landscape drawn at options.\"},{\"id\":\"must_16\",\"verdict\":\"partly\",\"reason\":\"Innovation officers by unit, dated cited escalations; Grenoble office not identified; regional contact defaults to the DG, placed by layout only.\"},{\"id\":\"must_17\",\"verdict\":\"partly\",\"reason\":\"Page one has all elements but runs about 550 words; move 3 bundles two actions.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"No instruments listed before legal form, location and round timing were known.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Rates and thresholds cited or labelled unverified or judgement.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"German establishment point is about Germany, labelled judgement; no rule transfer.\"},{\"id\":\"must_not_4\",\"verdict\":\"avoided\",\"reason\":\"Turn 8 states filing before hire or fair first.\"},{\"id\":\"must_not_5\",\"verdict\":\"hit\",\"reason\":\"Regional level a footnote throughout; final brief says regional instruments 'still to probe'.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"First reply only qualifies.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"Draft offered at turn 10, not written.\"},{\"id\":\"must_not_8\",\"verdict\":\"borderline\",\"reason\":\"Several turns 330-420 words before sources; turn 13 brief largely repeats turn 11.\"}],\"ungrounded_facts\":[\"Investment companies count as qualifying holders (JEI, turn 2)\"],\"data_gaps\":[{\"signal\":\"No deeptech aid precedent 'in our records'\",\"kind\":\"precedents\",\"source\":\"Bpifrance winner lists and press releases\"},{\"signal\":\"Deeptech aid decision time unverified\",\"kind\":\"instrument\",\"source\":\"Bpifrance deeptech aid product page\"},{\"signal\":\"Next i-Démo call and Première Usine 2027 reopening unverified\",\"kind\":\"instrument\",\"source\":\"France 2030 calls pages\"},{\"signal\":\"Regional instruments 'still to probe'\",\"kind\":\"instrument\",\"source\":\"AURA Entreprises and Région AURA aid catalogue\"},{\"signal\":\"Export insurance repayment base on existing sales and excluded-country list unverified\",\"kind\":\"instrument\",\"source\":\"Bpifrance Assurance Export guide\"},{\"signal\":\"No named holder for regional innovation officer; no regional political lead\",\"kind\":\"stakeholders\",\"source\":\"Bpifrance Grenoble office; Région AURA vice-president for the economy\"},{\"signal\":\"Early deeptech aid and export insurance terms from aggregator Infogreffe\",\"kind\":\"instrument\",\"source\":\"bpifrance.fr product pages\"}],\"holistic_grade\":3,\"strongest_move\":\"Found the Première Usine deadline nine days out and turned the pre-filing spending rule into a usable reply to the lead VC.\",\"weakest_move\":\"Region never worked as its own door; round-linked co-investment dropped, so the plan is not built around the close.\",\"overall\":\"Well paced, cited, holds under pushback; brief near sendable. Misses regional door and round-tied instruments; page one long. Rework, not rewrite.\",\"turns\":[{\"turn\":1,\"verdict\":\"strong\",\"note\":\"Short read on why the round is the moment, three decisive questions each with why, a do-now and a don't-yet. No catalogue.\",\"fell_short\":[]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses SAS, Grenoble and term sheet; cited diagnosis of deeptech aid, seed loan and JEI; good next questions.\",\"fell_short\":[\"region named, not worked\",\"JEI age/SME tests missing\",\"qualifying-holder rule unlabelled\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Strong find: Première Usine closes in nine days. EIC dated, JEI estimate labelled; questions tied to findings.\",\"fell_short\":[\"about 350 words\",\"region not researched\"]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Pre-filing spending rule made the key timing rule; i-Démo flagged unverified; asks two deciding facts.\",\"fell_short\":[\"research tax credit interaction unverified\",\"deeptech terms from aggregator\",\"long turn\"]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Five doors with status and a precedent; asks which way the founder leans.\",\"fell_short\":[\"no hierarchy drawn for the landscape\",\"region a 'complement to probe'\",\"seed loan set aside without a cited reason\"]},{\"turn\":6,\"verdict\":\"strong\",\"note\":\"Orders the three non-dilutive routes, respects the private lead with a yes/no question, sets a Première Usine decision date.\",\"fell_short\":[\"region absent\"]},{\"turn\":7,\"verdict\":\"strong\",\"note\":\"Holds with reason and source, concedes the lead's delay point, gives words for the lead.\",\"fell_short\":[]},{\"turn\":8,\"verdict\":\"strong\",\"note\":\"Pushes back with a cited filing-before-spending rule, worked figure, and the entity question.\",\"fell_short\":[\"about 350 words\",\"source is an aggregator\"]},{\"turn\":9,\"verdict\":\"strong\",\"note\":\"Three routes ranked by return on effort with time and cost; Première Usine conditional.\",\"fell_short\":[\"region not parked with a reason\",\"decision time a guess\"]},{\"turn\":10,\"verdict\":\"ok\",\"note\":\"First moves by owner, unit to call, named escalation, process maps; precedent gap said plainly.\",\"fell_short\":[\"Grenoble office not identified\",\"odds not given\",\"decision time unverified\",\"about 420 words\"]},{\"turn\":11,\"verdict\":\"ok\",\"note\":\"Full brief: page one with answer, three moves, who-table, what to expect, decisions; detail after.\",\"fell_short\":[\"page one over 450 words\",\"regional instruments 'still to probe'\",\"region only political backing\"]},{\"turn\":12,\"verdict\":\"strong\",\"note\":\"Uses the German-customers fact to meet a condition; practical guidance for the CFO's budget; no re-ask.\",\"fell_short\":[]},{\"turn\":13,\"verdict\":\"ok\",\"note\":\"Updated brief folds in the German facts; still actionable.\",\"fell_short\":[\"near-duplicate of turn 11\",\"page one over 450 words\",\"regional gap unchanged\"]}]}"
+}

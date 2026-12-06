@@ -34,6 +34,7 @@ export const TOOL_TABLES: Record<string, string[]> = {
   match_status: ["capital.status_keys", "capital.status_rules", "capital.region_priorities"],
   find_intermediaries: ["capital.intermediaries"],
   institution_tree: ["capital.institutions", "capital.graph_corrections"],
+  check_brief: [],
   stakeholders: ["capital.institutions", "capital.graph_corrections", "capital.stakeholders"],
   network: ["capital.institution_links", "capital.institutions", "capital.graph_corrections", "capital.stakeholders"],
   processes: ["capital.processes", "capital.process_steps", "capital.institution_offers", "capital.institutions", "capital.graph_corrections"],

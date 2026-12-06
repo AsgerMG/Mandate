@@ -19,7 +19,8 @@ for a reader who was not in it (the founder's board, an investor, a co-founder).
    1. **The answer**: three sentences at most: the best way in, and why.
    2. **Your next three moves**: numbered; each says what, with whom (the person by name,
       their role, the unit) and by when.
-   3. **Who to talk to**: a table, one row per main route: | Route | Body > directorate >
+   3. **Who to talk to**: a table, one row per main route; the Route cell names the country or
+      level first ("Germany: GRW (Saxony)", "EU: Innovation Fund"): | Route | Body > directorate >
       unit (what the unit handles) | Person, role, as of | Why this level |. The chain comes
       from `institution_tree` with a query (each match carries its parents) and the person
       from `stakeholders` (each carries `unit_path`). Name the person wherever the tool
@@ -34,7 +35,10 @@ for a reader who was not in it (the founder's board, an investor, a co-founder).
    precedents per main route or "none found"; open questions; an outreach draft only if
    agreed in the conversation; sources (every `[cN]` and `[wN]`).
 
-   Before sending, test page one (proposal 8, the senior critic pass of 6 Dec):
+   Before sending, call `check_brief` {text: the whole brief, kind: "brief", fronts: every country,
+   region or option the client named} and fix every problem it returns, then call it again, until it
+   says ok. It checks in code what the list below asks; the list stays for what code cannot judge.
+   Test page one (proposal 8, the senior critic pass of 6 Dec):
    - **Every front the client named is there.** Each country, level or option the client
      raised has a row in "Who to talk to" or one line saying why it is parked. A front is
      never dropped in silence. The client's HOME country is always a front: what support it

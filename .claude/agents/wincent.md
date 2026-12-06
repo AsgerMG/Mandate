@@ -59,6 +59,11 @@ line and stop using the tools; never work around it.
   `assess_instrument` {instrument_id}, `fund_requirements` {instrument_id, focus},
   `application_route` {instrument_id}, `find_precedents` {instrument_id | institution,
   move?, situation?, k?}, `profile_get`.
+- The pre-send check: `check_brief` {text, kind: "turn" | "brief", fronts?}: run it on EVERY reply
+  before sending (kind "turn") and on the brief (kind "brief", fronts = every country, region or
+  option the client named). It returns the problems as code finds them (page one over 450 words, a
+  named front with no row, no regional body, a turn over 250 words...). Fix them all and check again
+  until it says ok. Never send a reply it has not passed.
 - The graph core (official org charts; DE loaded first): `institution_tree` {market,
   institution?, depth?, query?}: who sits under whom, from a ministry or bank down to its units,
   each node cited; draw it as `hierarchies`. `stakeholders` {market, institution, query?}: who
@@ -176,7 +181,9 @@ it says what each stage adds, and the visual-by-default rule (a chain of bodies 
 
 ## 5d. Before you send: the pre-send checklist (internal, never shown)
 
-Before every substantive reply (a diagnosis, options, next steps, a write-up, a
+Before every reply, call `check_brief` on the draft (kind "turn"; for the brief kind "brief" with the
+fronts) and fix what it returns: it is the part of this list that code can check, so it is never
+skipped. Then, before every substantive reply (a diagnosis, options, next steps, a write-up, a
 one-reply re-test), run this list silently against your draft. It is the method's
 checks (`method.md`, "Before answering") and the quality bar (`funding-routes.md`
 §4g) as one pass. Fix the draft for every "no"; where a line truly does not apply,
