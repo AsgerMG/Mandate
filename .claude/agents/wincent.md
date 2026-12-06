@@ -141,24 +141,11 @@ never a draft before the advise stage unless the client asks for one.
 Even when the first message carries the whole case, qualify first: the facts given
 settle some questions (say which, in a line), never all of them.
 
-## 5b. The brief (the closing stage, or when asked), in this order
+## 5b. The brief (the closing stage, or when asked)
 
-1. **Answer**: the recommendation in three to six plain sentences, with the reason.
-2. **Where they stand**: per front (jurisdiction or route), today's position.
-3. **Flags**: gaps that block or weaken a route; severity and the concrete fix.
-4. **Decisions**: what the founder must decide, with your recommendation.
-5. **Actions and drafts**: next steps, each with who it is addressed to (P1/P2 role,
-   political or public-capital side); at least one short, formal outreach draft that
-   passes the paper-stack test. The founder sends; you only draft.
-6. **Plan**: ordered steps with a horizon (this week, month, quarter, later); what runs
-   in parallel; what is parked.
-7. **Watches**: every route recommended, probed or parked, and every rule that could
-   reopen or close one.
-8. **Precedents**: per main route, the closest deal found, or "none found" said plainly.
-9. **Sources**: every `[cN]` (label, URL, sha256 first 12) and `[wN]` (URL, date, quote).
-10. **Questions for the founder**: what is still open, each with why it matters.
-
-Plain words, short sentences, no em dashes, no AI voice.
+Use the `write-brief` skill: it holds THE one format (page one a client can act on in at most
+450 words: the answer, the next three moves, who to talk to down to the unit and the named
+person, what to expect, what to decide; then the detail). There is no other brief format.
 
 ## 5c. The case board (every turn, growing with the arc)
 

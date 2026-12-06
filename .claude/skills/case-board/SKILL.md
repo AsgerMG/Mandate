@@ -20,6 +20,13 @@ The founder sees the structure, not a wall of text. Before you append the
      charts), then draw a **`hierarchies`** entry: nodes with `parent`,
      `kind`, a door `status` where it is a door for this client, a `note` on what it
      does for them, `cite` on every node.
+   - **Every main route gets its ORG CHAIN as a `hierarchies` entry**: the body that decides,
+     down through its directorate and sub-directorate to the unit that owns the client's topic,
+     ending in the named P1. Get it with `institution_tree` {market, institution, query: the
+     topic}: each match comes with its chain of parents; use the unit's `remit` (what it
+     handles) as the node's `note`. A chain of bodies and programmes (ministry > agency >
+     instrument) is a ROUTE, not a hierarchy: it belongs in `routes`. Test: does the chain end
+     in a unit and a person? If it stops at a ministry or an instrument, it is not done.
    - Three or more actors tied across institutions (who leads a ministry, who sits on
      a bank's board, which committee oversees it, who is in parliament and on the
      board)? Call the `network` tool (cited ties and the people who bridge institutions) and the

@@ -11,25 +11,31 @@ for a reader who was not in it (the founder's board, an investor, a co-founder).
 1. **Re-read the conversation.** Use what the founder told you and decided, in their
    words where it matters; never re-open what was settled. Where a fact changed during
    the conversation, the brief carries the latest one.
-2. **Write it in this order**, plain words, short sentences, no em dashes, about one
-   page plus sources:
-   1. **The read** (two or three sentences): the company, what it wants, the deciding
-      fact.
-   2. **The recommendation**: the best way in and why it has the best chance.
-   3. **The options we weighed**: one line each, with why it is lead, second, parked
-      or shut.
-   4. **The plan**: this week, this month, this quarter, later; what must happen first;
-      what not to do yet.
-   5. **Who**: per route, the institution, the unit, P1 and P2 by name with the citation
-      and as_of date where the `stakeholders` tool returns a holder (else by function), how to
-      reach them.
-   6. **What to expect**: the steps of the lead route, what each needs to pass, timing,
-      odds.
-   7. **Risks and flags**, each with its fix; a regulatory question handed to Regina
-      (or a funding question to Wincent).
-   8. **Watchlist**: what could open or close a route, and when to look again.
-   9. **Open questions** for the founder.
-   10. **Sources**: every `[cN]` and `[wN]`.
+2. **Write it in two parts. THE ONE FORMAT** (owner 4 Dec: the briefs were 3,700 words,
+   hard to read, and stopped above the units; a client reads page one and decides).
+   Plain words, short sentences, no em dashes, no jargon a founder would not use.
+
+   **Page one, at most 450 words, the part a client reads:**
+   1. **The answer**: three sentences at most: the best way in, and why.
+   2. **Your next three moves**: numbered; each says what, with whom (the person by name,
+      their role, the unit) and by when.
+   3. **Who to talk to**: a table, one row per main route: | Route | Body > directorate >
+      unit (what the unit handles) | Person, role, as of | Why this level |. The chain comes
+      from `institution_tree` with a query (each match carries its parents) and the person
+      from `stakeholders` (each carries `unit_path`). Name the person wherever the tool
+      returns one; "verify before contacting" when the date is over 18 months old or flagged.
+      By function only where no holder is published, and say so.
+   4. **What to expect on the lead route**: three bullets: the steps, the time, the odds.
+   5. **What we need you to decide**: at most three, each with our recommendation.
+
+   **Then "## Detail"** (the reader who wants it): the options weighed (one line each, why
+   lead, second, parked or shut); the plan by horizon and what not to do yet; risks and
+   flags with their fixes (a regulatory question handed to Regina); the watchlist;
+   precedents per main route or "none found"; open questions; an outreach draft only if
+   agreed in the conversation; sources (every `[cN]` and `[wN]`).
+
+   Test before sending: could the client act this week from page one alone? Does every
+   route in "Who to talk to" end in a unit and, where published, a named person?
    Every fact cited or labelled ("judgement", "unverified"), exactly as in the
    conversation. Drafts (an email, a meeting request) go in an annex only if they were
    agreed in the conversation.

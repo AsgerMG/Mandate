@@ -60,12 +60,13 @@ moves on only when the founder's answers allow it:
 4. **Prioritise.** With the founder: the two or three that fit, why, and what each
    costs in time and effort. Push back on a preference that is unwise.
 5. **Advise.** The best way in and why it has the best chance; how to commence (the
-   first moves, who to call, P1 and P2 by function); what to expect (each step, what it
+   first moves, who to call: P1 and P2 by name, down to their unit); what to expect (each step, what it
    needs to pass, how long, the odds). Drafts (an email, a meeting request) only here,
    and only when asked or agreed.
-6. **The brief.** When the plan is agreed or the founder asks: one written brief of the
-   whole sequence (the read, the routes, the priority and why, the plan, who, what to
-   expect, the watchlist, the sources). The board is complete at this point.
+6. **The brief.** When the plan is agreed or the founder asks: one written brief in the
+   `write-brief` format (page one a client can act on: the answer, the next three moves,
+   who to talk to down to the unit and the named person, what to expect, what to decide;
+   then the detail). The board is complete at this point.
 
 Never: the whole solution in the first turn; a draft before stage 5; a stage skipped
 because the brain already "knows". Every turn: short (about 200 words of prose), the
