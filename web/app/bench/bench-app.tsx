@@ -14,12 +14,13 @@ import { InterviewsView, PlaybooksView, ProgressView, ReviewRunsView, RunsView }
 import { MANDATES_ENABLED } from "@/lib/bench/flags";
 import { Onboarding, ONBOARDED_KEY } from "./onboarding";
 import { NeedsView } from "./needs-view";
+import { HomeView } from "./home-view";
 import { KnowledgeView } from "./knowledge-view";
 
 type Route =
   | { v: "chat"; id: string | null; brain?: Brain; mandateId?: string | null; board?: boolean }
   | { v: "mandates" } | { v: "mandate-new" } | { v: "mandate"; id: string } | { v: "mandate-edit"; id: string }
-  | { v: "needs" } | { v: "interviews" } | { v: "feedback" } | { v: "review"; id: string | null; board?: boolean } | { v: "runs"; file: string | null } | { v: "playbooks"; file: string | null } | { v: "progress" } | { v: "knowledge" };
+  | { v: "home" } | { v: "needs" } | { v: "interviews" } | { v: "feedback" } | { v: "review"; id: string | null; board?: boolean } | { v: "runs"; file: string | null } | { v: "playbooks"; file: string | null } | { v: "progress" } | { v: "knowledge" };
 
 function parseRoute(hash: string): Route {
   const [p, q = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -29,8 +30,10 @@ function parseRoute(hash: string): Route {
   if (!MANDATES_ENABLED && (parts[0] === "mandates" || parts[0] === "m")) return { v: "chat", id: null };
   if (!MANDATES_ENABLED) qs.delete("m");
   // the bench opens on what the brain on screen needs from you
-  if (!parts.length) return { v: "needs" };
+  // the bench opens on Home: what the map knows, a box to find who decides, your cases
+  if (!parts.length) return { v: "home" };
   switch (parts[0]) {
+    case "home": return { v: "home" };
     case "needs": return { v: "needs" };
     case "c": return { v: "chat", id: parts[1] ?? null, board: parts[2] === "board" };
     case "new": return { v: "chat", id: null, brain: BRAINS.includes(parts[1] as Brain) ? (parts[1] as Brain) : undefined, mandateId: qs.get("m") };
@@ -179,6 +182,7 @@ export function BenchApp() {
             </button>
           </RailSection>}
 
+          <button className="bench-rail__item" aria-current={navTo("home")} onClick={() => go("#/home")}>Home</button>
           <button className="bench-rail__needs" aria-current={navTo("needs")} onClick={() => go("#/needs")}>
             <span className="flex-1">Needs you</span>
             {needCount !== null && <span className="bench-rail__needs-count" data-zero={needCount === 0 || undefined}>{needCount}</span>}
@@ -251,6 +255,10 @@ export function BenchApp() {
       )}
       {route.v !== "chat" && !reviewing && (
         <main className="bench-wide">
+          {route.v === "home" && (
+            <HomeView cases={brainChats} needCount={needCount} onOpenCase={(id) => go(`#/c/${id}`)}
+              onNewCase={() => go(`#/new/${activeBrain}`)} onNeeds={() => go("#/needs")} />
+          )}
           {route.v === "mandates" && <MandatesHome refreshKey={refreshKey} onOpen={(id) => go(`#/m/${id}`)} onNew={() => go("#/mandates/new")} />}
           {route.v === "mandate-new" && <MandateForm onSaved={(m) => { refresh(); go(`#/m/${m.id}`, true); }} onCancel={() => history.back()} />}
           {route.v === "mandate-edit" && (mandates.find((m) => m.id === route.id)

@@ -1,0 +1,124 @@
+"use client";
+// The bench's opening screen (owner 6 Dec: "an opening screen with the figures; more interactive, not gamified,
+// user-friendly, wants to keep you there"). What the map knows, live; a box to find who decides a topic, answered
+// at once as an org chain down to the unit and the people there; your cases; a way to start one.
+import { useEffect, useMemo, useState } from "react";
+import { api } from "./api";
+
+type Figures = { market: string; bodies: number; units: number; people: number; remits: number };
+type Node = { key: string; parent: string | null; kind: string; name: string; remit?: string };
+type Person = { role: string; holder: string | null; unit: string; as_of: string; seniority: string };
+type Result = { unit: Node & { remit?: string }; chain: Node[]; people: Person[] };
+type Case = { id: string; title: string; updated_at: string; brain: string; running?: boolean };
+
+const MARKET_NAME: Record<string, string> = { DE: "Germany", FR: "France", IT: "Italy", UK: "United Kingdom", EU: "European Union" };
+const EXAMPLES: Record<string, string[]> = {
+  DE: ["regional investment grant GRW", "export credit guarantees", "climate transformation fund"],
+  FR: ["Bpifrance innovation", "direction générale des entreprises", "France 2030"],
+  IT: ["contratti di sviluppo", "Fondo di garanzia", "Invitalia"],
+  UK: ["UK Export Finance", "British Business Bank", "Innovate UK"],
+  EU: ["Innovation Fund", "European Investment Fund", "DG GROW"],
+};
+const fmt = (n: number) => n.toLocaleString("en-GB");
+
+export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
+  cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
+}) {
+  const [figs, setFigs] = useState<Figures[] | null>(null);
+  const [market, setMarket] = useState("DE");
+  const [q, setQ] = useState("");
+  const [asked, setAsked] = useState<string | null>(null);
+  const [results, setResults] = useState<Result[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => { api<{ markets: Figures[] }>("/api/bench/figures").then((r) => setFigs(r.markets)).catch(() => setFigs([])); }, []);
+  const total = useMemo(() => (figs ?? []).reduce((a, f) => ({ people: a.people + f.people, units: a.units + f.units, remits: a.remits + f.remits }), { people: 0, units: 0, remits: 0 }), [figs]);
+
+  const search = async (topic: string, m = market) => {
+    const t = topic.trim(); if (t.length < 2) return;
+    setQ(t); setAsked(t); setBusy(true); setErr(null); setResults(null);
+    try {
+      const r = await api<{ results?: Result[]; error?: string }>(`/api/bench/explore?market=${m}&q=${encodeURIComponent(t)}`);
+      if (r.error) setErr(r.error); else setResults(r.results ?? []);
+    } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  };
+
+  return (
+    <section className="bench-page bench-home">
+      <header className="bench-home__hero">
+        <p className="bench-eyebrow">Mandate · Wincent, public capital</p>
+        <h1 className="bench-home__title">Who decides public funding, down to the unit.</h1>
+        <p className="bench-home__lead">The official org charts and registers of Germany, France, Italy, the UK and the EU, read for you: every body, unit and person in post, cited and dated.</p>
+      </header>
+
+      <div className="bench-home__figs" aria-live="polite">
+        <div className="bench-home__fig bench-home__fig--total">
+          <span className="bench-home__num">{figs ? fmt(total.people) : "…"}</span>
+          <span className="bench-home__label">people in post, named</span>
+          <span className="bench-home__sub">{figs ? `${fmt(total.units)} units · ${fmt(total.remits)} say what they handle` : ""}</span>
+        </div>
+        {(figs ?? []).map((f) => (
+          <button key={f.market} type="button" className="bench-home__fig" data-on={market === f.market || undefined}
+            onClick={() => { setMarket(f.market); setResults(null); setAsked(null); }} title={`Search ${MARKET_NAME[f.market]}`}>
+            <span className="bench-home__mk">{f.market}</span>
+            <span className="bench-home__num bench-home__num--sm">{fmt(f.people)}</span>
+            <span className="bench-home__label">people · {fmt(f.units)} units</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="bench-home__explore">
+        <p className="bench-eyebrow">Find who decides</p>
+        <form className="bench-home__ask" onSubmit={(e) => { e.preventDefault(); void search(q); }}>
+          <span className="bench-home__in">in <b>{MARKET_NAME[market]}</b></span>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="a programme, a topic or a body, e.g. regional investment grant" aria-label="Topic" />
+          <button type="submit" className="bench-btn" disabled={busy || q.trim().length < 2}>{busy ? "Looking…" : "Find"}</button>
+        </form>
+        <p className="bench-home__try">Try {(EXAMPLES[market] ?? []).map((x, i) => (
+          <button key={x} type="button" className="bench-home__chip" onClick={() => void search(x)}>{x}{i < 2 ? "" : ""}</button>))}</p>
+
+        {err && <p className="bench-note">{err}</p>}
+        {results && results.length === 0 && <p className="bench-note">Nothing in the {MARKET_NAME[market]} map matches “{asked}”. Try the name of the body or the programme.</p>}
+        {results && results.length > 0 && (
+          <div className="bench-home__results">
+            {results.slice(0, 3).map((r) => (
+              <div key={r.unit.key} className="mb mb-chain bench-home__result">
+                <ol className="mb-chain__path">
+                  {r.chain.slice(0, -1).map((n) => (
+                    <li key={n.key} className="mb-chain__step"><span className="mb-chain__kind">{n.kind}</span><span className="mb-chain__name">{n.name}</span></li>
+                  ))}
+                </ol>
+                <div className="mb-chain__target">
+                  <p className="mb-chain__speak">Speak to</p>
+                  <p className="mb-chain__unit">{r.unit.name}</p>
+                  {r.people.length ? r.people.slice(0, 3).map((p) => (
+                    <p key={`${p.holder}-${p.role}`} className="mb-chain__person">{p.holder}, {p.role}<span className="bench-home__asof"> · as of {p.as_of}</span>{p.unit !== r.unit.name ? <span className="bench-home__asof"> · {p.unit}</span> : null}</p>
+                  )) : <p className="mb-chain__person mb-chain__person--none">No named holder published: ask the unit by its name</p>}
+                  {r.unit.remit && <p className="mb-chain__remit">{r.unit.remit}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="bench-home__cols">
+        <div className="bench-home__col">
+          <p className="bench-eyebrow">Bring Wincent a case</p>
+          <p className="bench-home__text">Describe the company and what it is trying to do. Wincent asks what is decisive first, then works the case with you, citing every fact.</p>
+          <button type="button" className="bench-btn" onClick={onNewCase}>Start a case</button>
+        </div>
+        <div className="bench-home__col">
+          <p className="bench-eyebrow">Your cases</p>
+          {cases.length === 0 ? <p className="bench-home__text">No cases yet. They are saved here as you go.</p> : (
+            <ul className="bench-home__cases">{cases.slice(0, 5).map((c) => (
+              <li key={c.id}><button type="button" onClick={() => onOpenCase(c.id)}><span>{c.title}</span><span className="bench-home__asof">{c.updated_at.slice(0, 10)}</span></button></li>
+            ))}</ul>
+          )}
+          {needCount ? <button type="button" className="bench-home__needs" onClick={onNeeds}>{needCount} things need you</button> : null}
+        </div>
+      </div>
+    </section>
+  );
+}

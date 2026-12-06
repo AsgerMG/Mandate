@@ -534,3 +534,39 @@ li .bench-md { font-size: inherit; line-height: inherit; color: inherit; }
 .bench-landed[data-folded] .bench-landed__fold { margin: 0 auto; padding: .7rem .3rem; border: 0; background: none; }
 .bench-landed__tab { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; font-weight: 600; }
 .bench-landed[data-folded] > :not(.bench-landed__fold) { display: none; }
+
+/* ── home: what the map knows, find who decides, your cases ─────────── */
+.bench-home { max-width: 70rem; }
+.bench-home__hero { margin-bottom: 1.6rem; }
+.bench-home__title { margin: .3rem 0 .5rem; font-family: var(--font-serif, Georgia, serif); font-size: 40px; line-height: 1.1; color: #132342; letter-spacing: -.01em; }
+.bench-home__lead { max-width: 44rem; font-size: 15px; line-height: 1.55; color: #4b5162; }
+.bench-home__figs { display: grid; grid-template-columns: 1.6fr repeat(5, 1fr); gap: .6rem; margin-bottom: 1.6rem; }
+.bench-home__fig { display: flex; flex-direction: column; gap: .15rem; padding: .85rem .9rem; border: 1px solid var(--b-line); border-radius: 10px; background: #fffdf8; text-align: left; transition: border-color .15s, transform .15s, box-shadow .15s; }
+button.bench-home__fig { cursor: pointer; }
+button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(19, 35, 66, .06); }
+.bench-home__fig[data-on] { border-color: #132342; box-shadow: inset 0 0 0 1px #132342; }
+.bench-home__fig--total { background: #132342; border-color: #132342; color: #f6efe0; }
+.bench-home__fig--total .bench-home__label, .bench-home__fig--total .bench-home__sub { color: #d9cfb8; }
+.bench-home__num { font-family: var(--font-serif, Georgia, serif); font-size: 34px; line-height: 1; }
+.bench-home__num--sm { font-size: 24px; color: #132342; }
+.bench-home__mk { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; color: #9a8d70; }
+.bench-home__label { font-size: 12px; color: #6b6556; }
+.bench-home__sub { font-size: 11.5px; }
+.bench-home__explore { padding: 1.2rem 1.3rem 1.3rem; border: 1px solid var(--b-line); border-radius: 14px; background: #fbf9f4; margin-bottom: 1.6rem; }
+.bench-home__ask { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; padding: .35rem .35rem .35rem .9rem; border: 1px solid #b9ae94; border-radius: 10px; background: #fff; }
+.bench-home__ask input { flex: 1; min-width: 0; border: 0; outline: none; font-size: 15px; background: transparent; }
+.bench-home__in { white-space: nowrap; font-size: 13px; color: #6b6556; }
+.bench-home__try { margin: .6rem 0 0; font-size: 12.5px; color: #6b6556; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.bench-home__chip { padding: .2rem .6rem; border: 1px solid #e2d9c6; border-radius: 999px; background: #fff; font-size: 12px; color: #3c4250; cursor: pointer; }
+.bench-home__chip:hover { border-color: #b9ae94; }
+.bench-home__results { display: grid; gap: .9rem; margin-top: 1rem; }
+.bench-home__result { padding: 0; }
+.bench-home__asof { font-weight: 400; color: #7a7262; font-size: 12.5px; }
+.bench-home__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.bench-home__col { padding: 1.1rem 1.2rem; border: 1px solid var(--b-line); border-radius: 12px; background: #fffdf8; }
+.bench-home__text { font-size: 13.5px; color: #4b5162; margin: .35rem 0 .8rem; }
+.bench-home__cases { list-style: none; margin: .4rem 0 0; padding: 0; }
+.bench-home__cases button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: .45rem 0; border: 0; border-bottom: 1px solid #efe9dc; background: none; text-align: left; font-size: 13.5px; color: #132342; cursor: pointer; }
+.bench-home__cases button:hover { color: #7f5820; }
+.bench-home__needs { margin-top: .8rem; padding: .3rem .7rem; border: 1px solid #e2d9c6; border-radius: 999px; background: #f6f2e8; font-size: 12px; color: #7f5820; cursor: pointer; }
+@media (max-width: 1200px) { .bench-home__figs { grid-template-columns: repeat(3, 1fr); } .bench-home__cols { grid-template-columns: 1fr; } }

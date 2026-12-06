@@ -146,6 +146,25 @@ async function pgQuery<T>(sql: string, params: unknown[]): Promise<T[]> {
   }
 }
 
+/** Live counts for the bench's opening screen (owner 6 Dec: "an opening screen with the figures"): per focus
+ *  market, the bodies, the units, the named people in post and the units that say what they handle. Read-only. */
+export async function graphFigures(): Promise<{ market: string; bodies: number; units: number; people: number; remits: number }[]> {
+  return pgQuery(`
+    with latest as (select distinct on (key) key, institution_key, holder_name from capital.stakeholders
+                     order by key, last_verified desc, recorded_at desc),
+         rc as (select distinct on (row_key) row_key, value from capital.graph_corrections
+                 where table_name = 'institutions' and column_name = 'role' order by row_key, recorded_at desc),
+         ppl as (select j.market, count(*)::int n from latest l join capital.institutions j on j.key = l.institution_key
+                  where l.holder_name is not null group by j.market)
+    select i.market,
+           count(*) filter (where i.kind <> 'unit')::int as bodies,
+           count(*) filter (where i.kind = 'unit')::int as units,
+           coalesce(max(ppl.n), 0)::int as people,
+           count(*) filter (where i.kind = 'unit' and coalesce(rc.value, i.role, '') <> '')::int as remits
+      from capital.institutions i left join rc on rc.row_key = i.key left join ppl on ppl.market = i.market
+     where i.market in ('DE', 'FR', 'IT', 'UK', 'EU') group by i.market order by i.market`, []);
+}
+
 export const realCapital: CapitalPort = {
   equityStakes: (q) => equityStakesSql(q),
   agenda: (q) => agendaSql(q),
