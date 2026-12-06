@@ -27,6 +27,8 @@ export async function GET(req: Request): Promise<Response> {
       const people = await findStakeholders(realCapital, { market, institution: h.key }, noCite) as { people?: { role: string; holder: string | null; unit: string; as_of: string; seniority: string }[] };
       results.push({ unit: h, chain: chainOf(h.key), people: (people.people ?? []).filter((p) => p.holder).slice(0, 4) });
     }
+    // the most useful answer first: a named person, then the deepest unit (closest to who handles it)
+    results.sort((a, b) => Number(b.people.length > 0) - Number(a.people.length > 0) || b.chain.length - a.chain.length);
     return json({ market, q, results, note: tree.query_note ?? null });
   } catch (e) {
     return fail(`the map could not be searched: ${(e as Error).message}`, 500);
