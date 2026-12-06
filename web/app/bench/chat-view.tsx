@@ -4,7 +4,7 @@
 // panel (what landed and sources for a brain; proposals for the interviewer).
 // The conversation lives on the server: this view loads it, streams a turn,
 // re-attaches to a turn still running after a reload, and stops it for real.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { parseWebSources, type BenchEvent, type Citation } from "@/lib/bench/events";
 import {
   BRAIN_DOMAIN, BRAIN_LABEL, groupSources, isBrainAgent, isEvalRunConversation, lineDiff, parseProposals, rollup, THEME_LABEL, THEMES, withoutProposals,
@@ -72,6 +72,10 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
   const [input, setInput] = useState("");
   const [banner, setBanner] = useState<string | null>(null);
   const [tab, setTab] = useState<"conversation" | "board">(initialTab);
+  // the side panel (grading, sources, case notes) folds away so the conversation gets the width; folded by
+  // default, remembered on this machine (owner 6 Dec: "the grading section takes up too much space")
+  const panelFolded = useSyncExternalStore(subscribePanel, () => localStorage.getItem(PANEL_KEY) !== "open", () => true);
+  const setPanelFolded = (f: (was: boolean) => boolean) => { localStorage.setItem(PANEL_KEY, f(panelFolded) ? "folded" : "open"); window.dispatchEvent(new Event(PANEL_KEY)); };
   const stream = useRef<AbortController | null>(null);
   const sending = useRef(false);
   const ownId = useRef<string | null>(null); // the id this view just created: no reload for it
@@ -406,8 +410,12 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
         </form>}
       </section>
 
-      <aside className="bench-landed">
-        {reviewing ? (
+      <aside className="bench-landed" data-folded={panelFolded || undefined}>
+        <button type="button" className="bench-landed__fold" onClick={() => setPanelFolded((f) => !f)}
+          aria-expanded={!panelFolded} title={panelFolded ? "Open the side panel" : "Fold the side panel away"}>
+          {panelFolded ? <span className="bench-landed__tab">{reviewing ? "Review" : "Case notes"}</span> : <span>Fold away ›</span>}
+        </button>
+        {panelFolded ? null : reviewing ? (
           <>
             {loading ? <div className="bench-skel h-48" /> : <RunPanel conv={conv} expert={expert} onSaved={setConv} />}
             <Sources groups={sources} cites={allCites} who={who} />
@@ -738,6 +746,13 @@ const MOVE_LABEL: Record<string, string> = {
   funding: "A funding question", narrow: "Narrow it down", use_right: "Use a right", practical: "Practical ask", media: "Media", timing: "Timing",
 };
 const moveLabel = (m: string) => MOVE_LABEL[m] ?? m.replace(/_/g, " ");
+
+/** The side panel's folded state, kept on this machine (localStorage) and shared across views. */
+const PANEL_KEY = "bench.panel";
+function subscribePanel(cb: () => void) {
+  window.addEventListener(PANEL_KEY, cb); window.addEventListener("storage", cb);
+  return () => { window.removeEventListener(PANEL_KEY, cb); window.removeEventListener("storage", cb); };
+}
 
 /** A reply's prose, with its trailing source list folded into one line (the marks in the text keep their
  *  hover cards). */

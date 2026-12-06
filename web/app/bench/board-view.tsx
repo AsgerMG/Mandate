@@ -11,6 +11,7 @@
 // (funding types, owners) are a fixed order validated for colour-blind
 // separation on the bench paper (#fffdfa); text never wears a series colour.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { isChain, pathTo, personAt, targetNode } from "@/lib/bench/orgchain";
 import { takeaway } from "@/lib/bench/takeaway";
 import type { Citation } from "@/lib/bench/events";
 import {
@@ -953,7 +954,42 @@ export function ProcessMaps({ list, ctx }: { list: ProcessMap[]; ctx: Ctx }) {
 const HSTATUS: Record<string, string> = { open: "#2a9a84", probe: "#d08a2c", park: "#8f8670", shut: "#c4573f" };
 const H_W = 176, H_GAP = 18, H_ROW = 104;
 
-function HierarchyView({ h, ctx }: { h: Hierarchy; ctx: Ctx }) {
+/** A single path from the top down to the unit to speak to: the ancestors small and muted, the unit as a card with
+ *  the person, what the unit handles and the source (owner 6 Dec: "down to the exact unit they need to speak to"). */
+function ChainView({ h, ctx, people }: { h: Hierarchy; ctx: Ctx; people?: Institution[] }) {
+  const t = targetNode(h);
+  if (!t) return null;
+  const path = pathTo(h, t.id);
+  const above = path.slice(0, -1);
+  const person = personAt(t, people);
+  return (
+    <figure className="mb-pm mb-chain">
+      <figcaption className="mb-chain__cap">
+        <p className="mb-eyebrow">Org chain<Fresh on={ctx.fresh.has(`hier:${h.id}`)} /></p>
+        <h3 className="mb-flow__title">{h.title}</h3>
+      </figcaption>
+      <ol className="mb-chain__path" aria-label={`From ${above[0]?.label ?? t.label} down to ${t.label}`}>
+        {above.map((n) => (
+          <li key={n.id} className="mb-chain__step" title={n.note ?? undefined}>
+            <span className="mb-chain__kind">{HIER_LABEL[n.kind]}</span>
+            <span className="mb-chain__name">{n.label}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="mb-chain__target" data-status={t.status}>
+        <p className="mb-chain__speak">Speak to</p>
+        <p className="mb-chain__unit">{t.label}</p>
+        {person ? <p className="mb-chain__person">{person}</p> : <p className="mb-chain__person mb-chain__person--none">No named holder published: ask the unit by its name</p>}
+        {(t.note || t.sub) && <p className="mb-chain__remit">{t.note ?? t.sub}</p>}
+        <div className="mb-chain__foot">{t.status && <Status status={t.status} label={DOOR_LABEL[t.status]} />}<Cites cite={t.cite} cites={ctx.cites} /></div>
+      </div>
+      {h.explains && <p className="mb-flow__cap mb-chain__why">{h.explains}</p>}
+    </figure>
+  );
+}
+
+function HierarchyView({ h, ctx, people }: { h: Hierarchy; ctx: Ctx; people?: Institution[] }) {
+  const target = targetNode(h);
   const L = useMemo(() => hierarchyLayout(h), [h]);
   const [picked, setPicked] = useState<string | null>(null);
   const byId = new Map(h.nodes.map((n) => [n.id, n]));
@@ -962,9 +998,11 @@ function HierarchyView({ h, ctx }: { h: Hierarchy; ctx: Ctx }) {
   const at = (n: HierNode) => ({ x: H_GAP + L.slot[n.id] * (H_W + H_GAP), y: 8 + L.depth[n.id] * H_ROW });
   const lines = (n: HierNode) => wrap(n.label, 25, 2);
   const node = picked ? byId.get(picked) : undefined;
-  // the path from a picked node up to its root stays dark
+  // the path from a picked node (else the target) up to its root stays dark; the rest dims while a target is lit
   const lit = new Set<string>();
-  for (let c = node; c; c = c.parent ? byId.get(c.parent) : undefined) lit.add(c.id);
+  const anchor = node ?? target ?? undefined;
+  for (let c = anchor; c; c = c.parent ? byId.get(c.parent) : undefined) lit.add(c.id);
+  const targetPerson = target ? personAt(target, people) : null;
   return (
     <figure className="mb-pm mb-tree">
       <figcaption className="mb-pm__cap">
@@ -987,9 +1025,10 @@ function HierarchyView({ h, ctx }: { h: Hierarchy; ctx: Ctx }) {
             const sel = picked === n.id;
             const st = n.status;
             return (
-              <g key={n.id} className="mb-tree__node" tabIndex={0} role="button" aria-label={`${HIER_LABEL[n.kind]}: ${n.label}${st ? `, ${DOOR_LABEL[st]}` : ""}`}
+              <g key={n.id} className="mb-tree__node" data-dim={(anchor && !lit.has(n.id)) || undefined} tabIndex={0} role="button" aria-label={`${HIER_LABEL[n.kind]}: ${n.label}${st ? `, ${DOOR_LABEL[st]}` : ""}`}
                 onClick={() => setPicked(sel ? null : n.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPicked(sel ? null : n.id); } }}>
-                <rect x={x} y={y} width={H_W} height={62} rx={9} className="mb-tree__box" data-kind={n.kind} data-sel={sel || undefined} />
+                <rect x={x} y={y} width={H_W} height={62} rx={9} className="mb-tree__box" data-kind={n.kind} data-sel={sel || undefined}
+                  data-target={target?.id === n.id || undefined} />
                 {st && <rect x={x} y={y + 8} width={3.5} height={46} rx={1.5} fill={HSTATUS[st]} />}
                 <text x={x + 12} y={y + 16} className="mb-pm__kind">{HIER_LABEL[n.kind]}</text>
                 {st && <text x={x + H_W - 10} y={y + 16} textAnchor="end" className="mb-tree__status" fill={HSTATUS[st]}>{DOOR_LABEL[st]}</text>}
@@ -1014,6 +1053,7 @@ function HierarchyView({ h, ctx }: { h: Hierarchy; ctx: Ctx }) {
           </div>
         )}
       </div>
+      {target && <p className="mb-tree__speak"><b>Speak to:</b> {target.label}{targetPerson ? `: ${targetPerson}` : ""}</p>}
       <p className="mb-pm__hint">Click a body for what it does for you, its status and the source.</p>
       <details className="mb-tableview" data-print-open>
         <summary>The hierarchy as a list</summary>
@@ -1033,10 +1073,10 @@ function TreeItem({ id, byId, kids, ctx }: { id: string; byId: Map<string, HierN
   );
 }
 
-export function Hierarchies({ list, ctx }: { list: Hierarchy[]; ctx: Ctx }) {
+export function Hierarchies({ list, ctx, people }: { list: Hierarchy[]; ctx: Ctx; people?: Institution[] }) {
   return (
     <Section id="hierarchies" eyebrow="Hierarchies" title="Who sits under whom, and which door is yours">
-      <div className="mb-flows">{list.map((h) => <HierarchyView key={h.id} h={h} ctx={ctx} />)}</div>
+      <div className="mb-flows">{list.map((h) => (isChain(h) ? <ChainView key={h.id} h={h} ctx={ctx} people={people} /> : <HierarchyView key={h.id} h={h} ctx={ctx} people={people} />))}</div>
     </Section>
   );
 }
@@ -1300,7 +1340,7 @@ export function BoardSections({ folded, cites, brain, compact = false }: { folde
       {board.routes?.levels.length ? <RouteMap levels={board.routes.levels} ctx={ctx} /> : null}
       {board.funding_stack?.instruments.length ? <FundingStack f={board.funding_stack} ctx={ctx} /> : null}
       {board.roadmap?.tracks.length ? <RoadmapView r={board.roadmap} ctx={ctx} /> : null}
-      {board.hierarchies?.length ? <Hierarchies list={board.hierarchies} ctx={ctx} /> : null}
+      {board.hierarchies?.length ? <Hierarchies list={board.hierarchies} ctx={ctx} people={board.stakeholders?.institutions} /> : null}
       {board.process?.length ? <Processes list={board.process} ctx={ctx} /> : null}
       {board.process_maps?.length ? <ProcessMaps list={board.process_maps} ctx={ctx} /> : null}
       {board.networks?.length ? <Networks list={board.networks} ctx={ctx} /> : null}
@@ -1346,7 +1386,7 @@ export function TurnVisual({ folded, changed, cites, brain, onOpenBoard }: {
   const pick = TURN_VISUAL_ORDER.find((k) => changed.has(k) && !boardSectionEmpty(board, k));
   const view = (() => {
     switch (pick) {
-      case "hierarchies": return board.hierarchies ? <Hierarchies list={board.hierarchies.slice(-1)} ctx={ctx} /> : null;
+      case "hierarchies": return board.hierarchies ? <Hierarchies list={board.hierarchies.slice(-1)} ctx={ctx} people={board.stakeholders?.institutions} /> : null;
       case "stakeholders": return board.stakeholders ? <WhoToCall list={board.stakeholders.institutions} ctx={ctx} /> : null;
       case "process_maps": return board.process_maps ? <ProcessMaps list={board.process_maps.slice(-1)} ctx={ctx} /> : null;
       case "routes": return board.routes ? <RouteMap levels={board.routes.levels} ctx={ctx} /> : null;

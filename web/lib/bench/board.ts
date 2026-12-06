@@ -244,6 +244,10 @@ export const RiskSchema = z.object({
 export const HierNodeSchema = z.object({
   id: Id, label: text(90), sub: text(120).optional(), kind: z.enum(HIER_KINDS),
   parent: Id.optional(), status: z.enum(DOOR_STATUS).optional(), note: text(200).optional(), cite: CiteReq,
+  /** the unit the client must speak to (the end of the org chain) */
+  target: z.boolean().optional(),
+  /** who to speak to there, as printed: name, role, as-of date */
+  person: text(160).optional(),
 });
 export const HierarchySchema = z.object({
   id: Id, title: text(120), explains: text(300).optional(),
