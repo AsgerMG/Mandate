@@ -11,6 +11,7 @@
 // (funding types, owners) are a fixed order validated for colour-blind
 // separation on the bench paper (#fffdfa); text never wears a series colour.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { takeaway } from "@/lib/bench/takeaway";
 import type { Citation } from "@/lib/bench/events";
 import {
   barAmount, DOOR_LABEL, DOOR_STATUS, HIER_LABEL, hierarchyLayout, NET_EDGE_KINDS, NET_EDGE_LABEL, NET_NODE_LABEL, networkLayout, FUNDING_LABEL, FUNDING_STATUS_LABEL, FUNDING_TYPES, flowLayers, LEVEL_LABEL, LEVELS, LEVER_KINDS, LEVER_LABEL,
@@ -1327,6 +1328,9 @@ export function usePrintOpen() {
   }, []);
 }
 
+const TURN_VISUAL_LABEL: Record<string, string> = { hierarchies: "Who sits where", stakeholders: "Who to call", process_maps: "How it runs",
+  routes: "Where the doors are", roadmap: "What happens next", funding_stack: "The money", networks: "Who is tied to whom", process: "How it works", risks_flags: "What could stop it" };
+
 /** The board sections in the order a reader needs them: who and through which chain first, then how, then where. */
 const TURN_VISUAL_ORDER = ["hierarchies", "stakeholders", "process_maps", "routes", "roadmap", "funding_stack", "networks", "process", "risks_flags"] as const;
 
@@ -1355,8 +1359,10 @@ export function TurnVisual({ folded, changed, cites, brain, onOpenBoard }: {
     }
   })();
   if (!view) return null;
+  const line = pick ? takeaway(board, pick) : null;
   return (
-    <div className="mb mb-turnvisual" data-compact data-brain={brain}>
+    <div className="mb mb-turnvisual" data-compact data-brain={brain} data-has-takeaway={line ? "" : undefined}>
+      {line && <p className="mb-turnvisual__takeaway"><span className="mb-eyebrow">{TURN_VISUAL_LABEL[pick!]}</span>{line}</p>}
       {view}
       {onOpenBoard && <button type="button" className="mb-turnvisual__more" onClick={onOpenBoard}>Open the full board</button>}
     </div>
