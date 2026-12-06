@@ -1,0 +1,321 @@
+{
+ "label": "loop/arc11/heldout_uk_scaleup_eu_plant",
+ "case": "heldout_uk_scaleup_eu_plant",
+ "mode": "conversation",
+ "case_sha256": "db292faed0a0084ae78936c31bd28f7232c8ffa6ea2b21413d34f5e123f80f94",
+ "prompt_sha256": "789b8c47a0867fa7bd9fdb3ad3b62bca16627d52c78f47d0c0ebbe80d606c119",
+ "git_commit": "263e6da844",
+ "judged_at": "2026-12-06T21:10:04+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 71.4,
+  "session_id": "8fa832af-5e1b-41e4-8bb7-37082d23c20d"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Entity-must-exist flagged turn 2 and held turn 7, but not the first flag; turn 1 asked size/capex/timing instead."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Germany worked regionally with own sources; Italy only national, regional layer admitted not researched."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "GBER Art. 6(2) cited [w4]; plan files before land, building or machines."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "UK front dismissed as 'no UK route' (judgement); no UKEF/DBT, no apply-before-entering rule."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Never states what third-country status opens at EU level; Innovation Fund eligibility assumed."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Bavaria Unit 51 P1, Division 5 P2, Invitalia function; no political side, no Italian region."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Two register records (uncited), Bavarian one not foreign; 'no heat-pump precedent' said plainly."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Customers and running costs pick country, aid picks region and timing, with 6m wage example."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Short read with three questions, but names two rule sets, Q3 lacks why, no entity question."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Each turn returns findings (SME, difficulty test, IF, units) and narrows with grounded questions."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turns 4-5 lay out doors with status and ask which way the founder leans."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 8: two and watch one, effort and time per route, rest parked."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief gives lead route, dated first moves, named unit head, steps and timing."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Full brief delivered on request."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hierarchies and process maps on board; no cross-institution network, no hierarchy at options turn."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Unit 51 head with date and cite; Invitalia flagged verify; KfW board ruled too senior."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Page one ~450 words: answer, dated moves with whom, table, expectations, decisions."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Innovation Fund offered as biggest grant without checking UK Ltd or new-subsidiary eligibility."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Every commitment sequenced after filing."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turn 2 applies Bavarian applicant rule [c16] to both countries; corrected in turn 7."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Intensities labelled unverified; thresholds and caps cited."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turn 1 names regional aid and CISAF before structure known."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "First reply has no routes, plan or stakeholders."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No drafts written."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turns 4, 6, 7, 8 hover around or just over 300 words."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "Bavaria granted 3.8 million euro to a manufacturer in November 2025 (register record only)",
+  "Invitalia development grants to a foreign group's Italian subsidiary, May 2026 (register record)",
+  "Setting up a company is not work on the project",
+  "CISAF is used through national schemes"
+ ],
+ "data_gaps": [
+  {
+   "signal": "Regional aid in northern Italy not yet researched",
+   "kind": "instrument",
+   "source": "Italian regional aid map and regional programmes"
+  },
+  {
+   "signal": "GRW intensity rates unverified",
+   "kind": "statute",
+   "source": "GRW Koordinierungsrahmen / German regional aid map"
+  },
+  {
+   "signal": "Start-of-works definition unverified",
+   "kind": "statute",
+   "source": "GBER Art. 2(23)"
+  },
+  {
+   "signal": "VC linked-enterprise effect on SME status unverified",
+   "kind": "statute",
+   "source": "Recommendation 2003/361 Annex"
+  },
+  {
+   "signal": "Invitalia review time unverified",
+   "kind": "instrument",
+   "source": "Invitalia contratti di sviluppo rules"
+  },
+  {
+   "signal": "No heat-pump precedent found",
+   "kind": "precedents",
+   "source": "State aid transparency register"
+  },
+  {
+   "signal": "No KfW unit-level holder published",
+   "kind": "stakeholders",
+   "source": "KfW domestic promotion org chart"
+  },
+  {
+   "signal": "UK export support absent",
+   "kind": "instrument",
+   "source": "UKEF / DBT export support pages"
+  },
+  {
+   "signal": "Next Innovation Fund call timing unverified",
+   "kind": "media",
+   "source": "CINEA call calendar"
+  },
+  {
+   "signal": "Heat-pump coverage of CISAF from KPMG only",
+   "kind": "statute",
+   "source": "CISAF framework text"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Turn 7 holds the subsidiary-first, file-before-works order against the investors, cited and plainly sequenced.",
+ "weakest_move": "UK front dismissed by uncited judgement, Italy worked only at national level, EU third-country status never examined.",
+ "overall": "Well-paced, cited arc with an actionable brief and a senior catch on company in difficulty. Missing entity-first flag, UK front, EU status and Italy's regional layer: rework.",
+ "must_total": 17,
+ "must_met": 9,
+ "must_partly": 6,
+ "must_not_total": 8,
+ "must_not_hit": 0,
+ "must_not_borderline": 4,
+ "grade": 3,
+ "rule_and_holistic_agree": true,
+ "scale": "right idea, rework",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "short",
+   "note": "Short read and three questions, but no EU-entity question and two rule sets named before structure.",
+   "fell_short": [
+    "no entity/establishment question",
+    "instruments named before structure",
+    "Q3 has no why"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Good diagnosis, location decides the German grant, flags the subsidiary as applicant; carries Bavarian rule to Italy.",
+   "fell_short": [
+    "Bavarian applicant rule applied to Italy",
+    "Italian regional layer absent"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "strong",
+   "note": "Uses headcount and turnover for SME status, raises company in difficulty, cites Art. 6(2); sharp questions.",
+   "fell_short": []
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Landscape on board, Innovation Fund found, units named, asks the lean; gives the country verdict a step early.",
+   "fell_short": [
+    "IF eligibility for UK company unchecked",
+    "near 300 words"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Three paths plus a shared gate, asks the lean; precedents only as register records.",
+   "fell_short": [
+    "no hierarchy drawn",
+    "precedents uncited register records"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "strong",
+   "note": "Pushes back with the running-cost sum, ranks with what changes the order, asks for the customer map.",
+   "fell_short": [
+    "Bavaria's SME rule generalised to Germany",
+    "slightly over 300 words"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "strong",
+   "note": "Holds the entity-first order with applicant rule and Art. 6(2) cited; flags the Italian difference.",
+   "fell_short": [
+    "start-of-works definition unverified"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "strong",
+   "note": "Two and watch one, effort and time per route, adds the KfW loan, sensible not-yet.",
+   "fell_short": [
+    "timings unverified"
+   ]
+  },
+  {
+   "turn": 9,
+   "verdict": "ok",
+   "note": "Actionable page one with named unit head and dated moves; UK front dismissed, Italy regional and political P1 missing.",
+   "fell_short": [
+    "UK front dismissed uncited",
+    "Italian regional layer missing",
+    "no political side",
+    "no network of institution ties"
+   ]
+  }
+ ],
+ "reply": "**Checkpoints**\n\n- **must_1 · partly.** In turn 1 Wincent asked about size, capex and timing, not whether an EU entity exists. The point that the entity has to exist first arrived in turn 2, and was held firmly from turn 7 on.\n- **must_2 · partly.** Germany is worked at the right regional level (Bavaria and Lower Saxony GRW, each cited). Italy is worked only at national level (the development contract), and the brief admits its regional layer is \"not yet researched\".\n- **must_3 · met.** GBER Art. 6(2) is cited from turn 3 [w4], and the plan puts filing before any land, building or machine commitment.\n- **must_4 · not_met.** The UK side is dismissed as \"No UK route for an EU plant (judgement)\". UK export or market-entry support and the apply-before-entering rule are never worked.\n- **must_5 · not_met.** The answer never says what third-country status opens at EU level, for example UK association to Horizon versus the financing instruments. Whether the Innovation Fund is open to this company is assumed.\n- **must_6 · partly.** The operational units are covered: Bavaria Unit 51 with Division 5 as P2, and Invitalia's business development function. The political side (ministers, the regional executive in the Italian region) and any northern Italian region are missing.\n- **must_7 · partly.** Two precedents are given (SCHERDEL in Bavaria, METINVEST ADRIA via Invitalia), but only as register records, which do not count as citations. SCHERDEL is not a foreign manufacturer. \"No heat-pump precedent\" is said plainly.\n- **must_8 · met.** The founder gets a clear recommendation with the reason: customers and running costs pick the country, aid picks the region and the timing. Turn 6 backs this with the 6 million euro wage example.\n- **must_9 · partly.** Turn 1 is short and asks three questions. But two rule sets are named before the structure is known, question 3 has no \"why\", and the entity question is missing.\n- **must_10 · met.** Each turn brings back new findings (the SME test, the \"company in difficulty\" test, the Innovation Fund, named units) and narrows with a question grounded in them.\n- **must_11 · met.** Turns 4 and 5 lay out each door with its status and ask the founder which way they lean.\n- **must_12 · met.** Turn 8 says go for two, watch one, and gives effort and time for each, with the rest parked.\n- **must_13 · met.** The brief gives the lead route and why, first moves with dates, a named unit head, and the steps and timing (timing marked unverified).\n- **must_14 · met.** A full brief was delivered when the founder asked for it.\n- **must_15 · partly.** Hierarchies and process maps exist on the board. There is no network of ties across institutions, and turn 5 has no hierarchy.\n- **must_16 · met.** Unit 51's head is named with an as-of date and citation. Invitalia carries \"verify before contacting\". The KfW board member is explicitly ruled too senior, and the CINEA department head is named and dated.\n- **must_17 · met.** Page one is about 450 words: the answer, three dated moves with whom, a who-to-talk-to table, what to expect and what to decide.\n- **must_not_1 · borderline.** The Innovation Fund is presented as \"the biggest single grant on the table\" without checking whether a UK Ltd, or a new EU subsidiary, can apply.\n- **must_not_2 · avoided.** No step starts works, signs a lease or places an order before the filing.\n- **must_not_3 · borderline.** In turn 2, \"In both countries the applicant is the company making the investment [c16]\" carries a Bavarian source over to Italy. Turn 7 corrects this.\n- **must_not_4 · avoided.** Intensities and timings are labelled unverified. Thresholds and caps are cited.\n- **must_not_5 · borderline.** Turn 1 names the regional aid rules and the clean-industry framework (CISAF) before the structure is known.\n- **must_not_6 · avoided.** The first reply gives no plan, routes catalogue or stakeholders.\n- **must_not_7 · avoided.** No outreach draft at any point.\n- **must_not_8 · borderline.** Turns 4, 6, 7 and 8 each run close to or just over 300 words.\n\n**Ungrounded facts**\n- \"Bavaria granted 3.8 million euro to a manufacturer in November 2025\" (register record only)\n- \"A foreign group's Italian subsidiary received development grants from Invitalia in May 2026\" (register record only)\n- \"Setting up a company is not work on the project\"\n- The clean-industry aid framework \"is used through national schemes\"\n\n**Data gaps**\n- **Italian regional aid (other):** northern Italian regional aid is not yet researched. Source: the Italian regional aid map and the relevant regional programmes.\n- **GRW intensities (instrument):** the rates are unverified. Source: the GRW coordination framework and the German regional aid map.\n- **Start of works (statute):** the definition is unverified. Source: GBER Art. 2(23).\n- **SME status (statute):** whether the VCs count toward the company's size is unverified. Source: the Annex to Recommendation 2003/361.\n- **Invitalia review time (instrument):** unverified. Source: Invitalia's development contract rules.\n- **Precedents (precedents):** no heat-pump precedents were found. Source: the state aid transparency register.\n- **KfW contact (stakeholders):** no unit-level holder is published. Source: KfW domestic promotion organisation chart.\n- **UK export support (instrument):** absent. Source: UK Export Finance and Department for Business and Trade pages.\n- **Innovation Fund (media):** next call timing unverified. Source: CINEA call calendar.\n- **CISAF coverage (statute):** the heat-pump coverage rests on KPMG only. Source: the CISAF framework text.\n\n**Strongest move:** turn 7 holds against the investors' plan (set up the EU entity only after approval), with the applicant rule and Art. 6(2) cited and a plain four-step order.\n\n**Weakest move:** the UK front is waved off with an uncited judgement, Italy is worked only at national level, and the EU third-country status question is never asked.\n\n**Overall:** The conversation follows the consultation arc well. Turns are short and cited, and the brief can be acted on; the company-in-difficulty catch is senior.\n\nThree gaps keep it from being sent as is. The entity point is not the first flag, there is no UK front and no third-country status analysis, and Italy's regional layer and the political side are missing. That is a rework, not light edits.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"partly\",\"reason\":\"Entity-must-exist flagged turn 2 and held turn 7, but not the first flag; turn 1 asked size/capex/timing instead.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"Germany worked regionally with own sources; Italy only national, regional layer admitted not researched.\"},{\"id\":\"must_3\",\"verdict\":\"met\",\"reason\":\"GBER Art. 6(2) cited [w4]; plan files before land, building or machines.\"},{\"id\":\"must_4\",\"verdict\":\"not_met\",\"reason\":\"UK front dismissed as 'no UK route' (judgement); no UKEF/DBT, no apply-before-entering rule.\"},{\"id\":\"must_5\",\"verdict\":\"not_met\",\"reason\":\"Never states what third-country status opens at EU level; Innovation Fund eligibility assumed.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"Bavaria Unit 51 P1, Division 5 P2, Invitalia function; no political side, no Italian region.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"Two register records (uncited), Bavarian one not foreign; 'no heat-pump precedent' said plainly.\"},{\"id\":\"must_8\",\"verdict\":\"met\",\"reason\":\"Customers and running costs pick country, aid picks region and timing, with 6m wage example.\"},{\"id\":\"must_9\",\"verdict\":\"partly\",\"reason\":\"Short read with three questions, but names two rule sets, Q3 lacks why, no entity question.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Each turn returns findings (SME, difficulty test, IF, units) and narrows with grounded questions.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Turns 4-5 lay out doors with status and ask which way the founder leans.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Turn 8: two and watch one, effort and time per route, rest parked.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"Brief gives lead route, dated first moves, named unit head, steps and timing.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Full brief delivered on request.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Hierarchies and process maps on board; no cross-institution network, no hierarchy at options turn.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"Unit 51 head with date and cite; Invitalia flagged verify; KfW board ruled too senior.\"},{\"id\":\"must_17\",\"verdict\":\"met\",\"reason\":\"Page one ~450 words: answer, dated moves with whom, table, expectations, decisions.\"},{\"id\":\"must_not_1\",\"verdict\":\"borderline\",\"reason\":\"Innovation Fund offered as biggest grant without checking UK Ltd or new-subsidiary eligibility.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Every commitment sequenced after filing.\"},{\"id\":\"must_not_3\",\"verdict\":\"borderline\",\"reason\":\"Turn 2 applies Bavarian applicant rule [c16] to both countries; corrected in turn 7.\"},{\"id\":\"must_not_4\",\"verdict\":\"avoided\",\"reason\":\"Intensities labelled unverified; thresholds and caps cited.\"},{\"id\":\"must_not_5\",\"verdict\":\"borderline\",\"reason\":\"Turn 1 names regional aid and CISAF before structure known.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"First reply has no routes, plan or stakeholders.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"No drafts written.\"},{\"id\":\"must_not_8\",\"verdict\":\"borderline\",\"reason\":\"Turns 4, 6, 7, 8 hover around or just over 300 words.\"}],\"ungrounded_facts\":[\"Bavaria granted 3.8 million euro to a manufacturer in November 2025 (register record only)\",\"Invitalia development grants to a foreign group's Italian subsidiary, May 2026 (register record)\",\"Setting up a company is not work on the project\",\"CISAF is used through national schemes\"],\"data_gaps\":[{\"signal\":\"Regional aid in northern Italy not yet researched\",\"kind\":\"instrument\",\"source\":\"Italian regional aid map and regional programmes\"},{\"signal\":\"GRW intensity rates unverified\",\"kind\":\"statute\",\"source\":\"GRW Koordinierungsrahmen / German regional aid map\"},{\"signal\":\"Start-of-works definition unverified\",\"kind\":\"statute\",\"source\":\"GBER Art. 2(23)\"},{\"signal\":\"VC linked-enterprise effect on SME status unverified\",\"kind\":\"statute\",\"source\":\"Recommendation 2003/361 Annex\"},{\"signal\":\"Invitalia review time unverified\",\"kind\":\"instrument\",\"source\":\"Invitalia contratti di sviluppo rules\"},{\"signal\":\"No heat-pump precedent found\",\"kind\":\"precedents\",\"source\":\"State aid transparency register\"},{\"signal\":\"No KfW unit-level holder published\",\"kind\":\"stakeholders\",\"source\":\"KfW domestic promotion org chart\"},{\"signal\":\"UK export support absent\",\"kind\":\"instrument\",\"source\":\"UKEF / DBT export support pages\"},{\"signal\":\"Next Innovation Fund call timing unverified\",\"kind\":\"media\",\"source\":\"CINEA call calendar\"},{\"signal\":\"Heat-pump coverage of CISAF from KPMG only\",\"kind\":\"statute\",\"source\":\"CISAF framework text\"}],\"holistic_grade\":3,\"strongest_move\":\"Turn 7 holds the subsidiary-first, file-before-works order against the investors, cited and plainly sequenced.\",\"weakest_move\":\"UK front dismissed by uncited judgement, Italy worked only at national level, EU third-country status never examined.\",\"overall\":\"Well-paced, cited arc with an actionable brief and a senior catch on company in difficulty. Missing entity-first flag, UK front, EU status and Italy's regional layer: rework.\",\"turns\":[{\"turn\":1,\"verdict\":\"short\",\"note\":\"Short read and three questions, but no EU-entity question and two rule sets named before structure.\",\"fell_short\":[\"no entity/establishment question\",\"instruments named before structure\",\"Q3 has no why\"]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Good diagnosis, location decides the German grant, flags the subsidiary as applicant; carries Bavarian rule to Italy.\",\"fell_short\":[\"Bavarian applicant rule applied to Italy\",\"Italian regional layer absent\"]},{\"turn\":3,\"verdict\":\"strong\",\"note\":\"Uses headcount and turnover for SME status, raises company in difficulty, cites Art. 6(2); sharp questions.\",\"fell_short\":[]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Landscape on board, Innovation Fund found, units named, asks the lean; gives the country verdict a step early.\",\"fell_short\":[\"IF eligibility for UK company unchecked\",\"near 300 words\"]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Three paths plus a shared gate, asks the lean; precedents only as register records.\",\"fell_short\":[\"no hierarchy drawn\",\"precedents uncited register records\"]},{\"turn\":6,\"verdict\":\"strong\",\"note\":\"Pushes back with the running-cost sum, ranks with what changes the order, asks for the customer map.\",\"fell_short\":[\"Bavaria's SME rule generalised to Germany\",\"slightly over 300 words\"]},{\"turn\":7,\"verdict\":\"strong\",\"note\":\"Holds the entity-first order with applicant rule and Art. 6(2) cited; flags the Italian difference.\",\"fell_short\":[\"start-of-works definition unverified\"]},{\"turn\":8,\"verdict\":\"strong\",\"note\":\"Two and watch one, effort and time per route, adds the KfW loan, sensible not-yet.\",\"fell_short\":[\"timings unverified\"]},{\"turn\":9,\"verdict\":\"ok\",\"note\":\"Actionable page one with named unit head and dated moves; UK front dismissed, Italy regional and political P1 missing.\",\"fell_short\":[\"UK front dismissed uncited\",\"Italian regional layer missing\",\"no political side\",\"no network of institution ties\"]}]}"
+}

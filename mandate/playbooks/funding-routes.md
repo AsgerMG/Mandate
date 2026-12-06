@@ -59,6 +59,20 @@ profile lacks):
 - **Documents:** what each vehicle's process will demand. Preparing them is part
   of the advice, not an afterthought.
 
+## 1a. A company entering from outside, or a site not yet chosen (critic pass, 6 Dec)
+- **The home country is a front.** Its export-credit agency, trade ministry and promotional bank may back the
+  move (support for investing abroad, guarantees or loans for the supplies, insurance) or may not. Check their
+  official pages and cite what they offer for THIS move; "no route" is a finding with a source, never a
+  judgement in one line.
+- **Status at the EU level is checked, not assumed.** For each EU instrument in play, read its call or legal
+  base: may an applicant from that country apply (association agreements differ by programme), must the
+  project sit in the EU, must a local subsidiary be the applicant? Say what that status opens and closes.
+- **Site not chosen: every candidate region is a door.** Work each candidate region's unit and person side by
+  side (the aid map ceiling, the unit, its head); never make one region's contact P1 before the client has a
+  shortlist.
+Test: if the client's home ministry or a candidate region read the brief, would it find itself worked, or
+dismissed in a line?
+
 ## 1b. When the founder does not know what to ask for: diagnose intent
 Often the founder only knows "help us with public money". Then the first job
 is a short diagnostic, not a list of instruments. Ask, in plain words:
