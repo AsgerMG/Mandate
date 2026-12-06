@@ -34,7 +34,9 @@ import load_register_heads  # noqa: E402
 
 REGISTERS = ("FR", "IT", "EU", "UK")
 
-MARKETS = ("DE", "FR", "IT", "EU", "UK", "DK")
+# the five focus markets (owner 6 Dec: "focus on DE, UK, IT, FR, EU"; other countries ad hoc, never refreshed
+# monthly: Denmark's 24 Nov load stays in the database but is not re-fetched)
+MARKETS = ("DE", "FR", "IT", "EU", "UK")
 MAX_AGE_DAYS = 28
 
 
