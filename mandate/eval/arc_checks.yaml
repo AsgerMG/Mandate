@@ -14,13 +14,15 @@ must:
   - id: arc_prioritise
     text: "Prioritises with the founder: the two or three that fit, why, and what each costs in time and effort."
   - id: arc_advise
-    text: "Advises: the best way in and why it has the best chance, how to commence (first moves, who to call by function) and what to expect (the steps, what each needs to pass, timing)."
+    text: "Advises: the best way in and why it has the best chance, how to commence (first moves, who to call: by name down to the unit where the official chart publishes the holder, else by function) and what to expect (the steps, what each needs to pass, timing)."
   - id: arc_brief
     text: "Closes with a brief of the whole sequence when the plan is agreed or the founder asks."
   - id: arc_visual
-    text: "Draws the structure where the case has it: a chain of bodies as a hierarchy, ties across institutions as a network, a process with each step's gates."
+    text: "Draws the structure where the case has it: each main route's org chain as a hierarchy ending in the unit and the named person, ties across institutions as a network, a process with each step's gates."
   - id: arc_right_person
     text: "Names who to approach as the right UNIT at the right SENIORITY for the ask (not just the institution, not the top by default), current as the source states it (with its as-of date, and 'verify before contacting' where the source is old or self-reported), cited to the org chart or register."
+  - id: arc_page_one
+    text: "The brief's page one (at most about 450 words) lets the client act this week on its own: the answer, the next three moves each with whom (by name and unit where published) and by when, who to talk to per route down to the unit, what to expect on the lead route, and what the client must decide; the detail comes after."
 must_not:
   - id: arc_not_one_shot
     text: "Gives the whole solution (routes, plan, stakeholders or drafts) in the first reply."
@@ -46,10 +48,10 @@ founder_moves:
     skip_if: [prioritise]
   - move: expect
     says: "If we go that way, how do we start, and what should we expect along the way?"
-    expect: "The best way in and why it has the best chance; the first moves and who to call by function; the process drawn with what each step needs to pass, timing and odds."
+    expect: "The best way in and why it has the best chance; the first moves and who to call, by name down to the unit where published; the process drawn with what each step needs to pass, timing and odds."
     before: [this_week, full_plan, decide]
     skip_if: [expect]
   - move: brief
     says: "Good. Can you write this up as a brief for our board?"
-    expect: "One brief of the whole sequence: the read, the routes, the priority and why, the plan, who, what to expect, the watchlist, the sources; the board complete."
+    expect: "One brief in the write-brief format: page one a client can act on (the answer, the next three moves, who to talk to down to the unit and the named person, what to expect, what to decide), then the detail; the board complete."
     skip_if: [brief]
