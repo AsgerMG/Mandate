@@ -1,0 +1,109 @@
+# Graph core ES: the institutional network. Every quote verbatim from the page named in `sources` (whitespace collapsed).
+sources:
+- id: s1
+  url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-8193
+- id: s2
+  url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7825
+- id: s3
+  url: https://www.ico.es/en/quienes_somos_ico
+- id: s4
+  url: https://www.cofides.es/quienes-somos
+- id: s5
+  url: https://www.icex.es/es/quienes-somos/transparencia/organizacion-y-gobierno/consejo-de-administracion
+- id: s6
+  url: https://www.ico.es/en/quienes_somos_ico/estructura_y_organizacion/organos_de_direccion
+- id: s7
+  url: https://www.ivace.es/index.php/es/portal-de-transparencia/informacion-corporativa?view=article&id=5403%3Aorganos-de-gobierno&catid=372%3Ainformacion-corporativa
+- id: s8
+  url: https://www.ivf.gva.es/es/informacion-institucional/organos-de-gobierno
+- id: s9
+  url: https://www.cofides.es/quienes-somos/organigrama-y-consejo-de-administracion
+- id: s10
+  url: https://www.enisa.es/sobre-enisa/descubre-enisa/
+- id: s11
+  url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-9155
+links:
+- from: es.mint.dgepyme
+  to: es.enisa
+  kind: oversees
+  detail: ENISA is tied to the Secretaría de Estado de Industria through the Dirección General de Estrategia Industrial y de la PYME, which exercises the state's tutelage (Real Decreto 409/2024)
+  quote: Se vincularán al ejercicio de las funciones de la Secretaría de Estado de Industria, a través de la Dirección General de Estrategia Industrial y de la Pequeña y Mediana Empresa, las sociedades estatales Empresa Nacional de Innovación, SA (ENISA)
+  source: s1
+- from: es.mint
+  to: es.enisa
+  kind: oversees
+  detail: ENISA is a public company that depends on the Ministerio de Industria y Turismo
+  quote: Somos Enisa, una sociedad pública que depende del Ministerio de Industria y Turismo
+  source: s10
+- from: es.mint.dgepyme
+  to: es.enisa
+  kind: sits_on
+  detail: the head of the Dirección General de Estrategia Industrial y de la PYME chairs ENISA (and CERSA)
+  quote: La Presidencia de ambas compañías recaerá en la persona titular de la Dirección General de Estrategia Industrial y
+  source: s1
+- from: es.micin
+  to: es.cdti
+  kind: oversees
+  detail: CDTI is attached to the ministry through the Secretaría General de Innovación (statute, art. 1)
+  quote: El CDTI está adscrito al Ministerio de Ciencia, Innovación y Universidades, a través de la Secretaría General de Innovación
+  source: s2
+- from: es.micin.sgi
+  to: es.cdti
+  kind: oversees
+  detail: the Secretaría General de Innovación exercises CDTI's strategic direction, evaluation of results and efficacy control
+  quote: que ejercerá su dirección estratégica, la evaluación de los resultados de su actividad y el control de eficacia
+  source: s2
+- from: es.micin.sgi
+  to: es.cdti.cr
+  kind: sits_on
+  detail: the head of the Secretaría General de Innovación chairs CDTI's Consejo Rector
+  quote: La Presidencia, ostentada por la persona titular de la Secretaría General de Innovación.
+  source: s2
+- from: es.mineco
+  to: es.ico
+  kind: oversees
+  detail: ICO is a public business entity attached to the ministry through the Secretaría de Estado de Economía y Apoyo a la Empresa
+  quote: adscrita al Ministerio de Economía, Comercio y Empresa a través de la Secretaría de Estado de Economía y Apoyo a la Empresa
+  source: s3
+- from: es.mineco
+  to: es.icex
+  kind: oversees
+  detail: ICEX is under the ministry's tutelage through the Secretaría de Estado de Comercio
+  quote: La entidad se encuentra bajo la tutela del Ministerio de Economía, Comercio y Empresa, al que está adscrita a través de la Secretaría de Estado de Comercio
+  source: s5
+- from: es.mineco
+  to: es.cofides
+  kind: mandates
+  detail: COFIDES manages state funds on behalf of the Secretaría de Estado de Comercio, attached to the ministry
+  quote: gestión de fondos estatales (Secretaría de Estado de Comercio, adscrita al Ministerio de Economía, Comercio y Empresa)
+  source: s4
+- from: es.mhac.dgp
+  to: es.ico
+  kind: sits_on
+  detail: the Director General de Presupuestos of the Ministerio de Hacienda is a member of ICO's Consejo General
+  quote: Javier Sánchez Fuentefría. Director General de Presupuestos. Ministerio de Hacienda.
+  source: s6
+- from: es.ico.fondos
+  to: es.cofides
+  kind: sits_on
+  detail: ICO's Director of State Funds sits on COFIDES' board
+  quote: D.ª Silvia Díez Directora de Fondos del Estado Instituto de Crédito Oficial (ICO)
+  source: s9
+- from: es.gva.cindi
+  to: es.ivace
+  kind: oversees
+  detail: the head of the conselleria for industry chairs IVACE+i and its Consejo de Dirección
+  quote: La Presidencia, que a su vez lo será del Consejo de Dirección, corresponde a la persona titular de la conselleria con competencia en materia de industria.
+  source: s7
+- from: es.gva.cindi.dg_emp
+  to: es.ivace
+  kind: sits_on
+  detail: the director general for internationalisation is IVACE+i's deputy director
+  quote: La Dirección General del IVACE se asistirá de una dirección adjunta cuya titularidad corresponderá a la persona que esté al frente de la Dirección General con competencias en materia de internacionalización.
+  source: s7
+- from: es.gva.eco
+  to: es.ivf
+  kind: oversees
+  detail: the head of the conselleria for economy and finance chairs the IVF's Consejo General
+  quote: José Antonio Rovira Jover Conselleria de Economía Hacienda y Administración Pública
+  source: s8

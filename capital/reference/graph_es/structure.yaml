@@ -1,0 +1,1314 @@
+# Graph core ES phase 2 input: units and role-holders read from the stored org charts (6 Dec 2026).
+# Every quote is a verbatim substring of its chart text (whitespace collapsed). Public professional roles only, names as printed; no emails or phones.
+# The whole Government is 'en funciones' (caretaker) since the cessation decree of 30 Nov 2026: ministers are quoted with that status.
+# REFUSED, so not here: cdti.es (Incapsula bot wall: CDTI's own directorates below the Director General), hacienda.gob.es (connection refused: the ministry's organigrama; units come from Real Decreto 206/2024 and the DG de Presupuestos head from ICO's Consejo General page).
+units:
+- key: es.mhac.min
+  parent: es.mhac
+  institution: es.mhac
+  kind: unit
+  name: Ministro de Hacienda
+  quote: Ministro de Hacienda en funciones
+  chart: es.gob
+  remit: 'Minister: owns the state budget, public enterprises and EU-funds coordination (caretaker government since 30 Nov 2026)'
+- key: es.mineco.min
+  parent: es.mineco
+  institution: es.mineco
+  kind: unit
+  name: Vicepresidente primero y ministro de Economía, Comercio y Empresa
+  quote: Vicepresidente primero y ministro de Economía, Comercio y Empresa en funciones
+  chart: es.gob
+  remit: 'Minister: the ministry to which ICO, ICEX and COFIDES answer (caretaker)'
+- key: es.mint.min
+  parent: es.mint
+  institution: es.mint
+  kind: unit
+  name: Ministro de Industria y Turismo
+  quote: Ministro de Industria y Turismo en funciones
+  chart: es.gob
+  remit: 'Minister: industrial and SME policy; ENISA answers to the ministry (caretaker)'
+- key: es.micin.min
+  parent: es.micin
+  institution: es.micin
+  kind: unit
+  name: Ministra de Ciencia, Innovación y Universidades
+  quote: Ministra de Ciencia, Innovación y Universidades en funciones
+  chart: es.gob
+  remit: 'Minister: science and innovation policy; CDTI is attached to the ministry (caretaker)'
+- key: es.mapa.min
+  parent: es.mapa
+  institution: es.mapa
+  kind: unit
+  name: Ministro de Agricultura, Pesca y Alimentación
+  quote: Ministro de Agricultura, Pesca y Alimentación en funciones
+  chart: es.gob
+  remit: 'Minister: agriculture, fisheries and food policy (caretaker)'
+- key: es.mhac.seh
+  parent: es.mhac
+  institution: es.mhac
+  kind: unit
+  name: Secretaría de Estado de Hacienda
+  quote: Artículo 2. Secretaría de Estado de Hacienda.
+  chart: es.mhac
+  remit: Tax policy and the tax system, regional and local financing (Real Decreto 206/2024, art. 2)
+- key: es.mhac.dgt
+  parent: es.mhac.seh
+  institution: es.mhac
+  kind: division
+  name: Dirección General de Tributos
+  quote: Artículo 5. Dirección General de Tributos.
+  chart: es.mhac
+  remit: Overall tax policy; tax incentives that touch R&D and innovation (Real Decreto 206/2024, art. 5)
+- key: es.mhac.sepg
+  parent: es.mhac
+  institution: es.mhac
+  kind: unit
+  name: Secretaría de Estado de Presupuestos y Gastos
+  quote: Artículo 8. Secretaría de Estado de Presupuestos y Gastos.
+  chart: es.mhac
+  remit: Plans and budgets the state public sector and its staff costs; sets the spending ceiling (Real Decreto 206/2024, art. 8)
+- key: es.mhac.dgp
+  parent: es.mhac.sepg
+  institution: es.mhac
+  kind: division
+  name: Dirección General de Presupuestos
+  quote: Artículo 9. Dirección General de Presupuestos.
+  chart: es.mhac
+  remit: Annual state budget (Presupuestos Generales del Estado), multi-year spending programming and budget execution follow-up (Real Decreto 206/2024, art. 9)
+- key: es.mhac.dgcp
+  parent: es.mhac.sepg
+  institution: es.mhac
+  kind: division
+  name: Dirección General de Costes de Personal
+  quote: Artículo 10. Dirección General de Costes de Personal.
+  chart: es.mhac
+  remit: Personnel costs in the budget; follows the economic and budget activity of state companies and foundations (Real Decreto 206/2024, art. 10)
+- key: es.mhac.sgfe
+  parent: es.mhac
+  institution: es.mhac
+  kind: unit
+  name: Secretaría General de Fondos Europeos
+  quote: d) La Secretaría General de Fondos Europeos.
+  chart: es.mhac
+  remit: Coordination of EU funds in Spain (Real Decreto 206/2024, art. 1.2)
+- key: es.mint.sei
+  parent: es.mint
+  institution: es.mint
+  kind: unit
+  name: Secretaría de Estado de Industria
+  quote: Secretaría de Estado de Industria D. Jordi García Brustenga
+  chart: es.mint
+  remit: Industrial and SME policy; ENISA and CERSA are tied to it through the Dirección General de Estrategia Industrial y de la PYME (Real Decreto 409/2024)
+- key: es.mint.dgepyme
+  parent: es.mint.sei
+  institution: es.mint
+  kind: division
+  name: Dirección General de Estrategia Industrial y de la Pequeña y Mediana Empresa
+  quote: Dirección General de Estrategia Industrial y de la Pequeña y Mediana Empresa D. Miguel Gómez-Pavón López
+  chart: es.mint
+  remit: 'Industrial strategy and SME policy: financing of entrepreneurship and SMEs, directly or through ENISA and CERSA; its head chairs ENISA and CERSA (Real Decreto 409/2024)'
+- key: es.mint.sgeei
+  parent: es.mint.dgepyme
+  institution: es.mint
+  kind: unit
+  name: Subdirección General de Estrategia y Ecosistemas Industriales
+  quote: Subdirección General de Estrategia y Ecosistemas Industriales
+  chart: es.mint
+  remit: Industrial strategy and ecosystems (no holder named on the page)
+- key: es.mint.sgcsi
+  parent: es.mint.dgepyme
+  institution: es.mint
+  kind: unit
+  name: Subdirección General de Calidad y Seguridad Industrial
+  quote: Subdirección General de Calidad y Seguridad Industrial
+  chart: es.mint
+  remit: Industrial quality and safety
+- key: es.mint.sgemp
+  parent: es.mint.dgepyme
+  institution: es.mint
+  kind: unit
+  name: Subdirección General de Emprendimiento y PYME
+  quote: Subdirección General de Emprendimiento y PYME
+  chart: es.mint
+  remit: Entrepreneurship and SME policy; access to finance for SMEs, including through ENISA
+- key: es.mint.sgaei
+  parent: es.mint.dgepyme
+  institution: es.mint
+  kind: unit
+  name: Subdirección General de Autonomía Estratégica Industrial
+  quote: Subdirección General de Autonomía Estratégica Industrial
+  chart: es.mint
+  remit: Strategic industrial autonomy
+- key: es.mint.dgpi
+  parent: es.mint.sei
+  institution: es.mint
+  kind: division
+  name: Dirección General de Programas Industriales
+  quote: Dirección General de Programas Industriales D. Alberto Ruiz Rodríguez
+  chart: es.mint
+  remit: 'Runs the industrial programmes: management, follow-up, evaluation and promotion of industrial projects (Real Decreto 409/2024)'
+- key: es.mint.sgge
+  parent: es.mint.dgpi
+  institution: es.mint
+  kind: unit
+  name: Subdirección General de Gestión y Ejecución de Programas Industriales, Innovación y Digitalización
+  quote: Subdirección General de Gestión y Ejecución de Programas Industriales, Innovación y Digitalización
+  chart: es.mint
+  remit: Management and execution of industrial, innovation and digitalisation programmes
+- key: es.mint.sgsc
+  parent: es.mint.dgpi
+  institution: es.mint
+  kind: unit
+  name: Subdirección General de Seguimiento y Control de Programas Industriales, de Innovación y Digitalización
+  quote: Subdirección General de Seguimiento y Control de Programas Industriales, de Innovación y Digitalización
+  chart: es.mint
+  remit: Follow-up and control of industrial, innovation and digitalisation programmes
+- key: es.mint.sgev
+  parent: es.mint.dgpi
+  institution: es.mint
+  kind: unit
+  name: Subdirección General de Evaluación de Programas
+  quote: Subdirección General de Evaluación de Programas
+  chart: es.mint
+  remit: Evaluation of programmes
+- key: es.mint.sgip
+  parent: es.mint.dgpi
+  institution: es.mint
+  kind: unit
+  name: Subdirección General para el Impulso de Proyectos Industriales
+  quote: Subdirección General para el Impulso de Proyectos Industriales
+  chart: es.mint
+  remit: Promotion of industrial projects
+- key: es.mint.com_reind
+  parent: es.mint.sei
+  institution: es.mint
+  kind: unit
+  name: Comisionado especial para la Reindustrialización
+  quote: Comisionado especial para la Reindustrialización
+  chart: es.mint
+  remit: Special commissioner for reindustrialisation
+- key: es.mint.com_comp
+  parent: es.mint.sei
+  institution: es.mint
+  kind: unit
+  name: Comisionado especial para la Competitividad industrial y de la PYME
+  quote: Comisionado especial para la Competitividad industrial y de la PYME
+  chart: es.mint
+  remit: Special commissioner for industrial and SME competitiveness
+- key: es.micin.sec
+  parent: es.micin
+  institution: es.micin
+  kind: unit
+  name: Secretaría de Estado de Ciencia, Innovación y Universidades
+  quote: Juan Cruz Cigudosa García Secretario de Estado de Ciencia, Innovación y Universidades
+  chart: es.micin
+  remit: Science, innovation and universities policy; the Secretaría General de Innovación depends on it (Real Decreto 472/2024)
+- key: es.micin.sgi
+  parent: es.micin.sec
+  institution: es.micin
+  kind: unit
+  name: Secretaría General de Innovación
+  quote: Teresa Riesgo Alcaide SECRETARIA GENERAL DE INNOVACIÓN
+  chart: es.micin
+  remit: Innovation policy; the ministry's channel to CDTI, whose chair it holds (Real Decreto 472/2024 art. 5; CDTI statute art. 1)
+- key: es.micin.dgpct
+  parent: es.micin.sec
+  institution: es.micin
+  kind: division
+  name: Dirección General de Planificación, Coordinación y Transferencia de Conocimiento
+  quote: Elisa Rivera Mendoza Directora General de Planificación, Coordinación y Transferencia de Conocimiento
+  chart: es.micin
+  remit: Planning, coordination and knowledge transfer
+- key: es.cdti.cr
+  parent: es.cdti
+  institution: es.cdti
+  kind: committee
+  name: Consejo Rector del CDTI
+  quote: Son órganos de gobierno del CDTI su Consejo Rector y la Presidencia de la entidad.
+  chart: es.cdti
+  remit: 'Governing board of CDTI (statute art. 4-8): chaired by the Secretaría General de Innovación'
+- key: es.cdti.comdir
+  parent: es.cdti
+  institution: es.cdti
+  kind: committee
+  name: Comité de Dirección del CDTI
+  quote: Artículo 12. Comité de Dirección.
+  chart: es.cdti
+  remit: 'Management committee of CDTI: its directors and operational heads, chaired by the Director General (statute art. 12)'
+- key: es.enisa.ceo
+  parent: es.enisa
+  institution: es.enisa
+  kind: unit
+  name: Consejería delegada
+  quote: Carolina Rodríguez Arias Consejera delegada
+  chart: es.enisa
+  remit: Executes the board's decisions, represents ENISA, submits the action, investment and financing programme to the board
+- key: es.enisa.sg
+  parent: es.enisa
+  institution: es.enisa
+  kind: unit
+  name: Secretaría General
+  quote: Aidé Barranco del Valle Secretaria general
+  chart: es.enisa
+  remit: Legal, communication, coordination, HR and administration, and technology divisions
+- key: es.enisa.ops
+  parent: es.enisa
+  institution: es.enisa
+  kind: unit
+  name: Dirección de Operaciones
+  quote: Héctor Delvaulx Cubero Director de Operaciones
+  chart: es.enisa
+  remit: Admission and analysis of loan applications, risk assessment and approval of ENISA's loans and investments
+- key: es.enisa.emp
+  parent: es.enisa
+  institution: es.enisa
+  kind: unit
+  name: Dirección de Emprendimiento y Estrategia
+  quote: Rocío Castrillo Cancela Directora de Emprendimiento y Estrategia
+  chart: es.enisa
+  remit: Certification of emerging companies (start-ups), reports for entrepreneur residence, institutional strategy and alliances
+- key: es.enisa.fin
+  parent: es.enisa
+  institution: es.enisa
+  kind: unit
+  name: Dirección Económico-Financiera
+  quote: Álvaro Echenique Conde Director Económico-Financiero
+  chart: es.enisa
+  remit: Economic and financial resources and the risk of the investment portfolio
+- key: es.ico.pres
+  parent: es.ico
+  institution: es.ico
+  kind: unit
+  name: Presidencia del ICO
+  quote: 'PRESIDENTE: Manuel Illueca Muñoz'
+  chart: es.ico
+  remit: Directs the Institute, executes the Consejo General's decisions, appoints the directors general
+- key: es.ico.sg
+  parent: es.ico
+  institution: es.ico
+  kind: unit
+  name: Secretaría General
+  quote: 'Secretaría General: Paula Novo Cuba'
+  chart: es.ico
+  remit: General secretariat
+- key: es.ico.riesgos
+  parent: es.ico
+  institution: es.ico
+  kind: unit
+  name: Dirección de Riesgos
+  quote: 'Dirección de Riesgos: Guadalupe Fernández'
+  chart: es.ico
+  remit: Risk
+- key: es.ico.estrategia
+  parent: es.ico
+  institution: es.ico
+  kind: unit
+  name: Dirección de Estrategia y Comunicación
+  quote: Dirección de Estrategia y Comunicación. Begoña Amores
+  chart: es.ico
+  remit: Strategy and communication
+- key: es.ico.dgnn
+  parent: es.ico
+  institution: es.ico
+  kind: division
+  name: Dirección General Negocio Nacional
+  quote: 'DIRECCIÓN GENERAL NEGOCIO NACIONAL: Esther Montes'
+  chart: es.ico
+  remit: 'Domestic business: corporate, SME and housing finance'
+- key: es.ico.corp
+  parent: es.ico.dgnn
+  institution: es.ico
+  kind: unit
+  name: Dirección de Financiación Corporativa Nacional
+  quote: Dirección de Financiación Corporativa Nacional. María Teresa Samaniego
+  chart: es.ico
+  remit: Corporate finance, domestic
+- key: es.ico.pymes
+  parent: es.ico.dgnn
+  institution: es.ico
+  kind: unit
+  name: Dirección de Financiación a Pymes
+  quote: Dirección de Financiación a Pymes. Cristina Juan de Mena
+  chart: es.ico
+  remit: SME finance
+- key: es.ico.vivienda
+  parent: es.ico.dgnn
+  institution: es.ico
+  kind: unit
+  name: Dirección de Vivienda y Financiación Especializada
+  quote: Dirección de Vivienda y Financiación Especializada. Pedro Berlinches Vizcaíno
+  chart: es.ico
+  remit: Housing and specialised finance
+- key: es.ico.dgni
+  parent: es.ico
+  institution: es.ico
+  kind: division
+  name: Dirección General Negocio Internacional
+  quote: 'DIRECCIÓN GENERAL NEGOCIO INTERNACIONAL: Antonio González Casas'
+  chart: es.ico
+  remit: 'International business: expansion finance and State funds (FIEM and others)'
+- key: es.ico.expansion
+  parent: es.ico.dgni
+  institution: es.ico
+  kind: unit
+  name: Dirección de Expansión Internacional
+  quote: Dirección de Expansión Internacional. Antonio Bandrés
+  chart: es.ico
+  remit: International expansion finance
+- key: es.ico.fondos
+  parent: es.ico.dgni
+  institution: es.ico
+  kind: unit
+  name: Dirección de Fondos del Estado
+  quote: 'Dirección de Fondos del Estado: Silvia Díez'
+  chart: es.ico
+  remit: State funds managed by ICO (e.g. FIEM); also sits on COFIDES' board
+- key: es.ico.dgmf
+  parent: es.ico
+  institution: es.ico
+  kind: division
+  name: Dirección General de Mercados Financieros y Mediación
+  quote: 'DIRECCIÓN GENERAL DE MERCADOS FINANCIEROS Y MEDIACIÓN: Antonio Cordero'
+  chart: es.ico
+  remit: Funding markets and intermediation through banks
+- key: es.ico.tesoreria
+  parent: es.ico.dgmf
+  institution: es.ico
+  kind: unit
+  name: Dirección de Mercados Financieros y Tesorería
+  quote: 'Dirección de Mercados Financieros y Tesorería: Sergio Sierra'
+  chart: es.ico
+  remit: Financial markets and treasury
+- key: es.ico.intermediada
+  parent: es.ico.dgmf
+  institution: es.ico
+  kind: unit
+  name: Dirección de Financiación Intermediada
+  quote: Dirección de Financiación Intermediada. Elena Aranda
+  chart: es.ico
+  remit: Runs the ICO lines that companies apply for at banks (financing through credit institutions)
+- key: es.ico.dgas
+  parent: es.ico
+  institution: es.ico
+  kind: division
+  name: Dirección General de Administración y Sistemas de Información
+  quote: 'DIRECCIÓN GENERAL DE ADMINISTRACIÓN Y SISTEMAS DE INFORMACIÓN: Maria Cristina de Arteaga Larrú'
+  chart: es.ico
+  remit: Administration and information systems
+- key: es.cofides.pres
+  parent: es.cofides
+  institution: es.cofides
+  kind: unit
+  name: Presidencia y Consejería Delegada
+  quote: PRESIDENTA Y CONSEJERA DELEGADA D.ª Ángela Pérez
+  chart: es.cofides
+  remit: Chair and chief executive of COFIDES
+- key: es.cofides.dg
+  parent: es.cofides
+  institution: es.cofides
+  kind: unit
+  name: Dirección General
+  quote: CV Miguel Tiana, director general de COFIDES
+  chart: es.cofides
+  remit: Director general of COFIDES
+- key: es.icex.pres
+  parent: es.icex
+  institution: es.icex
+  kind: unit
+  name: Presidencia
+  quote: PRESIDENCIA Amparo López Senovilla
+  chart: es.icex
+  remit: Chair of ICEX
+- key: es.icex.cd
+  parent: es.icex
+  institution: es.icex
+  kind: unit
+  name: Consejería Delegada
+  quote: CONSEJERÍA DELEGADA Elisa Carbonell Martín
+  chart: es.icex
+  remit: Chief executive of ICEX
+- key: es.icex.sg
+  parent: es.icex
+  institution: es.icex
+  kind: unit
+  name: Secretaría General
+  quote: Secretaría General Borja Álvarez Rubio
+  chart: es.icex
+  remit: General secretariat
+- key: es.icex.dgdni
+  parent: es.icex
+  institution: es.icex
+  kind: division
+  name: Dirección General de Desarrollo de Negocio Internacional
+  quote: Dirección General de Desarrollo de Negocio Internacional Pablo Conde Díez del Corral
+  chart: es.icex
+  remit: International business development for companies
+- key: es.icex.fin
+  parent: es.icex
+  institution: es.icex
+  kind: unit
+  name: Dirección Ejecutiva de Financiación
+  quote: Dirección Ejecutiva de Financiación Marta Valero San Paulo
+  chart: es.icex
+  remit: Financing instruments for internationalisation
+- key: es.icex.ef
+  parent: es.icex
+  institution: es.icex
+  kind: unit
+  name: Dirección Económico-Financiera
+  quote: Dirección Económico-Financiera José María Blasco Ruiz
+  chart: es.icex
+  remit: Economic and financial management
+- key: es.icex.iis
+  parent: es.icex
+  institution: es.icex
+  kind: unit
+  name: Dirección Ejecutiva de Invest in Spain
+  quote: Dirección Ejecutiva de Invest in Spain Micaela Arias Domecq
+  chart: es.icex
+  remit: Attraction of foreign investment into Spain
+- key: es.icex.talento
+  parent: es.icex
+  institution: es.icex
+  kind: unit
+  name: Dirección de Talento para la internacionalización
+  quote: Dirección de Talento para la internacionalización Cristina Morales Puerta
+  chart: es.icex
+  remit: Talent for internationalisation (training, scholarships)
+- key: es.mapa.sgid
+  parent: es.mapa.dgdr
+  institution: es.mapa
+  kind: unit
+  name: Subdirección General de Innovación y Digitalización
+  quote: Subdirección General de Innovación y Digitalización Dña. María Teresa Ambrós Mendioroz
+  chart: es.mapa.dgdr
+  remit: Design, development and coordination of agricultural, food and rural innovation and digitalisation (Real Decreto 717/2024)
+- key: es.gva.cindi.cons
+  parent: es.gva.cindi
+  institution: es.gva.cindi
+  kind: unit
+  name: Consellera de Industria, Turismo, Innovación y Comercio
+  quote: Consellera de Industria, Turismo, Innovación y Comercio
+  chart: es.gva.cindi
+  remit: Head of the conselleria; chairs IVACE+i
+- key: es.gva.cindi.sub
+  parent: es.gva.cindi
+  institution: es.gva.cindi
+  kind: unit
+  name: Subsecretaría
+  quote: Subsecretario Ricardo Bayona Giménez
+  chart: es.gva.cindi
+  remit: Undersecretariat of the conselleria
+- key: es.gva.cindi.sa_ind
+  parent: es.gva.cindi
+  institution: es.gva.cindi
+  kind: unit
+  name: Secretaría Autonómica de Industria, Comercio y Consumo
+  quote: Secretario autonómico de Industria, Comercio y Consumo Felipe Javier Carrasco Torres
+  chart: es.gva.cindi
+  remit: Regional secretariat for industry, commerce and consumption
+- key: es.gva.cindi.dg_ind
+  parent: es.gva.cindi.sa_ind
+  institution: es.gva.cindi
+  kind: division
+  name: Dirección General de Industria
+  quote: Director general de Industria Julio Delgado Espinós
+  chart: es.gva.cindi
+  remit: Industry
+- key: es.gva.cindi.dg_com
+  parent: es.gva.cindi.sa_ind
+  institution: es.gva.cindi
+  kind: division
+  name: Dirección General de Comercio, Artesanía y Consumo
+  quote: Directora general de Comercio, Artesanía y Consumo María Isabel Sáez Martínez
+  chart: es.gva.cindi
+  remit: Commerce, crafts and consumption
+- key: es.gva.cindi.dg_emp
+  parent: es.gva.cindi.sa_ind
+  institution: es.gva.cindi
+  kind: division
+  name: Dirección General de Emprendimiento e Internacionalización
+  quote: Directora general de Emprendimiento e Internacionalización Mónica Payá López
+  chart: es.gva.cindi
+  remit: Entrepreneurship and internationalisation; its head is also deputy director of IVACE+i
+- key: es.gva.cindi.sa_inn
+  parent: es.gva.cindi
+  institution: es.gva.cindi
+  kind: unit
+  name: Secretaría Autonómica de Innovación
+  quote: Secretario autonómico de Innovación Eduardo Pascual Martínez
+  chart: es.gva.cindi
+  remit: Regional secretariat for innovation
+- key: es.gva.cindi.dg_inn
+  parent: es.gva.cindi.sa_inn
+  institution: es.gva.cindi
+  kind: division
+  name: Dirección General de Innovación
+  quote: Director general de Innovación Juan José Cortés Vélez
+  chart: es.gva.cindi
+  remit: Innovation
+- key: es.gva.agri.cons
+  parent: es.gva.agri
+  institution: es.gva.agri
+  kind: unit
+  name: Conseller de Agricultura, Agua, Ganadería y Pesca
+  quote: Conseller de Agricultura, Agua, Ganadería y Pesca
+  chart: es.gva.agri
+  remit: Head of the conselleria for agriculture
+- key: es.gva.agri.sa
+  parent: es.gva.agri
+  institution: es.gva.agri
+  kind: unit
+  name: Secretaría Autonómica de Agricultura, Agua, Ganadería y Pesca (and AVFGA)
+  quote: Secretario autonómico de Agricultura, Agua, Ganadería y Pesca y Director de la Agencia Valenciana de Fomento y Garantía Agraria (AVfga) Vicente Tejedo Tormo
+  chart: es.gva.agri
+  remit: Regional secretariat for agriculture; its head also directs AVFGA, the paying agency for agricultural aid
+- key: es.gva.agri.dg_pag
+  parent: es.gva.agri.sa
+  institution: es.gva.agri
+  kind: division
+  name: Dirección General de Producción Agrícola y Ganadera
+  quote: Directora general de Producción Agrícola y Ganadera Mª Àngels Ramón-Llin Martínez
+  chart: es.gva.agri
+  remit: Agricultural and livestock production
+- key: es.gva.agri.dg_ind
+  parent: es.gva.agri.sa
+  institution: es.gva.agri
+  kind: division
+  name: Dirección General de Industria y Cadena Agroalimentaria
+  quote: Director general de Industria y Cadena Agroalimentaria Ernesto Fernández Pardo
+  chart: es.gva.agri
+  remit: Agri-food industry and value chain
+- key: es.gva.eco.cons
+  parent: es.gva.eco
+  institution: es.gva.eco
+  kind: unit
+  name: Conseller de Hacienda, Economía y Administración Pública
+  quote: Conseller de Hacienda, Economía y Administración Pública
+  chart: es.gva.eco
+  remit: Head of the conselleria; chairs the IVF Consejo General
+- key: es.gva.eco.sa_eco
+  parent: es.gva.eco
+  institution: es.gva.eco
+  kind: unit
+  name: Secretaría Autonómica de Economía
+  quote: Secretario autonómico de Economía Cayetano García Ramírez
+  chart: es.gva.eco
+  remit: Regional secretariat for the economy
+- key: es.gva.eco.dg_eco
+  parent: es.gva.eco.sa_eco
+  institution: es.gva.eco
+  kind: division
+  name: Dirección General de Economía
+  quote: Director General de Economía Francisco José Soria Calatayud
+  chart: es.gva.eco
+  remit: Economy
+- key: es.ivace.pres
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Presidencia del IVACE+i
+  quote: 'Presidencia del Ivace:'
+  chart: es.ivace
+  remit: Chaired by the head of the conselleria for industry (who also chairs the Consejo de Dirección)
+- key: es.ivace.dg
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Dirección General del IVACE+i
+  quote: 'Director general del Ivace:'
+  chart: es.ivace
+  remit: Executive management of IVACE+i, appointed by decree of the Consell
+- key: es.ivace.dga
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Dirección adjunta del IVACE+i
+  quote: 'Directora adjunta del Ivace:'
+  chart: es.ivace
+  remit: 'Deputy director: held by the director general responsible for internationalisation'
+- key: es.ivace.empresas
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Área de Empresas y Asociaciones
+  quote: AREA DE EMPRESAS Y ASOCIACIONES
+  chart: es.ivace.resp
+  remit: Business aid programmes for companies and business associations (per the March 2026 responsables list)
+- key: es.ivace.inst
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Área de Institutos Tecnológicos y CEEI
+  quote: ÁREA DE INSTITUTOS TECNOLÓGICOS Y CEEI
+  chart: es.ivace.resp
+  remit: Technology institutes and business and innovation centres (CEEI)
+- key: es.ivace.promint
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Área de Promoción Internacional
+  quote: AREA DE PROMOCIÓN INTERNACIONAL
+  chart: es.ivace.resp
+  remit: International promotion of Valencian companies
+- key: es.ivace.servdif
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Área de Servicios y Difusión
+  quote: ÁREA DE SERVICIOS Y DIFUSIÓN
+  chart: es.ivace.resp
+  remit: Services and dissemination
+- key: es.ivace.promind
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Servicio de Promoción Industrial
+  quote: SERVICIO DE PROMOCIÓN INDUSTRIAL
+  chart: es.ivace.resp
+  remit: Industrial promotion
+- key: es.ivace.proyeu
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Servicio de Proyectos Europeos
+  quote: SERVICIO DE PROYECTOS EUROPEOS
+  chart: es.ivace.resp
+  remit: European projects
+- key: es.ivace.espint
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Servicio de Especialización Internacional
+  quote: SERVICIO DE ESPECIALIZACIÓN INTERNACIONAL
+  chart: es.ivace.resp
+  remit: International specialisation
+- key: es.ivace.fondos
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Servicio de Fondos Estructurales y Sistemas
+  quote: SERVICIO DE FONDOS ESTRUCTURALES Y SISTEMAS
+  chart: es.ivace.resp
+  remit: EU structural funds (ERDF) management and systems
+- key: es.ivace.diseval
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Servicio de Diseño y Evaluación
+  quote: SERVICIO DE DISEÑO Y EVALUACIÓN
+  chart: es.ivace.resp
+  remit: Design and evaluation of aid programmes
+- key: es.ivace.verif
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Servicio de Verificación
+  quote: SERVICIO DE VERIFICACIÓN
+  chart: es.ivace.resp
+  remit: Verification of aid
+- key: es.ivace.eficen
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Área de Eficiencia Energética
+  quote: AREA DE EFICIENCIA ENERGÉTICA
+  chart: es.ivace.resp
+  remit: Energy efficiency
+- key: es.ivace.energ
+  parent: es.ivace
+  institution: es.ivace
+  kind: unit
+  name: Área de Planificación, Estudios y Energías Renovables
+  quote: AREA DE PLANIFICACIÓN, ESTUDIOS Y ENERGÍAS RENOVABLES
+  chart: es.ivace.resp
+  remit: Energy planning, studies and renewables
+- key: es.ivf.cg
+  parent: es.ivf
+  institution: es.ivf
+  kind: committee
+  name: Consejo General del IVF
+  quote: CONSEJO GENERAL
+  chart: es.ivf
+  remit: Governing body of the IVF; chaired by the head of the conselleria for economy and finance
+- key: es.ivf.dgadj_inst
+  parent: es.ivf.dg
+  institution: es.ivf.dg
+  kind: unit
+  name: Dirección Adjunta de Relaciones Institucionales
+  quote: José Pons Cervera – Director Adjunto de Relaciones Institucionales
+  chart: es.ivf.dg
+  remit: Institutional relations with the Generalitat, Corts and supervisors
+- key: es.ivf.dgadj_legal
+  parent: es.ivf.dg
+  institution: es.ivf.dg
+  kind: unit
+  name: Dirección Adjunta Legal
+  quote: Beatriz Galbis Fuster - Directora Adjunta Legal
+  chart: es.ivf.dg
+  remit: 'Legal area: formalisation and recovery of credit operations'
+people:
+- key: es.mhac.min.head
+  unit: es.mhac.min
+  role: Ministro de Hacienda en funciones (Minister of Finance, caretaker)
+  holder_name: Arcadi España García
+  quote: Arcadi España García Ministro de Hacienda en funciones
+  chart: es.gob
+- key: es.mineco.min.head
+  unit: es.mineco.min
+  role: Vicepresidente primero y ministro de Economía, Comercio y Empresa en funciones
+  holder_name: Carlos Cuerpo Caballero
+  quote: Carlos Cuerpo Caballero Vicepresidente primero y ministro de Economía, Comercio y Empresa en funciones
+  chart: es.gob
+- key: es.mint.min.head
+  unit: es.mint.min
+  role: Ministro de Industria y Turismo en funciones
+  holder_name: Jordi Hereu Boher
+  quote: Jordi Hereu Boher Ministro de Industria y Turismo en funciones
+  chart: es.gob
+- key: es.micin.min.head
+  unit: es.micin.min
+  role: Ministra de Ciencia, Innovación y Universidades en funciones
+  holder_name: Diana Morant Ripoll
+  quote: Diana Morant Ripoll Ministra de Ciencia, Innovación y Universidades en funciones
+  chart: es.gob
+- key: es.mapa.min.head
+  unit: es.mapa.min
+  role: Ministro de Agricultura, Pesca y Alimentación en funciones
+  holder_name: Luis Planas Puchades
+  quote: Luis Planas Puchades Ministro de Agricultura, Pesca y Alimentación en funciones
+  chart: es.gob
+- key: es.mhac.dgp.head
+  unit: es.mhac.dgp
+  role: Director General de Presupuestos
+  holder_name: Javier Sánchez Fuentefría
+  quote: Javier Sánchez Fuentefría. Director General de Presupuestos. Ministerio de Hacienda.
+  chart: es.ico.cg
+- key: es.mint.sei.head
+  unit: es.mint.sei
+  role: Secretario de Estado de Industria
+  holder_name: Jordi García Brustenga
+  quote: Secretaría de Estado de Industria D. Jordi García Brustenga
+  chart: es.mint
+- key: es.mint.dgepyme.head
+  unit: es.mint.dgepyme
+  role: Director General de Estrategia Industrial y de la PYME
+  holder_name: Miguel Gómez-Pavón López
+  quote: Dirección General de Estrategia Industrial y de la Pequeña y Mediana Empresa D. Miguel Gómez-Pavón López
+  chart: es.mint
+- key: es.mint.sgcsi.head
+  unit: es.mint.sgcsi
+  role: Subdirector General de Calidad y Seguridad Industrial
+  holder_name: José Manuel Prieto Barrio
+  quote: Subdirección General de Calidad y Seguridad Industrial D. José Manuel Prieto Barrio
+  chart: es.mint
+- key: es.mint.sgemp.head
+  unit: es.mint.sgemp
+  role: Subdirectora General de Emprendimiento y PYME
+  holder_name: Yolanda Alcalá García
+  quote: Subdirección General de Emprendimiento y PYME Dª Yolanda Alcalá García
+  chart: es.mint
+- key: es.mint.sgaei.head
+  unit: es.mint.sgaei
+  role: Subdirectora General de Autonomía Estratégica Industrial
+  holder_name: Mª Jesús García Martín
+  quote: Subdirección General de Autonomía Estratégica Industrial Dª Mª Jesús García Martín
+  chart: es.mint
+- key: es.mint.dgpi.head
+  unit: es.mint.dgpi
+  role: Director General de Programas Industriales
+  holder_name: Alberto Ruiz Rodríguez
+  quote: Dirección General de Programas Industriales D. Alberto Ruiz Rodríguez
+  chart: es.mint
+- key: es.mint.sgge.head
+  unit: es.mint.sgge
+  role: Subdirector General de Gestión y Ejecución de Programas Industriales, Innovación y Digitalización
+  holder_name: Joaquín Catalá Lloret
+  quote: Subdirección General de Gestión y Ejecución de Programas Industriales, Innovación y Digitalización D. Joaquín Catalá Lloret
+  chart: es.mint
+- key: es.mint.sgsc.head
+  unit: es.mint.sgsc
+  role: Subdirectora General de Seguimiento y Control de Programas Industriales, de Innovación y Digitalización
+  holder_name: Ana María Molina Redondo
+  quote: Subdirección General de Seguimiento y Control de Programas Industriales, de Innovación y Digitalización Dª Ana María Molina Redondo
+  chart: es.mint
+- key: es.mint.sgev.head
+  unit: es.mint.sgev
+  role: Subdirectora General de Evaluación de Programas
+  holder_name: María Concepción García Mulet
+  quote: Subdirección General de Evaluación de Programas Dª María Concepción García Mulet
+  chart: es.mint
+- key: es.mint.sgip.head
+  unit: es.mint.sgip
+  role: Subdirector General para el Impulso de Proyectos Industriales
+  holder_name: Justo Jorge Pagán Guillén
+  quote: Subdirección General para el Impulso de Proyectos Industriales D. Justo Jorge Pagán Guillén
+  chart: es.mint
+- key: es.mint.com_reind.head
+  unit: es.mint.com_reind
+  role: Comisionado especial para la Reindustrialización
+  holder_name: Jaime David Peris Pascual
+  quote: Comisionado especial para la Reindustrialización D. Jaime David Peris Pascual
+  chart: es.mint
+- key: es.mint.com_comp.head
+  unit: es.mint.com_comp
+  role: Comisionada especial para la Competitividad industrial y de la PYME
+  holder_name: Nuria Aymerich Rocavert
+  quote: Comisionado especial para la Competitividad industrial y de la PYME Dª. Nuria Aymerich Rocavert
+  chart: es.mint
+- key: es.micin.sec.head
+  unit: es.micin.sec
+  role: Secretario de Estado de Ciencia, Innovación y Universidades
+  holder_name: Juan Cruz Cigudosa García
+  quote: Juan Cruz Cigudosa García Secretario de Estado de Ciencia, Innovación y Universidades
+  chart: es.micin
+- key: es.micin.sgi.head
+  unit: es.micin.sgi
+  role: Secretaria General de Innovación (and Presidenta of CDTI)
+  holder_name: Teresa Riesgo Alcaide
+  quote: Teresa Riesgo Alcaide SECRETARIA GENERAL DE INNOVACIÓN
+  chart: es.micin
+- key: es.micin.dgpct.head
+  unit: es.micin.dgpct
+  role: Directora General de Planificación, Coordinación y Transferencia de Conocimiento
+  holder_name: Elisa Rivera Mendoza
+  quote: Elisa Rivera Mendoza Directora General de Planificación, Coordinación y Transferencia de Conocimiento
+  chart: es.micin
+- key: es.cdti.pres.head
+  unit: es.cdti.pres
+  role: Presidenta del CDTI (as Secretaria General de Innovación)
+  holder_name: Teresa Riesgo Alcaide
+  quote: Dª. Teresa Riesgo Alcaide, Presidenta del Centro para el Desarrollo Tecnológico y la Innovación E.P.E.
+  chart: es.cdti.pres
+- key: es.cdti.dg.head
+  unit: es.cdti.dg
+  role: Director General del CDTI
+  holder_name: José Moisés Martín Carretero
+  quote: don José Moisés Martín Carretero, en su condición de Director General
+  chart: es.cdti.dg
+- key: es.enisa.ceo.head
+  unit: es.enisa.ceo
+  role: Consejera delegada
+  holder_name: Carolina Rodríguez Arias
+  quote: Carolina Rodríguez Arias Consejera delegada
+  chart: es.enisa
+- key: es.enisa.sg.head
+  unit: es.enisa.sg
+  role: Secretaria general
+  holder_name: Aidé Barranco del Valle
+  quote: Aidé Barranco del Valle Secretaria general
+  chart: es.enisa
+- key: es.enisa.ops.head
+  unit: es.enisa.ops
+  role: Director de Operaciones
+  holder_name: Héctor Delvaulx Cubero
+  quote: Héctor Delvaulx Cubero Director de Operaciones
+  chart: es.enisa
+- key: es.enisa.emp.head
+  unit: es.enisa.emp
+  role: Directora de Emprendimiento y Estrategia
+  holder_name: Rocío Castrillo Cancela
+  quote: Rocío Castrillo Cancela Directora de Emprendimiento y Estrategia
+  chart: es.enisa
+- key: es.enisa.fin.head
+  unit: es.enisa.fin
+  role: Director Económico-Financiero
+  holder_name: Álvaro Echenique Conde
+  quote: Álvaro Echenique Conde Director Económico-Financiero
+  chart: es.enisa
+- key: es.ico.pres.head
+  unit: es.ico.pres
+  role: Presidente del ICO
+  holder_name: Manuel Illueca Muñoz
+  quote: 'PRESIDENTE: Manuel Illueca Muñoz'
+  chart: es.ico
+- key: es.ico.sg.head
+  unit: es.ico.sg
+  role: Secretaria General
+  holder_name: Paula Novo Cuba
+  quote: 'Secretaría General: Paula Novo Cuba'
+  chart: es.ico
+- key: es.ico.riesgos.head
+  unit: es.ico.riesgos
+  role: Directora de Riesgos
+  holder_name: Guadalupe Fernández
+  quote: 'Dirección de Riesgos: Guadalupe Fernández'
+  chart: es.ico
+- key: es.ico.estrategia.head
+  unit: es.ico.estrategia
+  role: Directora de Estrategia y Comunicación
+  holder_name: Begoña Amores
+  quote: Dirección de Estrategia y Comunicación. Begoña Amores
+  chart: es.ico
+- key: es.ico.dgnn.head
+  unit: es.ico.dgnn
+  role: Directora General de Negocio Nacional
+  holder_name: Esther Montes
+  quote: 'DIRECCIÓN GENERAL NEGOCIO NACIONAL: Esther Montes'
+  chart: es.ico
+- key: es.ico.corp.head
+  unit: es.ico.corp
+  role: Directora de Financiación Corporativa Nacional
+  holder_name: María Teresa Samaniego
+  quote: Dirección de Financiación Corporativa Nacional. María Teresa Samaniego
+  chart: es.ico
+- key: es.ico.pymes.head
+  unit: es.ico.pymes
+  role: Directora de Financiación a Pymes
+  holder_name: Cristina Juan de Mena
+  quote: Dirección de Financiación a Pymes. Cristina Juan de Mena
+  chart: es.ico
+- key: es.ico.vivienda.head
+  unit: es.ico.vivienda
+  role: Director de Vivienda y Financiación Especializada
+  holder_name: Pedro Berlinches Vizcaíno
+  quote: Dirección de Vivienda y Financiación Especializada. Pedro Berlinches Vizcaíno
+  chart: es.ico
+- key: es.ico.dgni.head
+  unit: es.ico.dgni
+  role: Director General de Negocio Internacional
+  holder_name: Antonio González Casas
+  quote: 'DIRECCIÓN GENERAL NEGOCIO INTERNACIONAL: Antonio González Casas'
+  chart: es.ico
+- key: es.ico.expansion.head
+  unit: es.ico.expansion
+  role: Director de Expansión Internacional
+  holder_name: Antonio Bandrés
+  quote: Dirección de Expansión Internacional. Antonio Bandrés
+  chart: es.ico
+- key: es.ico.fondos.head
+  unit: es.ico.fondos
+  role: Directora de Fondos del Estado
+  holder_name: Silvia Díez
+  quote: 'Dirección de Fondos del Estado: Silvia Díez'
+  chart: es.ico
+- key: es.ico.dgmf.head
+  unit: es.ico.dgmf
+  role: Director General de Mercados Financieros y Mediación
+  holder_name: Antonio Cordero
+  quote: 'DIRECCIÓN GENERAL DE MERCADOS FINANCIEROS Y MEDIACIÓN: Antonio Cordero'
+  chart: es.ico
+- key: es.ico.tesoreria.head
+  unit: es.ico.tesoreria
+  role: Director de Mercados Financieros y Tesorería
+  holder_name: Sergio Sierra
+  quote: 'Dirección de Mercados Financieros y Tesorería: Sergio Sierra'
+  chart: es.ico
+- key: es.ico.intermediada.head
+  unit: es.ico.intermediada
+  role: Directora de Financiación Intermediada
+  holder_name: Elena Aranda
+  quote: Dirección de Financiación Intermediada. Elena Aranda
+  chart: es.ico
+- key: es.ico.dgas.head
+  unit: es.ico.dgas
+  role: Directora General de Administración y Sistemas de Información
+  holder_name: Maria Cristina de Arteaga Larrú
+  quote: 'DIRECCIÓN GENERAL DE ADMINISTRACIÓN Y SISTEMAS DE INFORMACIÓN: Maria Cristina de Arteaga Larrú'
+  chart: es.ico
+- key: es.cofides.pres.head
+  unit: es.cofides.pres
+  role: Presidenta y Consejera Delegada
+  holder_name: Ángela Pérez
+  quote: PRESIDENTA Y CONSEJERA DELEGADA D.ª Ángela Pérez
+  chart: es.cofides
+- key: es.cofides.dg.head
+  unit: es.cofides.dg
+  role: Director general
+  holder_name: Miguel Tiana
+  quote: CV Miguel Tiana, director general de COFIDES
+  chart: es.cofides
+- key: es.icex.pres.head
+  unit: es.icex.pres
+  role: Presidenta
+  holder_name: Amparo López Senovilla
+  quote: PRESIDENCIA Amparo López Senovilla
+  chart: es.icex
+- key: es.icex.cd.head
+  unit: es.icex.cd
+  role: Consejera Delegada
+  holder_name: Elisa Carbonell Martín
+  quote: CONSEJERÍA DELEGADA Elisa Carbonell Martín
+  chart: es.icex
+- key: es.icex.sg.head
+  unit: es.icex.sg
+  role: Secretario General
+  holder_name: Borja Álvarez Rubio
+  quote: Secretaría General Borja Álvarez Rubio
+  chart: es.icex
+- key: es.icex.dgdni.head
+  unit: es.icex.dgdni
+  role: Director General de Desarrollo de Negocio Internacional
+  holder_name: Pablo Conde Díez del Corral
+  quote: Dirección General de Desarrollo de Negocio Internacional Pablo Conde Díez del Corral
+  chart: es.icex
+- key: es.icex.fin.head
+  unit: es.icex.fin
+  role: Directora Ejecutiva de Financiación
+  holder_name: Marta Valero San Paulo
+  quote: Dirección Ejecutiva de Financiación Marta Valero San Paulo
+  chart: es.icex
+- key: es.icex.ef.head
+  unit: es.icex.ef
+  role: Director Económico-Financiero
+  holder_name: José María Blasco Ruiz
+  quote: Dirección Económico-Financiera José María Blasco Ruiz
+  chart: es.icex
+- key: es.icex.iis.head
+  unit: es.icex.iis
+  role: Directora Ejecutiva de Invest in Spain
+  holder_name: Micaela Arias Domecq
+  quote: Dirección Ejecutiva de Invest in Spain Micaela Arias Domecq
+  chart: es.icex
+- key: es.icex.talento.head
+  unit: es.icex.talento
+  role: Directora de Talento para la internacionalización
+  holder_name: Cristina Morales Puerta
+  quote: Dirección de Talento para la internacionalización Cristina Morales Puerta
+  chart: es.icex
+- key: es.mapa.dgdr.head
+  unit: es.mapa.dgdr
+  role: Directora General de Desarrollo Rural, Innovación y Formación Agroalimentaria
+  holder_name: Isabel Bombal Díaz
+  quote: Directora General de Desarrollo Rural, Innovación y Formación Agroalimentaria Dña. Isabel Bombal Díaz
+  chart: es.mapa.dgdr
+- key: es.mapa.sgid.head
+  unit: es.mapa.sgid
+  role: Subdirectora General de Innovación y Digitalización
+  holder_name: María Teresa Ambrós Mendioroz
+  quote: Subdirección General de Innovación y Digitalización Dña. María Teresa Ambrós Mendioroz
+  chart: es.mapa.dgdr
+- key: es.gva.cindi.cons.head
+  unit: es.gva.cindi.cons
+  role: Consellera de Industria, Turismo, Innovación y Comercio
+  holder_name: Marián Cano García
+  quote: Marián Cano García ver declaracion-bienes ver Renta ver Actividades ver cv Ver titulación Consellera de Industria, Turismo, Innovación y Comercio
+  chart: es.gva.cindi
+- key: es.gva.cindi.sub.head
+  unit: es.gva.cindi.sub
+  role: Subsecretario
+  holder_name: Ricardo Bayona Giménez
+  quote: Subsecretario Ricardo Bayona Giménez
+  chart: es.gva.cindi
+- key: es.gva.cindi.sa_ind.head
+  unit: es.gva.cindi.sa_ind
+  role: Secretario autonómico de Industria, Comercio y Consumo
+  holder_name: Felipe Javier Carrasco Torres
+  quote: Secretario autonómico de Industria, Comercio y Consumo Felipe Javier Carrasco Torres
+  chart: es.gva.cindi
+- key: es.gva.cindi.dg_ind.head
+  unit: es.gva.cindi.dg_ind
+  role: Director general de Industria
+  holder_name: Julio Delgado Espinós
+  quote: Director general de Industria Julio Delgado Espinós
+  chart: es.gva.cindi
+- key: es.gva.cindi.dg_com.head
+  unit: es.gva.cindi.dg_com
+  role: Directora general de Comercio, Artesanía y Consumo
+  holder_name: María Isabel Sáez Martínez
+  quote: Directora general de Comercio, Artesanía y Consumo María Isabel Sáez Martínez
+  chart: es.gva.cindi
+- key: es.gva.cindi.dg_emp.head
+  unit: es.gva.cindi.dg_emp
+  role: Directora general de Emprendimiento e Internacionalización
+  holder_name: Mónica Payá López
+  quote: Directora general de Emprendimiento e Internacionalización Mónica Payá López
+  chart: es.gva.cindi
+- key: es.gva.cindi.sa_inn.head
+  unit: es.gva.cindi.sa_inn
+  role: Secretario autonómico de Innovación
+  holder_name: Eduardo Pascual Martínez
+  quote: Secretario autonómico de Innovación Eduardo Pascual Martínez
+  chart: es.gva.cindi
+- key: es.gva.cindi.dg_inn.head
+  unit: es.gva.cindi.dg_inn
+  role: Director general de Innovación
+  holder_name: Juan José Cortés Vélez
+  quote: Director general de Innovación Juan José Cortés Vélez
+  chart: es.gva.cindi
+- key: es.gva.agri.cons.head
+  unit: es.gva.agri.cons
+  role: Conseller de Agricultura, Agua, Ganadería y Pesca
+  holder_name: Miguel Barrachina Ros
+  quote: Miguel Barrachina Ros ver declaracion-bienes ver Renta ver Actividades ver cv Ver titulación Conseller de Agricultura, Agua, Ganadería y Pesca
+  chart: es.gva.agri
+- key: es.gva.agri.sa.head
+  unit: es.gva.agri.sa
+  role: Secretario autonómico y Director de la AVfga
+  holder_name: Vicente Tejedo Tormo
+  quote: Secretario autonómico de Agricultura, Agua, Ganadería y Pesca y Director de la Agencia Valenciana de Fomento y Garantía Agraria (AVfga) Vicente Tejedo Tormo
+  chart: es.gva.agri
+- key: es.gva.agri.dg_pag.head
+  unit: es.gva.agri.dg_pag
+  role: Directora general de Producción Agrícola y Ganadera
+  holder_name: Mª Àngels Ramón-Llin Martínez
+  quote: Directora general de Producción Agrícola y Ganadera Mª Àngels Ramón-Llin Martínez
+  chart: es.gva.agri
+- key: es.gva.agri.dg_ind.head
+  unit: es.gva.agri.dg_ind
+  role: Director general de Industria y Cadena Agroalimentaria
+  holder_name: Ernesto Fernández Pardo
+  quote: Director general de Industria y Cadena Agroalimentaria Ernesto Fernández Pardo
+  chart: es.gva.agri
+- key: es.gva.eco.cons.head
+  unit: es.gva.eco.cons
+  role: Conseller de Hacienda, Economía y Administración Pública
+  holder_name: José Antonio Rovira Jover
+  quote: José Antonio Rovira Jover ver declaracion-bienes ver Renta ver Actividades ver cv Ver titulación Conseller de Hacienda, Economía y Administración Pública
+  chart: es.gva.eco
+- key: es.gva.eco.sa_eco.head
+  unit: es.gva.eco.sa_eco
+  role: Secretario autonómico de Economía
+  holder_name: Cayetano García Ramírez
+  quote: Secretario autonómico de Economía Cayetano García Ramírez
+  chart: es.gva.eco
+- key: es.gva.eco.dg_eco.head
+  unit: es.gva.eco.dg_eco
+  role: Director General de Economía
+  holder_name: Francisco José Soria Calatayud
+  quote: Director General de Economía Francisco José Soria Calatayud
+  chart: es.gva.eco
+- key: es.ivace.pres.head
+  unit: es.ivace.pres
+  role: Presidenta del IVACE+i (Consellera de Industria, Turismo, Innovación y Comercio)
+  holder_name: Marián Cano García
+  quote: Marián Cano García. Consellera de Industria, Turismo. Innovación y Comercio.
+  chart: es.ivace
+- key: es.ivace.dg.head
+  unit: es.ivace.dg
+  role: Director general del IVACE+i
+  holder_name: Santiago Lumbreras Peláez
+  quote: Santiago Lumbreras Peláez
+  chart: es.ivace
+- key: es.ivace.dga.head
+  unit: es.ivace.dga
+  role: Directora adjunta del IVACE+i (and Directora general de Emprendimiento e Internacionalización)
+  holder_name: Mónica Payá López
+  quote: Mónica Payá López. Directora general de Emprendimiento e Internacionalización.
+  chart: es.ivace
+- key: es.ivace.empresas.head
+  unit: es.ivace.empresas
+  role: Responsable del Área de Empresas y Asociaciones
+  holder_name: Fco. Javier Mínguez Pontones
+  quote: Fco. Javier Mínguez Pontones
+  chart: es.ivace.resp
+- key: es.ivace.inst.head
+  unit: es.ivace.inst
+  role: Responsable del Área de Institutos Tecnológicos y CEEI
+  holder_name: Mariano Carrillo Acosta
+  quote: Mariano Carrillo Acosta
+  chart: es.ivace.resp
+- key: es.ivace.promint.head
+  unit: es.ivace.promint
+  role: Responsable del Área de Promoción Internacional
+  holder_name: Cristina Villó Sirerol
+  quote: Cristina Villó Sirerol
+  chart: es.ivace.resp
+- key: es.ivace.servdif.head
+  unit: es.ivace.servdif
+  role: Responsable del Área de Servicios y Difusión
+  holder_name: Rafael Escamilla Domínguez
+  quote: Rafael Escamilla Domínguez
+  chart: es.ivace.resp
+- key: es.ivace.promind.head
+  unit: es.ivace.promind
+  role: Responsable del Servicio de Promoción Industrial
+  holder_name: José Luis Arenas Morcillo
+  quote: José Luis Arenas Morcillo
+  chart: es.ivace.resp
+- key: es.ivace.proyeu.head
+  unit: es.ivace.proyeu
+  role: Responsable del Servicio de Proyectos Europeos
+  holder_name: José Vilar Gonzálbez
+  quote: José Vilar Gonzálbez
+  chart: es.ivace.resp
+- key: es.ivace.espint.head
+  unit: es.ivace.espint
+  role: Responsable del Servicio de Especialización Internacional
+  holder_name: Amparo Pérez Gisbert
+  quote: Amparo Pérez Gisbert
+  chart: es.ivace.resp
+- key: es.ivace.fondos.head
+  unit: es.ivace.fondos
+  role: Responsable del Servicio de Fondos Estructurales y Sistemas
+  holder_name: Maite Quilis Uso
+  quote: Maite Quilis Uso
+  chart: es.ivace.resp
+- key: es.ivace.diseval.head
+  unit: es.ivace.diseval
+  role: Responsable del Servicio de Diseño y Evaluación
+  holder_name: María Gómez Barrios
+  quote: María Gómez Barrios
+  chart: es.ivace.resp
+- key: es.ivace.verif.head
+  unit: es.ivace.verif
+  role: Responsable del Servicio de Verificación
+  holder_name: Mª Teresa Suay Antón
+  quote: Mª Teresa Suay Antón
+  chart: es.ivace.resp
+- key: es.ivace.eficen.head
+  unit: es.ivace.eficen
+  role: Responsable del Área de Eficiencia Energética
+  holder_name: José Vicente Latorre Beltrán
+  quote: José Vicente Latorre Beltrán
+  chart: es.ivace.resp
+- key: es.ivace.energ.head
+  unit: es.ivace.energ
+  role: Responsable del Área de Planificación, Estudios y Energías Renovables
+  holder_name: Germán Cuñat Martínez
+  quote: Germán Cuñat Martínez
+  chart: es.ivace.resp
+- key: es.ivf.cg.pres
+  unit: es.ivf.cg
+  role: Presidente del Consejo General
+  holder_name: José Antonio Rovira Jover
+  quote: PRESIDENTE José Antonio Rovira Jover
+  chart: es.ivf
+- key: es.ivf.cg.v1
+  unit: es.ivf.cg
+  role: 'Vocal (Administración de la Generalitat): Director general de Patrimonio'
+  holder_name: Antonio Joaquín Woodward Poch
+  quote: Antonio Joaquín Woodward Poch Director general de Patrimonio
+  chart: es.ivf
+- key: es.ivf.cg.i1
+  unit: es.ivf.cg
+  role: Vocal independiente
+  holder_name: Emilia Boix García
+  quote: Emilia Boix García
+  chart: es.ivf
+- key: es.ivf.cg.i2
+  unit: es.ivf.cg
+  role: Vocal independiente
+  holder_name: Juan Lorca Salañer
+  quote: Juan Lorca Salañer
+  chart: es.ivf
+- key: es.ivf.cg.i3
+  unit: es.ivf.cg
+  role: Vocal independiente
+  holder_name: Sabina Diaz Luengo
+  quote: Sabina Diaz Luengo
+  chart: es.ivf
+- key: es.ivf.cg.i4
+  unit: es.ivf.cg
+  role: Vocal independiente
+  holder_name: Ramón Trenor Galindo
+  quote: Ramón Trenor Galindo.
+  chart: es.ivf
+- key: es.ivf.dg.head
+  unit: es.ivf.dg
+  role: Director General del IVF (vocal secretario del Consejo General)
+  holder_name: Enrique Montes Estellés
+  quote: Enrique Montes Estellés - DIRECTOR GENERAL
+  chart: es.ivf.dg
+- key: es.ivf.dgadj_inst.head
+  unit: es.ivf.dgadj_inst
+  role: Director Adjunto de Relaciones Institucionales
+  holder_name: José Pons Cervera
+  quote: José Pons Cervera – Director Adjunto de Relaciones Institucionales
+  chart: es.ivf.dg
+- key: es.ivf.dgadj_legal.head
+  unit: es.ivf.dgadj_legal
+  role: Directora Adjunta Legal
+  holder_name: Beatriz Galbis Fuster
+  quote: Beatriz Galbis Fuster - Directora Adjunta Legal
+  chart: es.ivf.dg

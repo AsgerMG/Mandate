@@ -1147,6 +1147,74 @@ markets:
       - {key: "uk.dfe_ni", url: "https://www.economy-ni.gov.uk/organisational-structure-department-economy", cadence: "monthly"}  # Department for the Economy organisational structure: Permanent Secretary, groups and their heads
       - {key: "uk.bti", url: "https://find-and-update.company-information.service.gov.uk/company/12204666/officers", cadence: "monthly"}  # Companies House officers register for British Technology Investments Ltd (directors)
       - {key: "uk.salix", url: "https://www.salixfinance.co.uk/about-us/our-governance", cadence: "monthly"}  # Salix governance page: board members and leadership team
+  ES:
+    # Spain (6 Dec 2026), scoped by rule: budget owners -> operational arms -> funding vehicles, plus the Generalitat Valenciana (client case: a Valencian agritech expanding to Italy).
+    # The whole Spanish Government is 'en funciones' since 30 Nov 2026. REFUSED, so not mapped as charts: cdti.es (Incapsula bot wall; CDTI is cited to its statute and BOE extracts), hacienda.gob.es (connection refused; Hacienda is cited to Real Decreto 206/2024).
+    institutions:
+      - {key: es.stat, name: "Spanish state (Estado español)", kind: ministry, level: national}
+      - {key: es.gob, name: "Gobierno de España: composición del Gobierno (Consejo de Ministros, en funciones)", kind: unit, parent: es.stat, level: national}
+      - {key: es.mhac, name: "Ministerio de Hacienda", kind: ministry, parent: es.stat, level: national}
+      - {key: es.mineco, name: "Ministerio de Economía, Comercio y Empresa", kind: ministry, parent: es.stat, level: national}
+      - {key: es.mint, name: "Ministerio de Industria y Turismo", kind: ministry, parent: es.stat, level: national}
+      - {key: es.micin, name: "Ministerio de Ciencia, Innovación y Universidades", kind: ministry, parent: es.stat, level: national}
+      - {key: es.micin.sgi, name: "Secretaría General de Innovación", kind: unit, parent: es.micin, level: national}
+      - {key: es.cdti, name: "Centro para el Desarrollo Tecnológico y la Innovación (CDTI), E.P.E.", kind: institution, parent: es.micin.sgi, level: national}
+      - {key: es.cdti.dg, name: "Dirección General del CDTI", kind: unit, parent: es.cdti, level: national}
+      - {key: es.cdti.pres, name: "Presidencia del CDTI", kind: unit, parent: es.cdti, level: national}
+      - {key: es.enisa, name: "Empresa Nacional de Innovación (ENISA)", kind: institution, parent: es.mint, level: national}
+      - {key: es.ico, name: "Instituto de Crédito Oficial (ICO)", kind: institution, parent: es.mineco, level: national}
+      - {key: es.ico.cg, name: "Consejo General del ICO", kind: committee, parent: es.ico, level: national}
+      - {key: es.cofides, name: "COFIDES (Compañía Española de Financiación del Desarrollo)", kind: institution, parent: es.mineco, level: national}
+      - {key: es.icex, name: "ICEX España Exportación e Inversiones", kind: institution, parent: es.mineco, level: national}
+      - {key: es.mapa, name: "Ministerio de Agricultura, Pesca y Alimentación", kind: ministry, parent: es.stat, level: national}
+      - {key: es.mapa.dgdr, name: "Dirección General de Desarrollo Rural, Innovación y Formación Agroalimentaria", kind: unit, parent: es.mapa, level: national}
+      - {key: es.gva, name: "Generalitat Valenciana", kind: regional_body, parent: es.stat, level: regional, region: ES52}
+      - {key: es.gva.cindi, name: "Conselleria de Industria, Turismo, Innovación y Comercio", kind: regional_body, parent: es.gva, level: regional, region: ES52}
+      - {key: es.gva.agri, name: "Conselleria de Agricultura, Agua, Ganadería y Pesca", kind: regional_body, parent: es.gva, level: regional, region: ES52}
+      - {key: es.gva.eco, name: "Conselleria de Economía, Hacienda y Administración Pública", kind: regional_body, parent: es.gva, level: regional, region: ES52}
+      - {key: es.ivace, name: "Instituto Valenciano de Competitividad Empresarial (IVACE+i)", kind: regional_body, parent: es.gva.cindi, level: regional, region: ES52}
+      - {key: es.ivace.resp, name: "IVACE+i: responsables de área y servicio (marzo 2026)", kind: unit, parent: es.ivace, level: regional, region: ES52}
+      - {key: es.ivf, name: "Institut Valencià de Finances (IVF)", kind: regional_body, parent: es.gva.eco, level: regional, region: ES52}
+      - {key: es.ivf.dg, name: "Dirección General del IVF", kind: unit, parent: es.ivf, level: regional, region: ES52}
+    products:
+      - {key: es.cdti.neotec, name: "CDTI NEOTEC (2026 call)", offered_by: es.cdti, type: grant}
+      - {key: es.enisa.prestamo, name: "ENISA préstamo participativo", offered_by: es.enisa, type: loan}
+      - {key: es.enisa.agroinnpulso, name: "ENISA AgroInnpulso", offered_by: es.enisa, type: loan}
+      - {key: es.ico.empresas, name: "ICO Empresas y Emprendedores", offered_by: es.ico, type: loan}
+      - {key: es.cofides.internacionalizacion, name: "COFIDES financing of foreign investment projects", offered_by: es.cofides, type: other}
+      - {key: es.icex.next, name: "ICEX Next", offered_by: es.icex, type: grant}
+      - {key: es.ivace.innovacv, name: "IVACE+i INNOVA-CV (SME innovation, 2026 call)", offered_by: es.ivace, type: grant}
+      - {key: es.ivace.pidicv, name: "IVACE+i PIDI-CV (SME R&D projects, 2026 call)", offered_by: es.ivace, type: grant}
+      - {key: es.ivf.pyme, name: "IVF Línea Inversión Pyme 2026", offered_by: es.ivf, type: loan}
+      - {key: es.ivf.agro, name: "IVF Línea AGRO ANTICRISIS 2026", offered_by: es.ivf, type: loan}
+    processes:
+      - {key: es.p.neotec_apply, title: "A CDTI NEOTEC application (2026 call)", for: es.cdti.neotec}
+      - {key: es.p.enisa_apply, title: "An ENISA AgroInnpulso application", for: es.enisa.agroinnpulso}
+      - {key: es.p.ico_apply, title: "An ICO Empresas y Emprendedores loan through a bank", for: es.ico.empresas}
+      - {key: es.p.icex_next_apply, title: "An ICEX Next registration", for: es.icex.next}
+      - {key: es.p.ivace_innova_apply, title: "An IVACE+i INNOVA-CV application (2026 call)", for: es.ivace.innovacv}
+      - {key: es.p.ivf_apply, title: "An IVF loan application (general line call text, 2025)", for: es.ivf.pyme}
+    org_charts:
+      - {key: es.gob, url: "https://www.lamoncloa.gob.es/gobierno/composiciondelgobierno/paginas/index.aspx", cadence: monthly}  # composition of the Government (all ministers, en funciones since 30 Nov 2026)
+      - {key: es.mhac, url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3792", cadence: monthly}  # Real Decreto 206/2024: structure of the Ministerio de Hacienda (units; the ministry's own site refuses connections)
+      - {key: es.mint, url: "https://industria.gob.es/es-es/secretariageneral/paginas/organigrama.aspx", cadence: monthly}  # the ministry's own organigrama: Secretaría de Estado, directorates general, subdirectorates and heads
+      - {key: es.micin, url: "https://www.ciencia.gob.es/Ministerio/AltosCargos.html", cadence: monthly}  # Altos cargos page: Secretaría de Estado, Secretaría General de Innovación (chairs CDTI), directors
+      - {key: es.cdti, url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7825", cadence: monthly}  # statute (Real Decreto 263/2026): governing bodies; cdti.es itself is bot-walled (Incapsula) and not loaded
+      - {key: es.cdti.dg, url: "https://www.boe.es/boe/dias/2026/05/25/pdfs/BOE-A-2026-11307.pdf", cadence: monthly}  # BOE convenio text naming the Director General
+      - {key: es.cdti.pres, url: "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-10827", cadence: monthly}  # BOE NEOTEC call extract signed by the Presidenta
+      - {key: es.enisa, url: "https://www.enisa.es/sobre-enisa/transparencia/comite-direccion/", cadence: monthly}  # Comité de Dirección page
+      - {key: es.ico, url: "https://www.ico.es/en/quienes_somos_ico/estructura_y_organizacion/organigrama", cadence: monthly}  # organigrama, updated Nov 2026
+      - {key: es.ico.cg, url: "https://www.ico.es/en/quienes_somos_ico/estructura_y_organizacion/organos_de_direccion", cadence: monthly}  # Órganos de dirección: Consejo General members (incl. the Director General de Presupuestos of Hacienda)
+      - {key: es.cofides, url: "https://www.cofides.es/quienes-somos/organigrama-y-consejo-de-administracion", cadence: monthly}  # board and organigrama page (updated Jul 2026)
+      - {key: es.icex, url: "https://www.icex.es/content/dam/icex/asset-generales/documentos/sobre-nosotros/quienes-somos/nuestro-equipo/organigrama/organigrama-01092026.pdf", cadence: monthly}  # PDF organigrama of 1 Sep 2026 (layout text)
+      - {key: es.mapa.dgdr, url: "https://www.mapa.gob.es/es/ministerio/funciones-estructura/organigrama/dg-desarrollo-rural-innovacion-formacion-agroalimentaria", cadence: monthly}  # DG Desarrollo Rural, Innovación y Formación Agroalimentaria and its subdirectorates
+      - {key: es.gva.cindi, url: "https://gvaoberta.gva.es/es/organigrama-xi-legislatura?articleId=168328058", cadence: monthly}  # GVA Oberta organigrama, XI legislatura (updated Oct 2026)
+      - {key: es.gva.agri, url: "https://gvaoberta.gva.es/es/organigrama-xi-legislatura?articleId=168335049", cadence: monthly}  # GVA Oberta organigrama, XI legislatura
+      - {key: es.gva.eco, url: "https://gvaoberta.gva.es/es/organigrama-xi-legislatura?articleId=168330265", cadence: monthly}  # GVA Oberta organigrama, XI legislatura
+      - {key: es.ivace, url: "https://www.ivace.es/index.php/es/portal-de-transparencia/informacion-corporativa?view=article&id=5403%3Aorganos-de-gobierno&catid=372%3Ainformacion-corporativa", cadence: monthly}  # Órganos de gobierno (transparency portal)
+      - {key: es.ivace.resp, url: "https://www.ivace.es/PDFs/transparencia/Responsables_IVACE_mar2026-cs.pdf", cadence: monthly}  # PDF list of IVACE+i area and service heads, 25 Mar 2026
+      - {key: es.ivf, url: "https://www.ivf.gva.es/es/informacion-institucional/organos-de-gobierno", cadence: monthly}  # Órganos de gobierno: Consejo General
+      - {key: es.ivf.dg, url: "https://transparencia.ivf.es/es/informacion-corporativa/personal-directivo", cadence: monthly}  # Transparency portal: altos cargos of the IVF (Jan 2026)
   DK:
     # Denmark (24 Nov 2026), scoped by rule: budget owners -> operational arms they delegate to -> funding vehicles for business finance and innovation.
     # Every url below was fetched and confirmed on the day. innovationsfonden.dk answers the loader with a bot-wall (HTTP 454), so its management and board are NOT loaded (see the dk.if note).

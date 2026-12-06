@@ -1,0 +1,386 @@
+# Graph core ES: products and processes, each quote verbatim from the official page named in `sources`.
+# CDTI PID (Proyectos de I+D) is NOT here: cdti.es answers the fetcher with an Incapsula bot wall and no official BOE extract of a PID call was found.
+sources:
+- id: o1
+  url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-10827
+- id: o2
+  url: https://www.enisa.es/servicios/financiacion/
+- id: o3
+  url: https://www.enisa.es/servicios/financiacion/agroinnpulso
+- id: o4
+  url: https://www.ico.es/en/ico-empresas-y-emprendedores
+- id: o5
+  url: https://www.cofides.es/financiacion/internacionalizacion
+- id: o6
+  url: https://www.icex.es/es/servicios/consultoria-estrategica/pymes/icex-next/el-programa
+- id: o7
+  url: https://www.icex.es/es/servicios/consultoria-estrategica/pymes/icex-next/como-inscribirse
+- id: o8
+  url: https://www.ivace.es/index.php/es/ayudas/innovacion-e-i-d/60057-innova-cv-innovacion-de-pyme-2026
+- id: o9
+  url: https://sede.gva.es/en/detall-tramit?id_proc=G109775
+- id: o10
+  url: https://prestamos.ivf.es/prestamos
+- id: o11
+  url: https://prestamos.ivf.es/wp-content/uploads/2025/01/03_Convocatoria_Linea_General_20250120.pdf
+offers:
+- key: es.cdti.neotec
+  institution_key: es.cdti
+  product_name: CDTI NEOTEC (2026 call)
+  product_type: grant
+  applicant: company
+  terms:
+  - field: eligibility
+    value: small companies that are innovative, with tax domicile in Spain, whose business strategy is built on developing technology
+    quote: sociedades mercantiles que tengan la consideración de pequeñas empresas
+    source: o1
+  - field: amount
+    value: up to 70% of the eligible budget, at most 250,000 euros per beneficiary; up to 85% and 325,000 euros when a PhD holder is hired
+    quote: con un importe máximo de subvención de 250.000 euros por entidad beneficiaria.
+    source: o1
+  - field: budget
+    value: eligible project budget between 175,000 and 750,000 euros
+    quote: El presupuesto mínimo financiable de la actuación deberá ser de 175.000 euros y máximo financiable de 750.000 euros
+    source: o1
+  - field: deadline
+    value: applications 14 April to 14 May 2026 (closed); the programme is an annual call
+    quote: El plazo de presentación de solicitudes y documentación anexa comenzará el 14 de abril de 2026 y finalizará el 14 de mayo de 2026
+    source: o1
+  quote: Serán objeto de ayuda los nuevos proyectos empresariales de empresas innovadoras
+  source: o1
+- key: es.enisa.prestamo
+  institution_key: es.enisa
+  product_name: ENISA préstamo participativo
+  product_type: loan
+  applicant: company
+  terms:
+  - field: amount
+    value: 25,000 to 1,500,000 euros, no guarantees
+    quote: Préstamos de 25.000 a 1.500.000 euros.
+    source: o2
+  - field: eligibility
+    value: SMEs with a viable, innovative project, registered office and main activity in Spain, own funds at least equal to the amount requested
+    quote: Debes tener fondos propios que, al menos, igualen la cantidad solicitada.
+    source: o2
+  - field: form
+    value: 'participating loan: ENISA takes no part in management or ownership'
+    quote: No participamos en la gestión ni en la propiedad de la compañía.
+    source: o2
+  - field: repayment
+    value: first two years interest only
+    quote: Durante los primeros 2 años solo pagas intereses, no el capital.
+    source: o2
+  quote: Ofrecemos la financiación que necesitas, con soluciones adaptadas a las necesidades de tu empresa tanto en fases iniciales como de crecimiento.
+  source: o2
+- key: es.enisa.agroinnpulso
+  institution_key: es.enisa
+  product_name: ENISA AgroInnpulso
+  product_type: loan
+  applicant: company
+  terms:
+  - field: eligibility
+    value: innovative or technology-based SMEs in the agri-food value chain (production, processing, marketing)
+    quote: Empresas innovadoras o de base tecnológica que desarrollen su actividad en la cadena de valor agroalimentaria (producción, transformación o comercialización).
+    source: o3
+  - field: amount
+    value: 25,000 to 1,500,000 euros without guarantees
+    quote: Importes de 25.000 hasta 1.500.000 euros sin garantías.
+    source: o3
+  - field: repayment
+    value: up to 7 years, capital grace up to 2 years
+    quote: Con carácter general, plazo de hasta 7 años de amortización, con carencia de capital de hasta 2 años.
+    source: o3
+  - field: condition
+    value: above 300,000 euros the accounts must be externally audited
+    quote: Si solicitas más de 300.000 euros, estas cuentas deben estar auditadas externamente.
+    source: o3
+  quote: Si eres una pyme de base tecnológica del sector agroalimentario y buscas diversificar tus recursos económicos
+  source: o3
+- key: es.ico.empresas
+  institution_key: es.ico
+  product_name: ICO Empresas y Emprendedores
+  product_type: loan
+  applicant: company
+  terms:
+  - field: channel
+    value: applied for directly at the credit institutions, which decide on the financing
+    quote: En las entidades de crédito directamente.
+    source: o4
+  - field: amount
+    value: up to 100% of the financing need per client
+    quote: Hasta el 100% de las necesidades de financiación
+    source: o4
+  - field: use
+    value: investment projects, business activity and/or liquidity or expenses
+    quote: Proyectos de inversión, actividades empresariales y/o necesidades de liquidez o gastos.
+    source: o4
+  - field: repayment
+    value: 1 to 20 years with up to 3 years of capital grace
+    quote: De 1 a 20 años con la posibilidad de hasta 3 años de carencia de principal.
+    source: o4
+  quote: Proyectos de inversión, actividades empresariales y/o necesidades de liquidez o gastos
+  source: o4
+- key: es.cofides.internacionalizacion
+  institution_key: es.cofides
+  product_name: COFIDES financing of foreign investment projects
+  product_type: other
+  applicant: company
+  terms:
+  - field: eligibility
+    value: Spanish companies carrying out a project abroad through a subsidiary, branch or joint venture (new company, expansion, acquisition, commercial office)
+    quote: 'Pueden obtener financiación de COFIDES las empresas españolas que, a través de una filial o sucursal o mediante una empresa mixta, lleven a cabo uno de los siguientes proyectos en el exterior:'
+    source: o5
+  - field: amount
+    value: between 75,000 and 60 million euros per project
+    quote: COFIDES puede contribuir con importes comprendidos entre 75.000 y 60 millones de euros por proyecto.
+    source: o5
+  - field: risk_share
+    value: 'shared risk: COFIDES'' contribution does not normally exceed the promoter''s'
+    quote: COFIDES actúa bajo un criterio de riesgo compartido
+    source: o5
+  quote: COFIDES puede financiar proyectos de inversión privados y viables en cualquier país del mundo.
+  source: o5
+- key: es.icex.next
+  institution_key: es.icex
+  product_name: ICEX Next
+  product_type: grant
+  applicant: company
+  terms:
+  - field: amount
+    value: a grant of up to 24,000 euros for market studies, travel, promotion, sales network, technology or digital marketing
+    quote: con una subvención de hasta 24 000 euros
+    source: o6
+  - field: service
+    value: specialised advice from ICEX-approved consultants to design an international business plan
+    quote: Recibe el apoyo de consultores y asesores nacionales e internacionales homologados por ICEX para diseñar tu Plan de Negocio Internacional.
+    source: o6
+  quote: Para financiar la elaboración y puesta en marcha de tu plan estratégico de negocio internacional
+  source: o6
+- key: es.ivace.innovacv
+  institution_key: es.ivace
+  product_name: IVACE+i INNOVA-CV (SME innovation, 2026 call)
+  product_type: grant
+  applicant: company
+  terms:
+  - field: eligibility
+    value: SMEs with registered office and production site in the Comunitat Valenciana (manufacturing CNAE section C 10-33, or ICT sectors)
+    quote: PYME con sede social y establecimiento de producción ubicado en la CV en el momento de la solicitud
+    source: o8
+  - field: amount
+    value: grant of up to 45% (small) or 35% (medium) of eligible costs
+    quote: 'Pequeña empresa: hasta el 45%'
+    source: o8
+  - field: budget
+    value: eligible project budget of at least 30,000 euros
+    quote: Presupuesto subvencionable del proyecto igual o superior a 30.000 euros.
+    source: o8
+  - field: deadline
+    value: applications 28 March to 5 May 2026 (closed)
+    quote: Desde el 28/03/2026 hasta el 5/05/2026
+    source: o8
+  quote: Realización de proyectos innovadores que redunden en una mayor competitividad de las empresas
+  source: o8
+- key: es.ivace.pidicv
+  institution_key: es.ivace
+  product_name: IVACE+i PIDI-CV (SME R&D projects, 2026 call)
+  product_type: grant
+  applicant: company
+  terms:
+  - field: eligibility
+    value: SMEs with registered office or production site in the Comunitat Valenciana and at least three employees
+    quote: pymes con sede social o establecimiento de producción ubicado en la Comunitat Valenciana
+    source: o9
+  - field: deadline
+    value: applications until 31 March 2026 (closed)
+    quote: finalizará el 31 de marzo de 2026 a las 23:59:59 horas
+    source: o9
+  quote: La tramitación tanto de la solicitud, como en general del procedimiento, será electrónica
+  source: o9
+- key: es.ivf.pyme
+  institution_key: es.ivf
+  product_name: IVF Línea Inversión Pyme 2026
+  product_type: loan
+  applicant: company
+  terms:
+  - field: amount
+    value: loans of up to 2 million euros
+    quote: Préstamos de hasta 2 millones euros para pequeñas y medianas empresas que lleven a cabo proyectos de inversión en activos fijos.
+    source: o10
+  quote: Línea IVF Inversión Pyme 2026
+  source: o10
+- key: es.ivf.agro
+  institution_key: es.ivf
+  product_name: IVF Línea AGRO ANTICRISIS 2026
+  product_type: loan
+  applicant: company
+  terms:
+  - field: amount
+    value: loans of up to 1,000,000 euros for companies and cooperatives of the agri-food industry and chain
+    quote: Préstamos de hasta 1.000.000 euros para sociedades mercantiles y cooperativas pertenecientes a la industria y cadena agroalimentaria
+    source: o10
+  quote: Línea de Financiación IVF AGRO ANTICRISIS 2026
+  source: o10
+processes:
+- key: es.p.neotec_apply
+  institution_key: es.cdti
+  offer_key: es.cdti.neotec
+  title: A CDTI NEOTEC application (2026 call)
+  explains: Annual call published as a BOE extract; the full text sits in the national subsidies database (BDNS 896999); applications run in a fixed window.
+  quote: se publica el extracto de la convocatoria cuyo texto completo puede consultarse en la Base de Datos Nacional de Subvenciones
+  source: o1
+  steps:
+  - step_no: 1
+    label: Check the company is a small, innovative, validly constituted company with tax domicile in Spain
+    kind: step
+    actor: company
+    quote: siempre que estén válidamente constituidas, tengan personalidad jurídica propia, domicilio fiscal en España
+    source: o1
+    gates:
+    - label: Small company within Orden CNU/161/2025 and an innovative company under its annex
+      quote: que cumplan además los requisitos para considerarse empresa innovadora
+      source: o1
+  - step_no: 2
+    label: Submit the application and annexes within the call window
+    kind: deadline
+    actor: company
+    quote: El plazo de presentación de solicitudes y documentación anexa comenzará el 14 de abril de 2026 y finalizará el 14 de mayo de 2026, a las 12:00 horas del mediodía, hora peninsular.
+    source: o1
+    timing: 14 April to 14 May 2026, 12:00 Peninsular time
+- key: es.p.enisa_apply
+  institution_key: es.enisa
+  offer_key: es.enisa.agroinnpulso
+  title: An ENISA AgroInnpulso application
+  explains: The company checks the requirements, prepares a business plan and accounts, and starts the application online.
+  quote: Iniciar la solicitud
+  source: o2
+  steps:
+  - step_no: 1
+    label: 'Check the requirements: SME, own funds at least equal to the loan, innovative agri-food business'
+    kind: step
+    actor: company
+    quote: Tus fondos propios deben ser, como mínimo, iguales a la cuantía del préstamo que solicites.
+    source: o3
+    gates:
+    - label: 'An SME: under 250 employees and turnover under 50 million euros or balance under 43 million'
+      quote: 'Debes ser una pyme: tener menos de 250 empleados y una facturación anual inferior a 50 millones de euros o balance inferior a 43 millones de euros.'
+      source: o3
+    - label: Accounts of the last year filed at the Registro Mercantil and up to date with the tax and social security authorities
+      quote: Debes haber depositado las cuentas del último ejercicio en el Registro Mercantil y estar al corriente con Hacienda y la Seguridad Social.
+      source: o3
+    - label: The activity respects the DNSH principle (no significant harm to the environment)
+      quote: Tu actividad debe cumplir el principio DNSH (no causar un perjuicio significativo al medioambiente).
+      source: o3
+  - step_no: 2
+    label: Prepare a solid business plan showing the project makes sense and can repay
+    kind: document
+    actor: company
+    quote: Es necesario presentar un plan de negocio sólido que demuestre que el proyecto tiene sentido y capacidad de retorno.
+    source: o3
+  - step_no: 3
+    label: Start the application online
+    kind: step
+    actor: company
+    quote: Iniciar la solicitud
+    source: o2
+- key: es.p.ico_apply
+  institution_key: es.ico
+  offer_key: es.ico.empresas
+  title: An ICO Empresas y Emprendedores loan through a bank
+  explains: 'The company does not apply to ICO: it applies at a credit institution, which decides on the financing.'
+  quote: En las entidades de crédito directamente.
+  source: o4
+  steps:
+  - step_no: 1
+    label: Choose a credit institution and ask for the ICO line
+    kind: step
+    actor: company
+    quote: En las entidades de crédito directamente.
+    source: o4
+  - step_no: 2
+    label: The bank decides on the financing and sets the margin
+    kind: decision
+    actor: intermediary
+    quote: Tipo de interés Fijo o variable, más el margen establecido por la entidad de crédito según el plazo de amortización.
+    source: o4
+- key: es.p.icex_next_apply
+  institution_key: es.icex
+  offer_key: es.icex.next
+  title: An ICEX Next registration
+  explains: Registration and application are made electronically in ICEX Next's private area; ICEX evaluates the company in a committee.
+  quote: Debes realizar el registro a través del área privada de ICEX Next, donde podrás presentar tu solicitud y la documentación necesaria de forma telemática.
+  source: o7
+  steps:
+  - step_no: 1
+    label: Register in ICEX Next's private area and fill in the application form (company, economic data, growth project)
+    kind: step
+    actor: company
+    quote: 'Fase 1: Registro'
+    source: o7
+    gates:
+    - label: Confirm being up to date with tax and social security, being an SME, and declare de minimis aid received
+      quote: Necesitamos que confirmes, entre otros temas, que estás al corriente de pagos con Hacienda y la Seguridad Social, ser pyme
+      source: o7
+  - step_no: 2
+    label: Attach a named organisation chart and the last three full years' financial statements
+    kind: document
+    actor: company
+    quote: Organigrama nominativo de la empresa, con los diversos puestos directivos y el nombre de las personas que los ocupan.
+    source: o7
+  - step_no: 3
+    label: Evaluation by the ICEX committee
+    kind: decision
+    actor: es.icex
+    quote: 'Fase 2: Evaluación del Comité'
+    source: o7
+- key: es.p.ivace_innova_apply
+  institution_key: es.ivace
+  offer_key: es.ivace.innovacv
+  title: An IVACE+i INNOVA-CV application (2026 call)
+  explains: A call published in the DOGV; applications are submitted in a fixed window.
+  quote: según condiciones de la convocatoria del programa publicada en el DOGV nº 10331 de fecha 27/03/2026
+  source: o8
+  steps:
+  - step_no: 1
+    label: Check the company is an SME with registered office and production site in the Comunitat Valenciana
+    kind: step
+    actor: company
+    quote: PYME con sede social y establecimiento de producción ubicado en la CV en el momento de la solicitud
+    source: o8
+    gates:
+    - label: The project must start from 1 January 2026 and not be finished before the application
+      quote: Los proyectos deberán iniciarse a partir del 1 de enero de 2026, y no deberán haber concluido materialmente ni haberse ejecutado íntegramente antes de que se presente la solicitud.
+      source: o8
+    - label: The project fits a specialisation field of the Comunitat Valenciana's smart specialisation strategy (S3-CV)
+      quote: El proyecto debe estar encuadrado en alguno de los entornos de especialización contemplados para el IVACE en el ámbito de la I+D e innovación empresarial de la Estrategia de Especialización Inteligente de la Comunitat Valenciana (S3-CV)
+      source: o8
+  - step_no: 2
+    label: Submit the application in the window
+    kind: deadline
+    actor: company
+    quote: Desde el 28/03/2026 hasta el 5/05/2026
+    source: o8
+    timing: 28 March to 5 May 2026 (23:59:59)
+- key: es.p.ivf_apply
+  institution_key: es.ivf
+  offer_key: es.ivf.pyme
+  title: An IVF loan application (general line call text, 2025)
+  explains: Loan applications are filed online on the IVF's loans site, with electronic signature and registration.
+  quote: obligatoria su presentación online a través de los medios disponibles en la
+  source: o11
+  steps:
+  - step_no: 1
+    label: Check the company has an establishment in the Comunitat Valenciana, two years of seniority and at least one employee
+    kind: step
+    actor: company
+    quote: El beneficiario de la financiación tendrá, al menos, un establecimiento
+    source: o11
+    gates:
+    - label: Seniority of at least two years and at least one employee or self-employed partner
+      quote: La solicitante deberá acreditar una antigüedad mínima de dos años y contar como mínimo con un empleado
+      source: o11
+  - step_no: 2
+    label: Submit the application online at prestamos.ivf.es with electronic signature and registration
+    kind: step
+    actor: company
+    quote: página web del IVF (https://prestamos.ivf.es), con firma y registro electrónico.
+    source: o11
