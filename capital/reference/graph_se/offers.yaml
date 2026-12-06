@@ -1,0 +1,428 @@
+# Graph core SE: products and processes, each quote verbatim from the official page named in `sources`.
+# Vinnova's calls are not listed except Impact Innovation: vinnova.se answers the fetcher's chunked responses with a protocol error on its call-list pages. SEK's loan application steps are not on its public pages. Tillväxtverket's call pages open in 2027; its general Regionalfonden page is cited.
+sources:
+- id: o1
+  url: https://www.energimyndigheten.se/forskning-och-innovation/forskning/industri/industriklivet/
+- id: o2
+  url: https://www.energimyndigheten.se/forskning-och-innovation/forskning/industri/industriklivet/fragor-och-svar-om-industriklivet/
+- id: o3
+  url: https://www.energimyndigheten.se/stod-och-utlysningar/sok-hantera-och-redovisa-stod/mina-sidor/
+- id: o4
+  url: https://www.energimyndigheten.se/utlysningar/forskning-for-en-konkurrenskraftig-och-hallbar-batterivardekedja/
+- id: o5
+  url: https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/klimatklivet/sa-fungerar-klimatklivet/fran-ide-till-slutrapport
+- id: o6
+  url: https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/klimatklivet/
+- id: o7
+  url: https://www.vinnova.se/m/impact-innovation/
+- id: o8
+  url: https://tillvaxtverket.se/tillvaxtverket/omtillvaxtverket/eufonder/regionalfonden/malochinriktningforregionalfonden.1729.html
+- id: o9
+  url: https://www.almi.se/lan-finansiering/vem-kan-soka-almis-lan/
+- id: o10
+  url: https://www.almi.se/lan-finansiering/sa-fungerar-laneprocessen/
+- id: o11
+  url: https://www.almi.se/lan-finansiering/innovationslan/
+- id: o12
+  url: https://www.almi.se/lan-finansiering/gront-lan/
+- id: o13
+  url: https://www.ekn.se/garantier/vara-garantier/ekns-garantier/rorelse-och-investeringskreditgaranti/
+- id: o14
+  url: https://www.sek.se/en/our-services/for-corporates/our-financing-solutions/
+- id: o15
+  url: https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/klimatklivet/sa-fungerar-klimatklivet
+offers:
+- key: se.ei.industriklivet
+  institution_key: se.ei
+  product_name: 'Industriklivet'
+  product_type: grant
+  applicant: company
+  terms:
+  - field: scope
+    value: 'grants for feasibility studies, research, pilot and demonstration projects and investments that cut industry''s greenhouse-gas emissions'
+    quote: 'Inom Industriklivet ges bidrag till förstudier, forsknings-, pilot- och demonstrationsprojekt och investeringar inom olika områden.'
+    source: o1
+  - field: budget
+    value: '653 million SEK in 2026; projects may run to the end of 2033'
+    quote: 'Industriklivet omfattar totalt 653 miljoner kronor 2026 och kan finansiera projekt som pågår till och med 2033'
+    source: o1
+  - field: strategic_area
+    value: 'new technology or innovative solutions in industry that substantially cut emissions elsewhere in society (a route for new industries)'
+    quote: 'Strategiskt viktiga insatser betyder här tillämpning av ny teknik eller andra innovativa lösningar inom industrin som på ett väsentligt sätt bidrar till att minska växthusgasutsläppen i övriga samhället.'
+    source: o1
+  - field: aid_intensity
+    value: 'the share of project cost depends on project type and the state-aid rules; no ceiling on project size or sum applied for'
+    quote: 'Det finns däremot inga begränsningar i ett projekts omfattning vad gäller totala kostnader eller sökt stöd beloppsmässigt.'
+    source: o2
+  - field: legal_basis
+    value: 'ordinance 2017:1319 on state aid for measures that contribute to industry''s climate transition'
+    quote: 'Förordning (2017:1319) om statligt stöd till åtgärder som bidrar till industrins klimatomställning'
+    source: o1
+  quote: 'Inom Industriklivet ges bidrag till förstudier, forsknings-, pilot- och demonstrationsprojekt och investeringar inom olika områden.'
+  source: o1
+- key: se.ei.batteri
+  institution_key: se.ei
+  product_name: 'Hållbar batterivärdekedja (call "Forskning för en konkurrenskraftig och hållbar batterivärdekedja")'
+  product_type: grant
+  applicant: company
+  terms:
+  - field: amount
+    value: 'about 70 million SEK called; up to 10 million SEK per project; international partners at most 15 percent of the sum applied for'
+    quote: 'Varje projekt kan ansöka om max 10 miljoner kronor, där internationella parter sammantaget kan som högst beviljas 15 procent av sökt stöd.'
+    source: o4
+  - field: eligibility
+    value: 'companies (legal persons), universities, research institutes and the public sector'
+    quote: 'företag (juridiska personer)'
+    source: o4
+  - field: timing
+    value: 'the third call of the programme closed 7 May 2026; decisions June to September 2026; projects run to 31 Dec 2030'
+    quote: 'Sista dag för ansökan 2026-05-07 23:59'
+    source: o4
+  - field: programme_aim
+    value: 'research, development and competence building for a more resource-efficient and less vulnerable battery value chain'
+    quote: 'stimulera batterirelaterad forskning, utveckling och kompetensuppbyggnad som möjliggör en mer resurseffektiv och mindre sårbar värdekedja'
+    source: o4
+  quote: 'Nu kan du som forskar på batteriområdet söka stöd för forskning och innovation inom flera relevanta områden för att bidra till en hållbar batterivärdekedja.'
+  source: o4
+- key: se.nv.klimatklivet
+  institution_key: se.nv
+  product_name: 'Klimatklivet'
+  product_type: grant
+  applicant: company
+  terms:
+  - field: eligibility
+    value: 'municipalities, regions, companies and organisations anywhere in Sweden; private persons cannot apply'
+    quote: 'Klimatklivet är riktat till kommuner, regioner, företag och organisationer i hela Sverige. Privatpersoner kan inte söka stöd.'
+    source: o6
+  - field: next_round
+    value: 'the next application round is preliminarily 22 February to 5 March 2027'
+    quote: 'Preliminära datum för nästa ansökningsomgång är 22 februari–5 mars 2027.'
+    source: o6
+  - field: areas
+    value: 'investment areas include circular flows, hydrogen, biogas, biochar, waste heat and other climate investments'
+    quote: 'Cirkulära flöden'
+    source: o6
+  - field: financial_capacity
+    value: 'the applicant must have enough financial and administrative capacity to carry out the project; Naturvårdsverket checks this at application'
+    quote: 'För att få stöd från Klimatklivet måste din organisation ha tillräcklig finansiell och administrativ kapacitet att genomföra projektet.'
+    source: o15
+  quote: 'Klimatklivet är riktat till kommuner, regioner, företag och organisationer i hela Sverige.'
+  source: o6
+- key: se.vinnova.impact
+  institution_key: se.vinnova
+  product_name: 'Impact Innovation (Net Zero Industry, Swedish Metals and Minerals)'
+  product_type: grant
+  applicant: company
+  terms:
+  - field: programmes
+    value: 'Net Zero Industry (cut emissions and energy use 75 percent by 2035) and Swedish Metals and Minerals (extract more, recycle more, smart low-footprint materials)'
+    quote: 'Samarbeten för att utvinna mer, återvinna mer, och utveckla smarta material med låga avtryck, för bygga en hållbart konkurrenskraftig metall och mineralförsörjning.'
+    source: o7
+  - field: partners
+    value: 'a joint initiative of the Energy Agency, Formas and Vinnova, open to private, public and non-profit actors'
+    quote: 'Impact Innovation är en gemensam satsning mellan Energimyndigheten, Formas och Vinnova.'
+    source: o7
+  quote: 'Impact Innovation är Sveriges stora innovationssatsning för att tackla vår tids och framtidens utmaningar.'
+  source: o7
+- key: se.tv.regionalfonden
+  institution_key: se.tv
+  product_name: 'Regionalfonden (European Regional Development Fund, Sweden 2021-2027)'
+  product_type: grant
+  applicant: intermediary
+  terms:
+  - field: amount
+    value: 'Tillväxtverket distributes 8.7 billion SEK 2021-2027 to programmes where project owners apply'
+    quote: 'Tillväxtverket fördelar 8,7 miljarder kronor till projekt som ska leda till investeringar i hållbar utveckling och sysselsättning i hela Sverige.'
+    source: o8
+  - field: eligibility
+    value: 'legal persons, private or public (companies, universities, regions, municipalities, authorities); sole traders and private persons cannot apply'
+    quote: 'Enskilda näringsidkare och privatpersoner kan inte söka stöd hos oss.'
+    source: o8
+  - field: cofinancing
+    value: 'EU projects need 60 percent co-financing from other public actors; private actors can also contribute'
+    quote: 'EU-projekten behöver också ha sextio procents medfinansiering från andra offentliga aktörer.'
+    source: o8
+  quote: 'Med hjälp av Regionalfonden, eller Europeiska regionala utvecklingsfonden som den egentligen heter, kan olika aktörer driva projekt för miljö, klimat, företagande, kompetens, spjutspetsforskning eller tillgång till bredband.'
+  source: o8
+- key: se.almi.lan
+  institution_key: se.almi
+  product_name: 'Almi loans (företagslån, grönt lån, tillväxtlån, innovationslån, exportlån, mikrolån)'
+  product_type: loan
+  applicant: company
+  terms:
+  - field: eligibility
+    value: 'companies in all sectors with up to 250 employees and turnover up to EUR 50 million or a balance sheet up to EUR 43 million'
+    quote: 'Våra lån vänder sig till företag i alla branscher med upp till 250 anställda och en årsomsättning som inte överstiger 50 miljoner euro eller har en balansomslutning (totala tillgångar) på högst 43 miljoner euro.'
+    source: o9
+  - field: additionality
+    value: 'the starting point is that the company cannot meet its whole capital need elsewhere, for example from the bank'
+    quote: 'Utgångspunkten är att du inte kan tillgodose hela ditt kapitalbehov på annat håll, till exempel genom banken, utan behöver ytterligare en finansiär.'
+    source: o9
+  - field: innovation_loan
+    value: 'Innovationslån finances new products, processes or business models with higher risk: prototype, testing, verification, production preparation'
+    quote: 'Innovationslån är ett lån för företag som vill utveckla en ny produkt, tjänst, process eller affärsmodell där risknivån är högre än vid traditionella investeringar.'
+    source: o11
+  - field: green_loan
+    value: 'Grönt lån finances investments with environmental benefit under the EU taxonomy, for example circular solutions'
+    quote: 'Grönt lån är ett lån från Almi som hjälper små och medelstora företag att finansiera satsningar som bidrar till grön omställning och miljönytta.'
+    source: o12
+  quote: 'Almi är ett statligt bolag utan egna vinstintressen med fokus på de små och medelstora företagen.'
+  source: o9
+- key: se.ekn.kreditgaranti
+  institution_key: se.ekn
+  product_name: 'EKN rörelse- och investeringskreditgaranti'
+  product_type: guarantee
+  applicant: bank_on_behalf
+  terms:
+  - field: cover
+    value: 'EKN guarantees 50 percent of the bank''s risk on credits up to 300 million SEK, issued to the bank, when the borrower is an exporter or a subcontractor to one'
+    quote: 'Rörelse- och investeringskreditgarantin är en statlig kreditgaranti där EKN garanterar 50 procent av bankens risk för krediter upp till 300 miljoner kronor.'
+    source: o13
+  - field: eligibility
+    value: 'companies with turnover up to 5 billion SEK per group'
+    quote: 'Garantin riktar sig till företag med en omsättning upp till 5 miljarder kronor per koncern och omfattar både rörelsefinansiering och investeringsfinansiering.'
+    source: o13
+  - field: investment_in_sweden
+    value: 'covers investments in Sweden such as production plants and machinery; the asset must be used in the Swedish operation'
+    quote: 'Investeringen ska avse tillgångar som används i den svenska verksamheten.'
+    source: o13
+  - field: export_share
+    value: 'for general (not order-specific) financing the guideline is that 25 percent of turnover is export of Swedish goods or services'
+    quote: 'är riktlinjen att 25 procent av företagets omsättning ska bestå av export av svenska varor eller tjänster'
+    source: o13
+  quote: 'Rörelse- och investeringskreditgarantin innebär att banken delar risken med EKN vid finansiering av exporterande företag och deras underleverantörer.'
+  source: o13
+- key: se.sek.gront_lan
+  institution_key: se.sek
+  product_name: 'SEK green loans'
+  product_type: loan
+  applicant: company
+  terms:
+  - field: scope
+    value: 'finances activities, investments and projects that reduce climate and environmental impact; earmarked, for example renewable energy, energy efficiency and the circular economy'
+    quote: 'A green loan finances activities, investments and projects that reduce climate and environmental impact.'
+    source: o14
+  quote: 'SEK offers a range of financing solutions with both short- and long-term maturities for Swedish export companies, their subcontractors and international customers.'
+  source: o14
+- key: se.sek.rorelsekapital
+  institution_key: se.sek
+  product_name: 'SEK working capital and project financing for Swedish exporters'
+  product_type: loan
+  applicant: company
+  terms:
+  - field: working_capital
+    value: 'corporate and direct loans, short and long maturities, to companies with a direct or indirect connection to Swedish exports'
+    quote: 'SEK offers working capital financing, including corporate and direct loans, with both short- and long-term maturities.'
+    source: o14
+  - field: project_financing
+    value: 'senior loans, leasing or bonds for international projects involving Swedish exports'
+    quote: 'SEK provides project financing for international projects involving Swedish exports.'
+    source: o14
+  quote: 'SEK offers working capital financing, including corporate and direct loans, with both short- and long-term maturities.'
+  source: o14
+processes:
+- key: se.p.industriklivet_apply
+  institution_key: se.ei
+  offer_key: se.ei.industriklivet
+  title: 'An Industriklivet application through Mina sidor'
+  explains: 'Industriklivet is applied for per call; calls are announced in advance, and applications are made in the Energy Agency''s e-service Mina sidor with BankID.'
+  quote: 'Genom att prenumerera på våra utlysningar får du ett mejl i samband med att en utlysning öppnar.'
+  source: o2
+  steps:
+  - step_no: 1
+    label: 'Check whether the project can get support, and subscribe to the call alerts'
+    kind: step
+    actor: company
+    quote: 'Genom att prenumerera på våra utlysningar får du ett mejl i samband med att en utlysning öppnar.'
+    source: o2
+  - step_no: 2
+    label: 'Log in to Mina sidor with e-legitimation (BankID) and apply for authorisation for the e-service'
+    kind: step
+    actor: company
+    quote: 'För att logga in på Mina sidor behöver du en e-legitimation.'
+    source: o3
+    gates:
+    - label: 'A signed power of attorney is attached if the applicant is not a registered signatory'
+      quote: 'Bifoga också en undertecknad fullmakt om du inte är firmatecknare.'
+      source: o3
+  - step_no: 3
+    label: 'Create the application in Mina sidor within an open call'
+    kind: document
+    actor: company
+    quote: 'Via Mina sidor kan du skapa nya ansökningar, ta del av beslut, skicka in rapporter och administrera behörigheter för din organisation.'
+    source: o3
+  - step_no: 4
+    label: 'The project must end by 31 December 2033'
+    kind: deadline
+    actor: company
+    timing: 31 Dec 2033
+    quote: 'Ditt projekt måste avslutas senast 31 december 2033'
+    source: o2
+- key: se.p.batteri_apply
+  institution_key: se.ei
+  offer_key: se.ei.batteri
+  title: 'A battery value chain call application through Mina sidor'
+  explains: 'The call opens in Mina sidor on a set date, closes at a deadline, and decisions are taken on a rolling basis over the following months.'
+  quote: 'Mina sidor öppnar för ansökningar fredag den 27 februari 2026.'
+  source: o4
+  steps:
+  - step_no: 1
+    label: 'Read the full call text and the general terms before applying'
+    kind: document
+    actor: company
+    quote: 'Läs detta innan du söker'
+    source: o4
+  - step_no: 2
+    label: 'Apply in Mina sidor between opening and the deadline'
+    kind: deadline
+    actor: company
+    timing: opened 27 Feb 2026, closed 7 May 2026 (the third call)
+    quote: 'Sista dag för ansökan 2026-05-07 23:59'
+    source: o4
+    gates:
+    - label: 'Each project may apply for at most 10 million SEK'
+      quote: 'Varje projekt kan ansöka om max 10 miljoner kronor'
+      source: o4
+  - step_no: 3
+    label: 'The Energy Agency decides on a rolling basis'
+    kind: decision
+    actor: se.ei
+    timing: June to September 2026
+    quote: 'Beslut planeras fattas löpande under juni–september 2026.'
+    source: o4
+- key: se.p.klimatklivet_apply
+  institution_key: se.nv
+  offer_key: se.nv.klimatklivet
+  title: 'A Klimatklivet application from idea to final report'
+  explains: 'Applications go through the county administrative board''s e-service, are reviewed there and then by Naturvårdsverket, which decides, with a target of six months.'
+  quote: 'Hur ser vägen ut från en idé till ett eventuellt beslut om stöd från Klimatklivet?'
+  source: o5
+  steps:
+  - step_no: 1
+    label: 'Have an idea and, if needed, a feasibility study'
+    kind: step
+    actor: company
+    quote: 'De grundläggande förutsättningarna är utredda och du har, om det behövs, gjort en förstudie.'
+    source: o5
+  - step_no: 2
+    label: 'Prepare the documents listed on Klimatklivet''s website and contact the county administrative board with questions'
+    kind: document
+    actor: company
+    quote: 'Du tar fram de underlag som behövs enligt Klimatklivets webbplats och kontaktar din länsstyrelse vid frågor.'
+    source: o5
+  - step_no: 3
+    label: 'Apply through the county administrative board''s e-service when a round is open'
+    kind: deadline
+    actor: company
+    timing: when the application round opens
+    quote: 'När ansökningsomgången öppnat, ansöker du via Länsstyrelsens e-tjänst.'
+    source: o5
+  - step_no: 4
+    label: 'The county administrative board reviews and forwards to Naturvårdsverket'
+    kind: step
+    actor: county administrative board (länsstyrelsen)
+    quote: 'Din ansökan granskas, kompletteras vid behov av dig och skickas till Naturvårdsverket.'
+    source: o5
+  - step_no: 5
+    label: 'Naturvårdsverket reviews the application'
+    kind: step
+    actor: se.nv
+    quote: 'Din ansökan granskas, kompletteras vid behov av dig eller andra myndigheter.'
+    source: o5
+  - step_no: 6
+    label: 'Naturvårdsverket decides; the aim is a decision within six months'
+    kind: decision
+    actor: se.nv
+    timing: aim six months; large and complex investments usually longer
+    quote: 'Vår målsättning är att ansökan ska få beslut inom sex månader.'
+    source: o5
+    gates:
+    - label: 'Large and complex investments and tenders usually need longer handling time'
+      quote: 'Stora och komplexa investeringar och anbud behöver vanligtvis längre handläggningstid.'
+      source: o5
+  - step_no: 7
+    label: 'Report progress regularly; the approved final report fixes the final support'
+    kind: step
+    actor: company
+    quote: 'Godkänd slutrapport fastställer det slutliga stödet.'
+    source: o5
+- key: se.p.almi_apply
+  institution_key: se.almi
+  offer_key: se.almi.lan
+  title: 'An Almi loan application and what follows'
+  explains: 'One application covers all Almi loan types; a know-your-customer form and credit check come first, then often an adviser dialogue and a sustainability dialogue, then a decision.'
+  quote: 'När du har skickat in din låneansökan går vi igenom den och återkommer till dig.'
+  source: o10
+  steps:
+  - step_no: 1
+    label: 'Submit the loan application and the know-your-customer form'
+    kind: document
+    actor: company
+    quote: 'För att vi ska kunna hantera din ansökan behöver du alltid fylla i ett kundkännedomsformulär.'
+    source: o10
+    gates:
+    - label: 'A reasonable likelihood that the company can repay the loan'
+      quote: 'För att ett lån ska beviljas behöver det finnas en rimlig sannolikhet att företaget klarar att betala tillbaka lånet'
+      source: o10
+  - step_no: 2
+    label: 'Initial assessment with a credit check on the company and its representatives'
+    kind: step
+    actor: se.almi
+    quote: 'gör vi en inledande bedömning och tar kreditupplysning på dig'
+    source: o10
+  - step_no: 3
+    label: 'Dialogue with an adviser about the company, the investment and the right financing solution'
+    kind: step
+    actor: se.almi
+    quote: 'I många fall kontaktas du av en rådgivare för fortsatt dialog.'
+    source: o10
+  - step_no: 4
+    label: 'Sustainability dialogue as part of every loan process'
+    kind: step
+    actor: se.almi
+    quote: 'Som en del av låneprocessen genomförs alltid en dialog om hur företagets verksamhet påverkar – och påverkas av – hållbarhetsfrågor.'
+    source: o10
+  - step_no: 5
+    label: 'Decision on the loan, then payout by agreement'
+    kind: decision
+    actor: se.almi
+    quote: 'När underlaget är tillräckligt fattas beslut om lånet.'
+    source: o10
+- key: se.p.ekn_apply
+  institution_key: se.ekn
+  offer_key: se.ekn.kreditgaranti
+  title: 'An EKN credit-guarantee application by the bank through EKN Online'
+  explains: 'The bank, not the company, applies in EKN Online by the day the credit agreement is signed; EKN issues a guarantee agreement if the risk is acceptable.'
+  quote: 'Ansökan görs i EKN:s digitala kundportal, EKN Online.'
+  source: o13
+  steps:
+  - step_no: 1
+    label: 'The bank opens a company account in EKN Online'
+    kind: step
+    actor: bank
+    quote: 'För att kunna ansöka om en garanti behöver banken ha skapat ett företagskonto i EKN Online.'
+    source: o13
+  - step_no: 2
+    label: 'The bank applies with a credit report, the latest annual report and its credit memo, by the day the credit agreement is signed'
+    kind: document
+    actor: bank
+    timing: no later than the day the credit agreement is concluded
+    quote: 'Banken ska skicka in ansökan senast den dag då kreditavtal ingås.'
+    source: o13
+    gates:
+    - label: 'The application contains a current credit report, the latest annual report and the bank''s credit memo'
+      quote: 'aktuell kreditupplysning'
+      source: o13
+  - step_no: 3
+    label: 'If the risk is acceptable EKN issues a guarantee agreement for signing'
+    kind: decision
+    actor: se.ekn
+    quote: 'Om risken bedöms som acceptabel utfärdar EKN ett garantiavtal för signering.'
+    source: o13
+  - step_no: 4
+    label: 'The bank reports the signing and effective dates in EKN Online within 30 days'
+    kind: deadline
+    actor: bank
+    timing: within 30 days of the credit agreement
+    quote: 'Anmälan ska ha inkommit senast 30 dagar efter att kreditavtal har ingåtts.'
+    source: o13

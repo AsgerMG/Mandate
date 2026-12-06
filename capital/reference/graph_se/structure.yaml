@@ -1,0 +1,1258 @@
+# Graph core SE: units and role-holders read from 12 org charts (6 Dec 2026).
+# Every quote is a verbatim substring of its chart text (whitespace collapsed). Public professional roles only, names as printed; no emails or phones.
+# government.se answers the fetcher with HTTP 403 (not used). The Klimat- och näringslivsdepartementet has no organisation page after the 4 Dec 2026 change of government (404): only its three ministers are loaded, no units or heads.
+# Finansdepartementet's organisation page names ministers but not its enhetschefer (departementsråd); Energimyndigheten's units below avdelning level are an image on the page: not read.
+units:
+- key: se.fm.statsrad
+  parent: se.fm
+  institution: se.fm
+  kind: unit
+  name: Statsråden (ministers of the Ministry of Finance)
+  quote: Finansdepartementet har två statsråd
+  chart: se.fm
+  remit: Political leadership of the Ministry of Finance; the finance minister is also head of the department
+- key: se.fm.avd_offentlig_forvaltning
+  parent: se.fm
+  institution: se.fm
+  kind: division
+  name: Avdelningen för offentlig förvaltning
+  quote: Avdelningen för offentlig förvaltning
+  chart: se.fm
+  remit: 'Public administration: municipal finance, state administration and employer policy, public procurement, consumer affairs, digital infrastructure and digitalisation (seven units)'
+- key: se.fm.avd_bolag
+  parent: se.fm
+  institution: se.fm
+  kind: division
+  name: Avdelningen för bolag med statligt ägande
+  quote: Avdelningen för bolag med statligt ägande
+  chart: se.fm
+  remit: 'State-owned companies: ownership policy, capital structure, dividend policy, profitability and mission targets, board nominations'
+- key: se.fm.avd_budget
+  parent: se.fm
+  institution: se.fm
+  kind: division
+  name: Budgetavdelningen
+  quote: Budgetavdelningen
+  chart: se.fm
+  remit: 'The state budget: budget policy, budget regulation and follow-up; the contact desk for every other ministry''s financial consequences'
+- key: se.fm.avd_finansmarknad
+  parent: se.fm
+  institution: se.fm
+  kind: division
+  name: Finansmarknadsavdelningen
+  quote: Finansmarknadsavdelningen
+  chart: se.fm
+  remit: 'Financial markets: stability, consumer protection, state debt policy, pension savings and regulation of financial firms, trade and services'
+- key: se.fm.avd_internationella
+  parent: se.fm
+  institution: se.fm
+  kind: division
+  name: Internationella och ekonomiska avdelningen
+  quote: Internationella och ekonomiska avdelningen
+  chart: se.fm
+  remit: Forecasts and analysis of the Swedish and international economy; Sweden's positions in the EU and international financial institutions
+- key: se.fm.avd_ratts_stab
+  parent: se.fm
+  institution: se.fm
+  kind: division
+  name: Rätts- och stabsavdelningen
+  quote: Rätts- och stabsavdelningen
+  chart: se.fm
+  remit: Administrative support to the political leadership, planning, budget coordination, legal advice to the department
+- key: se.fm.avd_skatt_tull
+  parent: se.fm
+  institution: se.fm
+  kind: division
+  name: Skatte- och tullavdelningen
+  quote: Skatte- och tullavdelningen
+  chart: se.fm
+  remit: Drafting of laws on taxes and social contributions and on customs
+- key: se.fm.bol.grp_bolagsstyrning
+  parent: se.fm.bol
+  institution: se.fm.bol
+  kind: unit
+  name: Bolagsstyrning (company governance group)
+  quote: gruppchef bolagsstyrning
+  chart: se.fm.bol
+  remit: Company governance within the state-ownership department
+- key: se.fm.bol.grp_bolagsforvaltning
+  parent: se.fm.bol
+  institution: se.fm.bol
+  kind: unit
+  name: Bolagsförvaltning (company management group)
+  quote: gruppchef bolagsförvaltning
+  chart: se.fm.bol
+  remit: Management of the state's company holdings (company managers sit on the boards)
+- key: se.fm.bol.grp_bolagsanalys
+  parent: se.fm.bol
+  institution: se.fm.bol
+  kind: unit
+  name: Bolagsanalys (company analysis group)
+  quote: gruppchef bolagsanalys
+  chart: se.fm.bol
+  remit: Analysis of the state's company portfolio
+- key: se.fm.bud.stab
+  parent: se.fm.bud
+  institution: se.fm.bud
+  kind: unit
+  name: Stabsenheten
+  quote: Stabsenheten
+  chart: se.fm.bud
+  remit: Coordination of the state budget process inside the Government Offices
+- key: se.fm.bud.struktur
+  parent: se.fm.bud
+  institution: se.fm.bud
+  kind: unit
+  name: Strukturenheten
+  quote: Strukturenheten
+  chart: se.fm.bud
+  remit: Structural issues in the Swedish economy and measures for high and sustainable growth
+- key: se.fm.bud.totaleriet
+  parent: se.fm.bud
+  institution: se.fm.bud
+  kind: unit
+  name: Totaleriet
+  quote: Totaleriet
+  chart: se.fm.bud
+  remit: Compilation of the state budget, forecasts and outcome, the expenditure ceiling
+- key: se.fm.bud.eubudget
+  parent: se.fm.bud
+  institution: se.fm.bud
+  kind: unit
+  name: EU-budgetenheten
+  quote: EU-budgetenheten
+  chart: se.fm.bud
+  remit: The EU's public finance system, annual budget and revenue system
+- key: se.fm.bud.enhet1
+  parent: se.fm.bud
+  institution: se.fm.bud
+  kind: unit
+  name: Enhet 1
+  quote: 'Enhet 1
+
+    Enheten ansvarar för att bereda frågor om bl.a. försvar'
+  chart: se.fm.bud
+  remit: Contact unit for defence, justice, migration, aid, public financial management, housing, and financial stability
+- key: se.fm.bud.enhet2
+  parent: se.fm.bud
+  institution: se.fm.bud
+  kind: unit
+  name: Enhet 2
+  quote: 'Enhet 2
+
+    Enheten ansvarar för att bereda frågor om bl.a. utbildningssystemet'
+  chart: se.fm.bud
+  remit: Contact unit for education, research and development, rural affairs, energy, infrastructure, environment and climate, business, regional development, foreign trade and state-owned companies
+- key: se.fm.bud.enhet3
+  parent: se.fm.bud
+  institution: se.fm.bud
+  kind: unit
+  name: Enhet 3
+  quote: 'Enhet 3
+
+    Enheten ansvarar för att bereda frågor om bl. a. socialförsäkringar'
+  chart: se.fm.bud
+  remit: Contact unit for social insurance, labour market policy, the pension system, equality and integration
+- key: se.kn.statsrad
+  parent: se.kn
+  institution: se.kn
+  kind: unit
+  name: Ansvariga statsråd (ministers of the Ministry of Climate and Enterprise)
+  quote: Ansvariga statsråd
+  chart: se.kn
+  remit: 'Political leadership: business and deputy prime minister, energy, environment and climate'
+- key: se.ud.statsrad
+  parent: se.ud
+  institution: se.ud
+  kind: unit
+  name: Ansvariga statsråd (ministers of the Ministry for Foreign Affairs)
+  quote: Ansvariga statsråd
+  chart: se.ud
+  remit: Political leadership incl. the minister for aid and foreign trade
+- key: se.vinnova.avd_verksamhet
+  parent: se.vinnova
+  institution: se.vinnova
+  kind: division
+  name: Verksamhetsutveckling och stöd
+  quote: Avdelningschef Verksamhetsutveckling och stöd (förvaltningsdirektör)
+  chart: se.vinnova
+  remit: 'Department (avdelning) of Vinnova: Business development and support (administration)'
+- key: se.vinnova.avd_omvarldsanalys
+  parent: se.vinnova
+  institution: se.vinnova
+  kind: division
+  name: Strategisk omvärldsanalys
+  quote: Avdelningschef Strategisk omvärldesanalys (ställföreträdande generaldirektör för externa frågor)
+  chart: se.vinnova
+  remit: 'Department (avdelning) of Vinnova: Strategic analysis of the outside world; the head is deputy director general for external matters'
+- key: se.vinnova.avd_internationellt
+  parent: se.vinnova
+  institution: se.vinnova
+  kind: division
+  name: Internationellt samarbete
+  quote: Avdelningschef Internationellt samarbete (direktör)
+  chart: se.vinnova
+  remit: 'Department (avdelning) of Vinnova: International cooperation (Horizon Europe, Eureka and bilateral programmes)'
+- key: se.vinnova.avd_industriell
+  parent: se.vinnova
+  institution: se.vinnova
+  kind: division
+  name: Industriell utveckling
+  quote: tf avdelningschef Industriell utveckling (direktör)
+  chart: se.vinnova
+  remit: 'Department (avdelning) of Vinnova: Industrial development (acting head; the head of Samhällsutveckling holds both posts)'
+- key: se.vinnova.avd_samhalle
+  parent: se.vinnova
+  institution: se.vinnova
+  kind: division
+  name: Samhällsutveckling
+  quote: Avdelningschef Samhällsutveckling och tf avdelningschef Industriell utveckling (direktör)
+  chart: se.vinnova
+  remit: 'Department (avdelning) of Vinnova: Societal development'
+- key: se.vinnova.avd_halsa
+  parent: se.vinnova
+  institution: se.vinnova
+  kind: division
+  name: Hälsa
+  quote: Avdelningschef Hälsa (direktör)
+  chart: se.vinnova
+  remit: 'Department (avdelning) of Vinnova: Health'
+- key: se.vinnova.avd_kommunikation
+  parent: se.vinnova
+  institution: se.vinnova
+  kind: division
+  name: Kommunikation
+  quote: Avdelningschef Kommunikation (direktör)
+  chart: se.vinnova
+  remit: 'Department (avdelning) of Vinnova: Communication'
+- key: se.ei.avd_energiberedskap
+  parent: se.ei
+  institution: se.ei
+  kind: division
+  name: Energiberedskap
+  quote: 'Energiberedskap
+
+    Avdelningschef: Ella Kilim'
+  chart: se.ei
+  remit: 'Department (avdelning) of Energimyndigheten: Energy emergency preparedness'
+- key: se.ei.avd_fia
+  parent: se.ei
+  institution: se.ei
+  kind: division
+  name: Forskning, innovation och affärsutveckling
+  quote: 'Forskning, innovation och affärsutveckling
+
+    Avdelningschef: Peter Engdahl'
+  chart: se.ei
+  remit: 'Department (avdelning) of Energimyndigheten: Research, innovation and business development (the research and innovation funder; calls such as the battery value chain programme)'
+- key: se.ei.avd_klimat
+  parent: se.ei
+  institution: se.ei
+  kind: division
+  name: Klimatavdelningen
+  quote: 'Klimatavdelningen
+
+    Avdelningschef: Sara Sundberg'
+  chart: se.ei
+  remit: 'Department (avdelning) of Energimyndigheten: Climate department'
+- key: se.ei.avd_resurseffektivt
+  parent: se.ei
+  institution: se.ei
+  kind: division
+  name: Resurseffektivt samhälle
+  quote: 'Resurseffektivt samhälle
+
+    Avdelningschef: Lena Kling'
+  chart: se.ei
+  remit: 'Department (avdelning) of Energimyndigheten: Resource-efficient society'
+- key: se.ei.avd_stab
+  parent: se.ei
+  institution: se.ei
+  kind: division
+  name: Stabsavdelningen
+  quote: 'Stabsavdelningen
+
+    Avdelningschef: Ellen Åhlander'
+  chart: se.ei
+  remit: 'Department (avdelning) of Energimyndigheten: Staff department'
+- key: se.ei.avd_systemanalys
+  parent: se.ei
+  institution: se.ei
+  kind: division
+  name: Systemanalys och statistik
+  quote: 'Systemanalys och statistik
+
+    Avdelningschef: Gustav Ebenå'
+  chart: se.ei
+  remit: 'Department (avdelning) of Energimyndigheten: System analysis and statistics'
+- key: se.ei.avd_verksamhet
+  parent: se.ei
+  institution: se.ei
+  kind: division
+  name: Verksamhetsutveckling och stöd
+  quote: 'Verksamhetsutveckling och stöd
+
+    Avdelningschef: Ulrika Bel Mekki'
+  chart: se.ei
+  remit: 'Department (avdelning) of Energimyndigheten: Business development and support'
+- key: se.ei.eun
+  parent: se.ei
+  institution: se.ei
+  kind: committee
+  name: Energiutvecklingsnämnden (EUN)
+  quote: Energiutvecklingsnämnden (EUN) som fattar större forskningsbeslut
+  chart: se.ei
+  remit: The board that takes the larger research funding decisions of Energimyndigheten
+- key: se.ei.internrevision
+  parent: se.ei
+  institution: se.ei
+  kind: unit
+  name: Internrevision
+  quote: 'Internrevisionschef: Lars-Åke Carlsson'
+  chart: se.ei
+  remit: Internal audit
+- key: se.tv.avd_kunskap
+  parent: se.tv
+  institution: se.tv
+  kind: division
+  name: Kunskapsutveckling och analys
+  quote: Chef för avdelningen kunskapsutveckling och analys
+  chart: se.tv
+  remit: 'Department (avdelning) of Tillväxtverket: Knowledge development and analysis'
+- key: se.tv.avd_forvaltning
+  parent: se.tv
+  institution: se.tv
+  kind: division
+  name: Förvaltning
+  quote: Chef för förvaltningsavdelningen
+  chart: se.tv
+  remit: 'Department (avdelning) of Tillväxtverket: Administration'
+- key: se.tv.avd_naringsliv
+  parent: se.tv
+  institution: se.tv
+  kind: division
+  name: Näringsliv och regional utveckling
+  quote: 'Chef för avdelningen näringsliv och
+
+    regional utveckling'
+  chart: se.tv
+  remit: 'Department (avdelning) of Tillväxtverket: Business and regional development (business support, regional growth)'
+- key: se.tv.avd_eu
+  parent: se.tv
+  institution: se.tv
+  kind: division
+  name: EU-investeringar och nationellt stöd
+  quote: 'Chef för avdelningen EU-investeringar
+
+    och nationellt stöd'
+  chart: se.tv
+  remit: 'Department (avdelning) of Tillväxtverket: EU investments and national support (the EU structural funds, incl. the regional fund)'
+- key: se.tv.avd_forenkling
+  parent: se.tv
+  institution: se.tv
+  kind: division
+  name: Förenkling
+  quote: Chef för förenklingsavdelningen
+  chart: se.tv
+  remit: 'Department (avdelning) of Tillväxtverket: Simplification of rules for companies (houses the Regelrådet)'
+- key: se.tv.avd_ratts
+  parent: se.tv
+  institution: se.tv
+  kind: division
+  name: Rätts- och kontrollavdelningen
+  quote: Chef för rätts-­ och kontrollavdelningen
+  chart: se.tv
+  remit: 'Department (avdelning) of Tillväxtverket: legal affairs and control'
+- key: se.nv.avd_p
+  parent: se.nv
+  institution: se.nv
+  kind: division
+  name: Avdelningen för planering, prövning och tillsyn
+  quote: Avdelningen för planering, prövning och tillsyn (P)
+  chart: se.nv
+  remit: Department (avdelning) of Naturvårdsverket, code P
+- key: se.nv.avd_p.pa
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Avlopps- och miljöhänsynsenheten
+  quote: Avlopps- och miljöhänsynsenheten (Pa)
+  chart: se.nv
+  remit: Prövning, regelgivning och vägledning främst inom avloppsreningsverk, dagvattenhantering och avloppsslam. Beredskapsfrågor inom avlopps- och slamhantering.
+- key: se.nv.avd_p.pf
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Friluftslivsenheten
+  quote: Friluftslivsenheten (Pf)
+  chart: se.nv
+  remit: Samordnar och utvecklar myndighetens friluftslivsfrågor samt uppföljning av målen för friluftsliv i samarbete med andra berörda enheter. Ansvarar för prövning, regelgivning och vägledning inom strandskydd.
+- key: se.nv.avd_p.pi
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Industrienheten
+  quote: Industrienheten (Pi)
+  chart: se.nv
+  remit: Prövning, regelgivning och vägledning inom området miljöpåverkan från miljöfarlig verksamhet exempelvis från skogsindustri, kemiindustri och raffinaderier samt förbränningsanläggningar. Miljöjuridiskt stöd till hela myndigheten.
+- key: se.nv.avd_p.pm
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Miljöskyddsenheten
+  quote: Miljöskyddsenheten (Pm)
+  chart: se.nv
+  remit: Prövning, regelgivning och vägledning inom området miljöpåverkan från miljöfarlig verksamhet exempelvis från gruv- och täktverksamhet samt metall- och verkstadsindustri. Miljöjuridiskt stöd till hela myndigheten.
+- key: se.nv.avd_p.pn
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Naturskyddsenheten
+  quote: Naturskyddsenheten (Pn)
+  chart: se.nv
+  remit: Prövning, regelgivning och vägledning inom vindkraft. Handlägger överprövningsärenden som rör jakt och vilt samt ärenden om dispens och tillstånd till myggbekämpning.
+- key: se.nv.avd_p.ps
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Samhällsplaneringsenheten
+  quote: Samhällsplaneringsenheten (Ps)
+  chart: se.nv
+  remit: Samordnar myndighetens arbete med fysisk planering, riksintressen och nationella planeringsunderlag. Vägleder om strategisk och specifik miljöbedömning.
+- key: se.nv.avd_p.pt
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Tillsynsvägledningsenheten
+  quote: Tillsynsvägledningsenheten (Pt)
+  chart: se.nv
+  remit: Samordnar, följer upp och utvärderar tillsynsvägledning och vägledningsprocessen. Samordnar arbetet med den nationella tillsynsstrategin.
+- key: se.nv.avd_p.pc
+  parent: se.nv.avd_p
+  institution: se.nv
+  kind: unit
+  name: Enheten för cirkulära flöden och kärnkraft
+  quote: Enheten för cirkulära flöden och kärnkraft (Pc)
+  chart: se.nv
+  remit: Prövning, regelgivning och vägledning inom området miljöpåverkan från kärnkraft (ej strålning), flyg och hamnar samt skjutfält och motorbanor. Miljöjuridiskt stöd till hela myndigheten, särskilt inom områdena avfall och avfallstransporter, producentansvar, engångsplast, produkter, kemikalier, markna
+- key: se.nv.avd_k
+  parent: se.nv
+  institution: se.nv
+  kind: division
+  name: Avdelningen för klimat och luft
+  quote: Avdelningen för klimat och luft (K)
+  chart: se.nv
+  remit: Department (avdelning) of Naturvårdsverket, code K
+- key: se.nv.avd_k.ka
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Klimatanalysenheten
+  quote: Klimatanalysenheten (Ka)
+  chart: se.nv
+  remit: Analyserar och utvecklar styrmedel för minskad klimatpåverkan från Sverige. Analyserar EU:s klimatpolitik.
+- key: se.nv.avd_k.kr
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Klimatklivsenheten för industri
+  quote: Klimatklivsenheten för industri (Kr)
+  chart: se.nv
+  remit: Genomför Klimatklivet med fokus på industri.
+- key: se.nv.avd_k.kj
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Klimatklivsenheten för jordbruk
+  quote: Klimatklivsenheten för jordbruk (Kj)
+  chart: se.nv
+  remit: Genomför Klimatklivet med fokus på areella näringar, såsom biogas, biokol och jordbruksåtgärder.
+- key: se.nv.avd_k.kb
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Klimatklivsenheten för Ladda bilen
+  quote: Klimatklivsenheten för Ladda bilen (Kb)
+  chart: se.nv
+  remit: Genomför Klimatklivet med fokus på laddstationer vid bostäder och arbetsplatser till icke publik laddning.
+- key: se.nv.avd_k.kc
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Klimatklivsenheten för laddinfrastruktur
+  quote: Klimatklivsenheten för laddinfrastruktur (Kc)
+  chart: se.nv
+  remit: Genomför Klimatklivet med fokus på laddinfrastruktur för att ladda elfordon, båtar, flyg eller arbetsmaskiner till publik laddning.
+- key: se.nv.avd_k.km
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Klimatmålsenheten
+  quote: Klimatmålsenheten (Km)
+  chart: se.nv
+  remit: Arbetar med data- och kunskapsförsörjning om svenska utsläpp och upptag av växthusgaser. Arbetar med internationell rapportering inom klimatområdet.
+- key: se.nv.avd_k.kl
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Luftenheten
+  quote: Luftenheten (Kl)
+  chart: se.nv
+  remit: Arbetar med data- och kunskapsförsörjning om luft. Rapporterar till EU och FN inom luftområdet.
+- key: se.nv.avd_k.kd
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Utsläppshandelsenheten för tilldelning och CBAM
+  quote: Utsläppshandelsenheten för tilldelning och CBAM (Kd)
+  chart: se.nv
+  remit: Handlägger tilldelningsansökan, verksamhetsnivårapporter och utövar tillsyn kopplat till systemet för gratis tilldelning av utsläppsrätter inom EU:s utsläppshandel (ETS). Granskar ansökan om att bli godkänd deklarant och utövar tillsyn inom gränsjusteringsmekanismen för koldioxid (CBAM).
+- key: se.nv.avd_k.kv
+  parent: se.nv.avd_k
+  institution: se.nv
+  kind: unit
+  name: Utsläppshandelsenheten för övervakning
+  quote: Utsläppshandelsenheten för övervakning (Kv)
+  chart: se.nv
+  remit: Handlägger tillstånd och utövar tillsyn inom EU:s utsläppssystem (ETS 1 och 2). Utövar tillsyn inom och ger tilldelning av utsläppsrätter för flygverksamheter inom EU ETS.
+- key: se.nv.avd_s
+  parent: se.nv
+  institution: se.nv
+  kind: division
+  name: Avdelningen för ett resurseffektivt samhälle
+  quote: Avdelningen för ett resurseffektivt samhälle (S)
+  chart: se.nv
+  remit: Department (avdelning) of Naturvårdsverket, code S
+- key: se.nv.avd_s.sr
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Resurseffektivitetsenheten
+  quote: Resurseffektivitetsenheten (Sr)
+  chart: se.nv
+  remit: Analyserar förutsättningar samt utvecklar och implementerar styrmedel och åtgärder för resurseffektiva värdesystem. Utvecklar, genomför och ger stöd i samhällsekonomiska analyser.
+- key: se.nv.avd_s.sp
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för producentansvar 1
+  quote: Enheten för producentansvar 1 (Sp)
+  chart: se.nv
+  remit: Ansvarar för utökade producentansvar för batterier, däck, elektronik, läkemedel och kosmetika, textil och skor samt uttjänta fordon. Beslutar om producentansvarsorganisationers marknadsandelar och om kommunernas kostnader för hantering av avfall under producentansvaren.
+- key: se.nv.avd_s.sc
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för producentansvar 2
+  quote: Enheten för producentansvar 2 (Sc)
+  chart: se.nv
+  remit: Ansvarar för utökade producentansvar för ballonger, fiskeredskap, förpackningar, vissa tobaksvaror och filter samt våtservetter samt för administration av systemet med nedskräpningsavgifter. Handlägger anmälningar om producentansvarsorganisationer, marknadsdrivna system för materialåtervinning och m
+- key: se.nv.avd_s.st
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för producentansvarstillsyn och marknadskontroll
+  quote: Enheten för producentansvarstillsyn och marknadskontroll (St)
+  chart: se.nv
+  remit: Ansvarar för tillsyn när det gäller producentansvar, engångsplastprodukter, förstörelse av osålda konsumentprodukter och rapporteringsskyldigheter enligt 7 kap. avfallsförordningen. Ansvarar för genomförande och uppföljning av Naturvårdsverkets marknadskontroll.
+- key: se.nv.avd_s.si
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för miljöanalys och avfallsstatistik
+  quote: Enheten för miljöanalys och avfallsstatistik (Si)
+  chart: se.nv
+  remit: Ansvarar för EU-rapportering av utsläpps- och anläggningsinformation för miljöfarlig verksamhet samt förvaltning och utveckling av Företagens miljörapportering (FMR). Ansvarar för genomförandet av PRTR-protokollet (Pollutant, Release and Transfer Register) under Århuskonventionen.
+- key: se.nv.avd_s.sm
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för markhälsa
+  quote: Enheten för markhälsa (Sm)
+  chart: se.nv
+  remit: Ansvarar för nationell samordning av arbete med PFAS-förorenade områden, förorenade sediment och statligt förorenade områden. Ansvarar tillsammans med Sf för tillsynsvägledning inom området förorenade områden.
+- key: se.nv.avd_s.sg
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för gränsöverskridande avfallstransporter
+  quote: Enheten för gränsöverskridande avfallstransporter (Sg)
+  chart: se.nv
+  remit: Ansvarar för vägledning, tillsynsvägledning, samverkan och rapportering inom området gränsöverskridande avfallstransporter. Handlägger tillståndsansökningar för gränsöverskridande avfallstransporter.
+- key: se.nv.avd_s.sa
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för avfalls- och kemikaliehantering
+  quote: Enheten för avfalls- och kemikaliehantering (Sa)
+  chart: se.nv
+  remit: Ansvarar för tillsynsvägledning och förvaltningsuppgifter så som exempelvis föreskrifter, dispenser och anmälningar utifrån 14 och 15 kap miljöbalken, t.ex. inom områdena masshantering, kommunalt avfall, deponier, bygg- och rivningsavfall och farligt avfall. Ansvarar för arbetet med avfallshantering
+- key: se.nv.avd_s.sf
+  parent: se.nv.avd_s
+  institution: se.nv
+  kind: unit
+  name: Enheten för renare mark och sediment
+  quote: Enheten för renare mark och sediment (Sf)
+  chart: se.nv
+  remit: Ansvarar för nationell samordning av åtgärds- och innovationsarbetet inom förorenade områden. Ansvarar för nationell prioritering av statlig finansiering av åtgärdsarbetet och nationell rapportering till regeringen avseende förorenade områden.
+- key: se.almi.styrelse
+  parent: se.almi
+  institution: se.almi
+  kind: committee
+  name: Styrelse (board of Almi AB)
+  quote: 'Cecilia Daun Wennborg
+
+    Ordförande sedan 2023'
+  chart: se.almi
+  remit: The board of the parent company; the chair and members are appointed by the state as owner
+- key: se.almi.koncernledning
+  parent: se.almi
+  institution: se.almi
+  kind: unit
+  name: Koncernledning (group management)
+  quote: Koncernledning
+  chart: se.almi
+  remit: 'Almi group management: CEO and group chief, heads of the business areas, finance, HR and legal'
+- key: se.almi.fp
+  parent: se.almi
+  institution: se.almi
+  kind: unit
+  name: Affärsområde Företagspartner (loans and business advice through nine regional subsidiaries)
+  quote: Affärsområdeschef Företagspartner
+  chart: se.almi
+  remit: The business area for loans and business advice to small and medium-sized companies, through nine regional subsidiaries
+- key: se.almi.invest
+  parent: se.almi
+  institution: se.almi
+  kind: unit
+  name: Almi Invest (venture capital sub-group)
+  quote: 'Joachim Karlsson
+
+    vd Almi Invest'
+  chart: se.almi
+  remit: 'The venture-capital business area: risk capital for companies with high growth potential'
+- key: se.ekn.ao_stora
+  parent: se.ekn
+  institution: se.ekn
+  kind: unit
+  name: Affärsområde Stora företag (large companies)
+  quote: Affärsområdeschef Stora företag
+  chart: se.ekn
+  remit: Business area for companies with annual turnover over 5 billion SEK, with industry-focused customer teams
+- key: se.ekn.ao_sme
+  parent: se.ekn
+  institution: se.ekn
+  kind: unit
+  name: Affärsområde SME och Midcorp
+  quote: Affärsområdeschef SME och Midcorp
+  chart: se.ekn
+  remit: Business area for small and mid-sized exporters and their subcontractors (guarantees that make banks lend)
+- key: se.ekn.risk
+  parent: se.ekn
+  institution: se.ekn
+  kind: unit
+  name: Risk Management
+  quote: Chef för Risk Management, ställföreträdande generaldirektör
+  chart: se.ekn
+  remit: Risk management; the head is deputy director general
+- key: se.ekn.affarsutveckling
+  parent: se.ekn
+  institution: se.ekn
+  kind: unit
+  name: Affärsutveckling och affärsstöd
+  quote: Chef för affärsutveckling och affärsstöd
+  chart: se.ekn
+  remit: Business development and business support
+- key: se.ekn.styrelse
+  parent: se.ekn
+  institution: se.ekn
+  kind: committee
+  name: Styrelse (board of EKN)
+  quote: EKN:s styrelse består av ledamöter från näringslivet, Finansdepartementet och Utrikesdepartementet
+  chart: se.ekn
+  remit: The government appoints the board (members from business, the Ministry of Finance and the Ministry for Foreign Affairs) and the director general
+- key: se.sek.ledning
+  parent: se.sek
+  institution: se.sek
+  kind: unit
+  name: Executive Management
+  quote: SEK’s Executive Management is responsible for the day-to-day operations
+  chart: se.sek
+  remit: Day-to-day management of SEK under the board's guidelines
+- key: se.sek.gtef
+  parent: se.sek
+  institution: se.sek
+  kind: unit
+  name: Global Trade and Export Finance
+  quote: Head of Global Trade and Export Finance
+  chart: se.sek
+  remit: 'SEK''s export-finance business: export credits, project financing, working capital for Swedish exporters'
+- key: se.sek.crm
+  parent: se.sek
+  institution: se.sek
+  kind: unit
+  name: Client Relationship Management and Sustainability
+  quote: Head of Client Relationship Management and Sustainability
+  chart: se.sek
+  remit: Client relationships (corporate customers) and sustainability, incl. green and sustainability-linked loans
+- key: se.sek.credit
+  parent: se.sek
+  institution: se.sek
+  kind: unit
+  name: Credit
+  quote: Chief Credit Officer
+  chart: se.sek
+  remit: Credit decisions and credit risk
+people:
+- key: se.fm.statsrad.finansminister
+  unit: se.fm.statsrad
+  role: Minister of Finance (Finansminister) and head of the ministry
+  holder_name: Elisabeth Svantesson
+  quote: finansminister Elisabeth Svantesson
+  chart: se.fm
+- key: se.fm.statsrad.finansmarknadsminister
+  unit: se.fm.statsrad
+  role: Minister for Financial Markets (Finansmarknadsminister)
+  holder_name: Niklas Wykman
+  quote: finansmarknadsminister Niklas Wykman
+  chart: se.fm
+- key: se.fm.bol.avdelningschef
+  unit: se.fm.bol
+  role: Head of the department for state-owned enterprises (Avdelningschef)
+  holder_name: Charlotte Hansson
+  quote: Charlotte Hansson Avdelningschef, avdelningen för bolag med statligt ägande, Finansdepartementet
+  chart: se.fm.bol
+- key: se.fm.bol.bitradande
+  unit: se.fm.bol
+  role: Deputy head of department (Biträdande avdelningschef) and acting head of the company governance group
+  holder_name: Gustaf Hygrell
+  quote: Gustaf Hygrell Biträdande avdelningschef samt tillförordnad gruppchef bolagsstyrning, avdelningen för bolag med statligt ägande, Finansdepartementet
+  chart: se.fm.bol
+- key: se.fm.bol.grp_bolagsstyrning.head
+  unit: se.fm.bol.grp_bolagsstyrning
+  role: Acting head of group (Tillförordnad gruppchef)
+  holder_name: Gustaf Hygrell
+  quote: Gustaf Hygrell Biträdande avdelningschef samt tillförordnad gruppchef bolagsstyrning
+  chart: se.fm.bol
+- key: se.fm.bol.grp_bolagsforvaltning.head
+  unit: se.fm.bol.grp_bolagsforvaltning
+  role: Acting head of group (Tillförordnad gruppchef)
+  holder_name: Anna Gagner-Geeber
+  quote: Anna Gagner-Geeber Tillförordnad gruppchef bolagsförvaltning
+  chart: se.fm.bol
+- key: se.fm.bol.grp_bolagsanalys.head
+  unit: se.fm.bol.grp_bolagsanalys
+  role: Acting head of group (Tillförordnad gruppchef)
+  holder_name: Stefan Öhlén
+  quote: Stefan Öhlén Tillförordnad gruppchef bolagsanalys
+  chart: se.fm.bol
+- key: se.kn.statsrad.naringsminister
+  unit: se.kn.statsrad
+  role: Minister for Business and Industry and Deputy Prime Minister (Näringsminister och vice statsminister)
+  holder_name: Elisabeth Thand Ringqvist
+  quote: 'Elisabeth Thand Ringqvist
+
+    Närings­minister och vice stats­minister'
+  chart: se.kn
+- key: se.kn.statsrad.energiminister
+  unit: se.kn.statsrad
+  role: Minister for Energy (Energiminister)
+  holder_name: Carl-Oskar Bohlin
+  quote: 'Carl-Oskar Bohlin
+
+    Energi­minister'
+  chart: se.kn
+- key: se.kn.statsrad.miljominister
+  unit: se.kn.statsrad
+  role: Minister for Environment and Climate (Miljö- och klimatminister)
+  holder_name: Emma Ytterell
+  quote: 'Emma Ytterell
+
+    Miljö- och klimat­minister'
+  chart: se.kn
+- key: se.ud.statsrad.utrikesminister
+  unit: se.ud.statsrad
+  role: Minister for Foreign Affairs (Utrikesminister)
+  holder_name: Ebba Busch
+  quote: 'Ebba Busch
+
+    Utrikes­minister'
+  chart: se.ud
+- key: se.ud.statsrad.handelsminister
+  unit: se.ud.statsrad
+  role: Minister for Aid and Foreign Trade (Bistånds- och utrikeshandelsminister)
+  holder_name: Johan Forssell
+  quote: 'Johan Forssell
+
+    Bistånds- och utrikeshandels­minister'
+  chart: se.ud
+- key: se.vinnova.gd
+  unit: se.vinnova
+  role: Director General (Generaldirektör)
+  holder_name: Darja Isaksson
+  quote: Darja Isaksson Generaldirektör
+  chart: se.vinnova
+- key: se.vinnova.avd_verksamhet.head
+  unit: se.vinnova.avd_verksamhet
+  role: Head of department (Avdelningschef)
+  holder_name: Daniel Rencrantz
+  quote: Daniel Rencrantz Avdelningschef Verksamhetsutveckling och stöd (förvaltningsdirektör)
+  chart: se.vinnova
+- key: se.vinnova.avd_omvarldsanalys.head
+  unit: se.vinnova.avd_omvarldsanalys
+  role: Head of department (Avdelningschef)
+  holder_name: Göran Marklund
+  quote: Göran Marklund Avdelningschef Strategisk omvärldesanalys (ställföreträdande generaldirektör för externa frågor)
+  chart: se.vinnova
+- key: se.vinnova.avd_internationellt.head
+  unit: se.vinnova.avd_internationellt
+  role: Head of department (Avdelningschef)
+  holder_name: Rémy Kolessar
+  quote: Rémy Kolessar Avdelningschef Internationellt samarbete (direktör)
+  chart: se.vinnova
+- key: se.vinnova.avd_industriell.head
+  unit: se.vinnova.avd_industriell
+  role: Head of department (Avdelningschef) (acting)
+  holder_name: Jonas Brändström
+  quote: Jonas Brändström Avdelningschef Samhällsutveckling och tf avdelningschef Industriell utveckling (direktör)
+  chart: se.vinnova
+- key: se.vinnova.avd_samhalle.head
+  unit: se.vinnova.avd_samhalle
+  role: Head of department (Avdelningschef)
+  holder_name: Jonas Brändström
+  quote: Jonas Brändström Avdelningschef Samhällsutveckling och tf avdelningschef Industriell utveckling (direktör)
+  chart: se.vinnova
+- key: se.vinnova.avd_halsa.head
+  unit: se.vinnova.avd_halsa
+  role: Head of department (Avdelningschef)
+  holder_name: Laurent Saunier
+  quote: Laurent Saunier Avdelningschef Hälsa (direktör)
+  chart: se.vinnova
+- key: se.vinnova.avd_kommunikation.head
+  unit: se.vinnova.avd_kommunikation
+  role: Head of department (Avdelningschef)
+  holder_name: Karin Tell
+  quote: Karin Tell Avdelningschef Kommunikation (direktör)
+  chart: se.vinnova
+- key: se.ei.gd
+  unit: se.ei
+  role: Director General (Generaldirektör)
+  holder_name: Caroline Asserup
+  quote: 'Generaldirektör
+
+    Caroline Asserup'
+  chart: se.ei
+- key: se.ei.avd_energiberedskap.head
+  unit: se.ei.avd_energiberedskap
+  role: Head of department (Avdelningschef)
+  holder_name: Ella Kilim
+  quote: 'Avdelningschef: Ella Kilim'
+  chart: se.ei
+- key: se.ei.avd_fia.head
+  unit: se.ei.avd_fia
+  role: Head of department (Avdelningschef)
+  holder_name: Peter Engdahl
+  quote: 'Avdelningschef: Peter Engdahl'
+  chart: se.ei
+- key: se.ei.avd_klimat.head
+  unit: se.ei.avd_klimat
+  role: Head of department (Avdelningschef)
+  holder_name: Sara Sundberg
+  quote: 'Avdelningschef: Sara Sundberg'
+  chart: se.ei
+- key: se.ei.avd_resurseffektivt.head
+  unit: se.ei.avd_resurseffektivt
+  role: Head of department (Avdelningschef)
+  holder_name: Lena Kling
+  quote: 'Avdelningschef: Lena Kling'
+  chart: se.ei
+- key: se.ei.avd_stab.head
+  unit: se.ei.avd_stab
+  role: Head of department (Avdelningschef)
+  holder_name: Ellen Åhlander
+  quote: 'Avdelningschef: Ellen Åhlander'
+  chart: se.ei
+- key: se.ei.avd_systemanalys.head
+  unit: se.ei.avd_systemanalys
+  role: Head of department (Avdelningschef)
+  holder_name: Gustav Ebenå
+  quote: 'Avdelningschef: Gustav Ebenå'
+  chart: se.ei
+- key: se.ei.avd_verksamhet.head
+  unit: se.ei.avd_verksamhet
+  role: Head of department (Avdelningschef)
+  holder_name: Ulrika Bel Mekki
+  quote: 'Avdelningschef: Ulrika Bel Mekki'
+  chart: se.ei
+- key: se.ei.internrevision.head
+  unit: se.ei.internrevision
+  role: Head of internal audit (Internrevisionschef)
+  holder_name: Lars-Åke Carlsson
+  quote: 'Internrevisionschef: Lars-Åke Carlsson'
+  chart: se.ei
+- key: se.tv.gd
+  unit: se.tv
+  role: Director General (Generaldirektör)
+  holder_name: Elisabeth Backteman
+  quote: 'Elisabeth Backteman
+
+    Generaldirektör'
+  chart: se.tv
+- key: se.tv.gd_deputy
+  unit: se.tv
+  role: Deputy Director General (Ställföreträdande generaldirektör)
+  holder_name: Lars Wikström
+  quote: 'Lars Wikström
+
+    Ställföreträdande generaldirektör'
+  chart: se.tv
+- key: se.tv.avd_kunskap.head
+  unit: se.tv.avd_kunskap
+  role: Head of department (Avdelningschef)
+  holder_name: Karolina Windell
+  quote: 'Karolina Windell
+
+    Chef för avdelningen kunskapsutveckling och analys'
+  chart: se.tv
+- key: se.tv.avd_forvaltning.head
+  unit: se.tv.avd_forvaltning
+  role: Head of department (Avdelningschef)
+  holder_name: Peter Wikhagen
+  quote: 'Peter Wikhagen
+
+    Chef för förvaltningsavdelningen'
+  chart: se.tv
+- key: se.tv.avd_naringsliv.head
+  unit: se.tv.avd_naringsliv
+  role: Head of department (Avdelningschef)
+  holder_name: Tim Brooks
+  quote: 'Tim Brooks
+
+    Chef för avdelningen näringsliv och
+
+    regional utveckling'
+  chart: se.tv
+- key: se.tv.avd_eu.head
+  unit: se.tv.avd_eu
+  role: Head of department (Avdelningschef)
+  holder_name: Kristina Zetterström
+  quote: 'Kristina Zetterström
+
+    Chef för avdelningen EU-investeringar
+
+    och nationellt stöd'
+  chart: se.tv
+- key: se.tv.avd_forenkling.head
+  unit: se.tv.avd_forenkling
+  role: Head of department (Avdelningschef)
+  holder_name: Anna Johansson
+  quote: 'Anna Johansson
+
+    Chef för förenklingsavdelningen'
+  chart: se.tv
+- key: se.tv.avd_ratts.head
+  unit: se.tv.avd_ratts
+  role: Chief legal officer and head of department (Rättschef)
+  holder_name: Lina Weinmann
+  quote: 'Lina Weinmann
+
+    Rättschef'
+  chart: se.tv
+- key: se.nv.gd
+  unit: se.nv
+  role: Director General (Generaldirektör)
+  holder_name: Johan Kuylenstierna
+  quote: Johan Kuylenstierna är generaldirektör från 10 februari 2025
+  chart: se.nv
+- key: se.nv.gd_deputy
+  unit: se.nv
+  role: Deputy Director General (Ställföreträdande generaldirektör) and head of the DG's staff
+  holder_name: Maria Ohlman
+  quote: Maria Ohlman är ställföreträdande generaldirektör och chef för GD-staben
+  chart: se.nv
+- key: se.nv.avd_p.head
+  unit: se.nv.avd_p
+  role: Head of department (Avdelningschef)
+  holder_name: Karin Dunér
+  quote: 'Avdelningschef: Karin Dunér'
+  chart: se.nv
+- key: se.nv.avd_p.pa.head
+  unit: se.nv.avd_p.pa
+  role: Head of unit (Enhetschef)
+  holder_name: Elin Andersen
+  quote: 'Enhetschef: Elin Andersen'
+  chart: se.nv
+- key: se.nv.avd_p.pf.head
+  unit: se.nv.avd_p.pf
+  role: Head of unit (Enhetschef)
+  holder_name: Daniel Fackel
+  quote: 'Enhetschef: Daniel Fackel'
+  chart: se.nv
+- key: se.nv.avd_p.pi.head
+  unit: se.nv.avd_p.pi
+  role: Head of unit (acting Enhetschef)
+  holder_name: Karin Bäckström Jensen
+  quote: 'Tf enhetschef: Karin Bäckström Jensen'
+  chart: se.nv
+- key: se.nv.avd_p.pm.head
+  unit: se.nv.avd_p.pm
+  role: Head of unit (Enhetschef)
+  holder_name: Karolina Ardesjö Lundén
+  quote: 'Enhetschef: Karolina Ardesjö Lundén'
+  chart: se.nv
+- key: se.nv.avd_p.pn.head
+  unit: se.nv.avd_p.pn
+  role: Head of unit (Enhetschef)
+  holder_name: Liisa Seim Sehr
+  quote: 'Enhetschef: Liisa Seim Sehr'
+  chart: se.nv
+- key: se.nv.avd_p.ps.head
+  unit: se.nv.avd_p.ps
+  role: Head of unit (Enhetschef)
+  holder_name: Nanna Wikholm
+  quote: 'Enhetschef: Nanna Wikholm'
+  chart: se.nv
+- key: se.nv.avd_p.pt.head
+  unit: se.nv.avd_p.pt
+  role: Head of unit (Enhetschef)
+  holder_name: Eva Svensson
+  quote: 'Enhetschef: Eva Svensson'
+  chart: se.nv
+- key: se.nv.avd_p.pc.head
+  unit: se.nv.avd_p.pc
+  role: Head of unit (acting Enhetschef)
+  holder_name: Lina Vogel
+  quote: 'Tf enhetschef: Lina Vogel'
+  chart: se.nv
+- key: se.nv.avd_k.head
+  unit: se.nv.avd_k
+  role: Head of department (Avdelningschef)
+  holder_name: Stefan Nyström
+  quote: 'Avdelningschef: Stefan Nyström'
+  chart: se.nv
+- key: se.nv.avd_k.ka.head
+  unit: se.nv.avd_k.ka
+  role: Head of unit (Enhetschef)
+  holder_name: Sara Almqvist
+  quote: 'Enhetschef: Sara Almqvist'
+  chart: se.nv
+- key: se.nv.avd_k.kr.head
+  unit: se.nv.avd_k.kr
+  role: Head of unit (Enhetschef)
+  holder_name: Anna-Karin Nyström
+  quote: 'Enhetschef: Anna-Karin Nyström'
+  chart: se.nv
+- key: se.nv.avd_k.kj.head
+  unit: se.nv.avd_k.kj
+  role: Head of unit (Enhetschef)
+  holder_name: Anna Bredberg
+  quote: 'Enhetschef: Anna Bredberg'
+  chart: se.nv
+- key: se.nv.avd_k.kb.head
+  unit: se.nv.avd_k.kb
+  role: Head of unit (Enhetschef)
+  holder_name: Axel Nekham
+  quote: 'Enhetschef: Axel Nekham'
+  chart: se.nv
+- key: se.nv.avd_k.kc.head
+  unit: se.nv.avd_k.kc
+  role: Head of unit (Enhetschef)
+  holder_name: Johan Thorell
+  quote: 'Enhetschef: Johan Thorell'
+  chart: se.nv
+- key: se.nv.avd_k.km.head
+  unit: se.nv.avd_k.km
+  role: Head of unit (Enhetschef)
+  holder_name: Roger Sedin
+  quote: 'Enhetschef: Roger Sedin'
+  chart: se.nv
+- key: se.nv.avd_k.kl.head
+  unit: se.nv.avd_k.kl
+  role: Head of unit (Enhetschef)
+  holder_name: Maria Ullerstam
+  quote: 'Enhetschef: Maria Ullerstam'
+  chart: se.nv
+- key: se.nv.avd_k.kd.head
+  unit: se.nv.avd_k.kd
+  role: Head of unit (Enhetschef)
+  holder_name: Olle Palmqvist
+  quote: 'Enhetschef: Olle Palmqvist'
+  chart: se.nv
+- key: se.nv.avd_k.kv.head
+  unit: se.nv.avd_k.kv
+  role: Head of unit (Enhetschef)
+  holder_name: Roman Hackl
+  quote: 'Enhetschef: Roman Hackl'
+  chart: se.nv
+- key: se.nv.avd_s.head
+  unit: se.nv.avd_s
+  role: Head of department (Avdelningschef)
+  holder_name: Ingela Hiltula
+  quote: 'Avdelningschef: Ingela Hiltula'
+  chart: se.nv
+- key: se.nv.avd_s.sr.head
+  unit: se.nv.avd_s.sr
+  role: Head of unit (Enhetschef)
+  holder_name: Uwe Fortkamp
+  quote: 'Enhetschef: Uwe Fortkamp'
+  chart: se.nv
+- key: se.nv.avd_s.sp.head
+  unit: se.nv.avd_s.sp
+  role: Head of unit (Enhetschef)
+  holder_name: Maria Elander
+  quote: 'Enhetschef: Maria Elander'
+  chart: se.nv
+- key: se.nv.avd_s.sc.head
+  unit: se.nv.avd_s.sc
+  role: Head of unit (Enhetschef)
+  holder_name: Elin Hagberg
+  quote: 'Enhetschef: Elin Hagberg'
+  chart: se.nv
+- key: se.nv.avd_s.st.head
+  unit: se.nv.avd_s.st
+  role: Head of unit (Enhetschef)
+  holder_name: Elin Stenberg
+  quote: 'Enhetschef: Elin Stenberg'
+  chart: se.nv
+- key: se.nv.avd_s.si.head
+  unit: se.nv.avd_s.si
+  role: Head of unit (Enhetschef)
+  holder_name: Markus Ollikainen
+  quote: 'Enhetschef: Markus Ollikainen'
+  chart: se.nv
+- key: se.nv.avd_s.sm.head
+  unit: se.nv.avd_s.sm
+  role: Head of unit (acting Enhetschef)
+  holder_name: Max Melin-Hjort
+  quote: 'Tf enhetschef: Max Melin-Hjort'
+  chart: se.nv
+- key: se.nv.avd_s.sg.head
+  unit: se.nv.avd_s.sg
+  role: Head of unit (Enhetschef)
+  holder_name: Jon Engström
+  quote: 'Enhetschef: Jon Engström'
+  chart: se.nv
+- key: se.nv.avd_s.sa.head
+  unit: se.nv.avd_s.sa
+  role: Head of unit (Enhetschef)
+  holder_name: Emma Wu Nolte
+  quote: 'Enhetschef: Emma Wu Nolte'
+  chart: se.nv
+- key: se.nv.avd_s.sf.head
+  unit: se.nv.avd_s.sf
+  role: Head of unit (Enhetschef)
+  holder_name: Erika Skogsjö
+  quote: 'Enhetschef: Erika Skogsjö'
+  chart: se.nv
+- key: se.almi.styrelse.ordf
+  unit: se.almi.styrelse
+  role: Chair of the board (Ordförande)
+  holder_name: Cecilia Daun Wennborg
+  quote: 'Cecilia Daun Wennborg
+
+    Ordförande sedan 2023'
+  chart: se.almi
+- key: se.almi.koncernledning.vd
+  unit: se.almi.koncernledning
+  role: CEO and group chief (vd och koncernchef)
+  holder_name: Anders Fagerdahl
+  quote: 'Anders Fagerdahl
+
+    vd och koncernchef'
+  chart: se.almi
+- key: se.almi.fp.head
+  unit: se.almi.fp
+  role: Head of business area Företagspartner (Affärsområdeschef)
+  holder_name: Juliana Perez Falke
+  quote: 'Juliana Perez Falke
+
+    Affärsområdeschef Företagspartner'
+  chart: se.almi
+- key: se.almi.invest.head
+  unit: se.almi.invest
+  role: CEO of Almi Invest (vd)
+  holder_name: Joachim Karlsson
+  quote: 'Joachim Karlsson
+
+    vd Almi Invest'
+  chart: se.almi
+- key: se.ekn.gd
+  unit: se.ekn
+  role: Director General (Generaldirektör)
+  holder_name: Åke Nordlander
+  quote: 'Åke Nordlander
+
+    Generaldirektör'
+  chart: se.ekn
+- key: se.ekn.ao_stora.head
+  unit: se.ekn.ao_stora
+  role: Head of business area (Affärsområdeschef)
+  holder_name: Ove Nyström
+  quote: 'Ove Nyström
+
+    Affärsområdeschef Stora företag'
+  chart: se.ekn
+- key: se.ekn.ao_sme.head
+  unit: se.ekn.ao_sme
+  role: Head of business area (Affärsområdeschef)
+  holder_name: Carl-Johan Karlsson
+  quote: 'Carl-Johan Karlsson
+
+    Affärsområdeschef SME och Midcorp'
+  chart: se.ekn
+- key: se.ekn.risk.head
+  unit: se.ekn.risk
+  role: Head of Risk Management and Deputy Director General
+  holder_name: Peter Tuving
+  quote: 'Peter Tuving
+
+    Chef för Risk Management, ställföreträdande generaldirektör'
+  chart: se.ekn
+- key: se.ekn.affarsutveckling.head
+  unit: se.ekn.affarsutveckling
+  role: Head of business development and business support
+  holder_name: Maria Gustavsson
+  quote: 'Maria Gustavsson
+
+    Chef för affärsutveckling och affärsstöd'
+  chart: se.ekn
+- key: se.ekn.styrelse.ordf
+  unit: se.ekn.styrelse
+  role: Chair of the board (Styrelseordförande)
+  holder_name: Ramsay Brufer
+  quote: 'Styrelseordförande
+
+    Ramsay Brufer'
+  chart: se.ekn
+- key: se.sek.ledning.ceo
+  unit: se.sek.ledning
+  role: CEO
+  holder_name: Magnus Montan
+  quote: 'Magnus Montan
+
+    CEO'
+  chart: se.sek
+- key: se.sek.gtef.head
+  unit: se.sek.gtef
+  role: Head of Global Trade and Export Finance
+  holder_name: Jens Hedar
+  quote: 'Jens Hedar
+
+    Head of Global Trade and Export Finance'
+  chart: se.sek
+- key: se.sek.crm.head
+  unit: se.sek.crm
+  role: Head of Client Relationship Management and Sustainability
+  holder_name: Maria Simonson
+  quote: 'Maria Simonson
+
+    Head of Client Relationship Management and Sustainability'
+  chart: se.sek
+- key: se.sek.credit.head
+  unit: se.sek.credit
+  role: Chief Credit Officer
+  holder_name: Mattias Hasselbo
+  quote: 'Mattias Hasselbo
+
+    Chief Credit Officer'
+  chart: se.sek

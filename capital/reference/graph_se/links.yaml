@@ -1,0 +1,133 @@
+# Graph core SE: the institutional network. Every quote verbatim from the page named in `sources` (whitespace collapsed).
+# A riksdagen.se page of a förordning names the department that issued it (Departement/myndighet) under the title; that header is the cited tie from ministry to agency.
+# government.se (HTTP 403 to the fetcher) is not a source; regleringsbrev PDFs are not read.
+sources:
+- id: s1
+  url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20091101-med-instruktion-for-verket_sfs-2009-1101/
+- id: s2
+  url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2014520-med-instruktion-for-statens_sfs-2014-520/
+- id: s3
+  url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2009145-med-instruktion-for_sfs-2009-145/
+- id: s4
+  url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20261516-med-instruktion-for_sfs-2026-1516/
+- id: s5
+  url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-20071217-med-instruktion-for_sfs-2007-1217/
+- id: s6
+  url: https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forordning-2012872-om-statlig-finansiering_sfs-2012-872/
+- id: s7
+  url: https://www.almi.se/om-almi/organisation/almi-ab/
+- id: s8
+  url: https://www.sek.se/en/about-sek/
+- id: s9
+  url: https://www.ekn.se/om-ekn/kontakt-organisation/organisation/
+- id: s10
+  url: https://www.energimyndigheten.se/forskning-och-innovation/forskning/industri/industriklivet/
+- id: s11
+  url: https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/klimatklivet/sa-fungerar-klimatklivet
+- id: s12
+  url: https://www.vinnova.se/m/impact-innovation/
+- id: s13
+  url: https://www.almi.se/om-almi/organisation/almi-ab/agaranvisning/
+links:
+- from: se.kn
+  to: se.vinnova
+  kind: oversees
+  detail: 'the Ministry of Climate and Enterprise issued Vinnova''s instruction (SFS 2009:1101), which sets its mission'
+  quote: 'Förordning (2009:1101) med instruktion för Verket för innovationssystem SFS nr: 2009:1101 Departement/myndighet: Klimat- och näringslivsdepartementet'
+  source: s1
+- from: se.kn
+  to: se.ei
+  kind: oversees
+  detail: 'the Ministry of Climate and Enterprise issued the Energy Agency''s instruction (SFS 2014:520)'
+  quote: 'Förordning (2014:520) med instruktion för Statens energimyndighet SFS nr: 2014:520 Departement/myndighet: Klimat- och näringslivsdepartementet'
+  source: s2
+- from: se.kn
+  to: se.tv
+  kind: oversees
+  detail: 'the Ministry of Climate and Enterprise issued Tillväxtverket''s instruction (SFS 2009:145)'
+  quote: 'Förordning (2009:145) med instruktion för Tillväxtverket SFS nr: 2009:145 Departement/myndighet: Klimat- och näringslivsdepartementet'
+  source: s3
+- from: se.kn
+  to: se.nv
+  kind: oversees
+  detail: 'the Ministry of Climate and Enterprise issued Naturvårdsverket''s new instruction (SFS 2026:1516, in force 1 Sep 2026)'
+  quote: 'Förordning (2026:1516) med instruktion för Naturvårdsverket SFS nr: 2026:1516 Departement/myndighet: Klimat- och näringslivsdepartementet'
+  source: s4
+- from: se.ud
+  to: se.ekn
+  kind: oversees
+  detail: 'the Ministry for Foreign Affairs (not the climate and enterprise ministry) issued EKN''s instruction (SFS 2007:1217)'
+  quote: 'Förordning (2007:1217) med instruktion för Exportkreditnämnden SFS nr: 2007:1217 Departement/myndighet: Utrikesdepartementet'
+  source: s5
+- from: se.stat
+  to: se.ekn
+  kind: mandates
+  detail: 'EKN issues the state''s export credit and investment guarantees (statsgarantier)'
+  quote: 'utfärda statliga kredit- och investeringsförsäkringar (s.k. statsgarantier)'
+  source: s5
+- from: se.kn
+  to: se.almi
+  kind: oversees
+  detail: 'the ministry''s ordinance 2012:872 sets the state financing frame for the regional development companies (Almi''s nine regional subsidiaries); Almi''s owner instruction names it'
+  quote: 'Förordning (2012:872) om statlig finansiering genom regionala utvecklingsbolag SFS nr: 2012:872 Departement/myndighet: Klimat- och näringslivsdepartementet'
+  source: s6
+- from: se.stat
+  to: se.almi
+  kind: owns
+  detail: 'Almi AB is wholly owned by the Swedish state'
+  quote: 'Almi AB är moderbolaget i Almi-koncernen och ägs till 100 procent av svenska staten.'
+  source: s7
+- from: se.stat
+  to: se.almi
+  kind: oversees
+  detail: 'the state as owner fixes Almi''s mission, goals and reporting through the owner instruction (ägaranvisning)'
+  quote: 'Ägaranvisningen fastställs av ägaren, det vill säga svenska staten, och anger ramarna för Almis uppdrag, mål och återrapportering.'
+  source: s13
+- from: se.fm.bol
+  to: se.almi
+  kind: sits_on
+  detail: 'a company manager (bolagsförvaltare) of the Ministry of Finance''s state-ownership department sits on Almi AB''s board'
+  quote: 'Bolagsförvaltare på Finansdepartementet och civilekonom.'
+  source: s7
+- from: se.stat
+  to: se.sek
+  kind: owns
+  detail: 'SEK is a state-owned company'
+  quote: 'SEK, the Swedish Export Credit Corporation, is a state-owned company providing long-term financing to Swedish export companies'
+  source: s8
+- from: se.stat
+  to: se.sek
+  kind: mandates
+  detail: 'SEK administers the CIRR export-credit interest-rate system, a public mandate set by the Riksdag'
+  quote: 'SEK administers the CIRR system, a public mandate established by the Swedish Parliament.'
+  source: s8
+- from: se.fm
+  to: se.ekn
+  kind: sits_on
+  detail: 'the Ministry of Finance has members on EKN''s board'
+  quote: 'EKN:s styrelse består av ledamöter från näringslivet, Finansdepartementet och Utrikesdepartementet.'
+  source: s9
+- from: se.ud
+  to: se.ekn
+  kind: sits_on
+  detail: 'the Ministry for Foreign Affairs has members on EKN''s board; the government appoints the board and the director general'
+  quote: 'EKN:s styrelse består av ledamöter från näringslivet, Finansdepartementet och Utrikesdepartementet.'
+  source: s9
+- from: se.kn
+  to: se.ei.industriklivet
+  kind: mandates
+  detail: 'the government gave the Energy Agency the task of Industriklivet in its 2018 appropriation letter (regleringsbrev); the ordinance is the climate and enterprise ministry''s (SFS 2017:1319)'
+  quote: 'Energimyndigheten fick genom Regleringsbrev för 2018 i uppdrag att ansvara för Industriklivet.'
+  source: s10
+- from: se.kn
+  to: se.nv.klimatklivet
+  kind: mandates
+  detail: 'Naturvårdsverket pays out Klimatklivet support under ordinance 2015:517 (issued by the climate and enterprise ministry)'
+  quote: 'Naturvårdsverket ska enligt förordning (2015:517) om stöd till lokala klimatinvesteringar'
+  source: s11
+- from: se.ei
+  to: se.vinnova.impact
+  kind: funds
+  detail: 'Impact Innovation is a joint initiative of the Energy Agency, Formas and Vinnova'
+  quote: 'Impact Innovation är en gemensam satsning mellan Energimyndigheten, Formas och Vinnova.'
+  source: s12
