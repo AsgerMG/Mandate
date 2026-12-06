@@ -470,3 +470,7 @@
 .mb-tree__box[data-target] { stroke: #132342; stroke-width: 2.2; fill: #fffdf8; }
 .mb-tree__node[data-dim] { opacity: .42; }
 .mb-tree__speak { margin: .5rem 0 0; font-size: 13px; color: #132342; }
+.mb-chain__runs { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .5rem 0 0; font-size: 12px; }
+.mb-chain__runs > span:first-child { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #9a8d70; }
+.mb-chain__run { padding: .15rem .5rem; border: 1px solid #e2d9c6; border-radius: 999px; background: #f6f2e8; color: #3c4250; }
+.mb-chain__run[data-status="open"] { border-color: #9cc9ad; background: #eef6f0; }

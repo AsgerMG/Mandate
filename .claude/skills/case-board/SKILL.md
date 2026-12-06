@@ -25,8 +25,11 @@ The founder sees the structure, not a wall of text. Before you append the
      ending in the named P1. Get it with `institution_tree` {market, institution, query: the
      topic}: each match comes with its chain of parents; use the unit's `remit` (what it
      handles) as the node's `note`. A chain of bodies and programmes (ministry > agency >
-     instrument) is a ROUTE, not a hierarchy: it belongs in `routes`. Test: does the chain end
-     in a unit and a person? If it stops at a ministry or an instrument, it is not done.
+     instrument) is a ROUTE, not a hierarchy: it belongs in `routes`. Mark the unit to speak to
+     with `"target": true` and put who to speak to there in `"person"` (name, role, as-of date, as
+     the `stakeholders` tool returns it); the app draws the chain as a path down to that unit.
+     Test: does the chain end in a unit and a person? If it stops at a ministry or an instrument,
+     it is not done.
    - Three or more actors tied across institutions (who leads a ministry, who sits on
      a bank's board, which committee oversees it, who is in parliament and on the
      board)? Call the `network` tool (cited ties and the people who bridge institutions) and the

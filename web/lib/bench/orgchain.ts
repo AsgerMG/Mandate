@@ -14,12 +14,28 @@ export function isChain(h: Hierarchy): boolean {
 }
 
 /** The target: a node marked `target`, else the deepest node of a chain; null for an unmarked tree. */
+/** Kinds you cannot speak to: a programme, an instrument or a channel is what a body runs, not who decides. */
+const NOT_A_BODY = new Set(["programme", "instrument", "channel"]);
+
 export function targetNode(h: Hierarchy): HierNode | null {
   const marked = h.nodes.find((n) => n.target);
   if (marked) return marked;
   if (!isChain(h)) return null;
+  // the deepest BODY on the path (a unit, directorate, institution...): the programmes below it are what it runs
   const hasChild = new Set(h.nodes.map((n) => n.parent).filter(Boolean));
-  return h.nodes.find((n) => !hasChild.has(n.id)) ?? null;
+  const leaf = h.nodes.find((n) => !hasChild.has(n.id));
+  if (!leaf) return null;
+  const path = pathTo(h, leaf.id);
+  return [...path].reverse().find((n) => !NOT_A_BODY.has(n.kind)) ?? leaf;
+}
+
+/** What the target runs: the programmes and instruments below it on the chain. */
+export function runsBelow(h: Hierarchy, target: HierNode): HierNode[] {
+  const kids = (id: string) => h.nodes.filter((n) => n.parent === id);
+  const out: HierNode[] = [];
+  const walk = (id: string) => { for (const k of kids(id)) { out.push(k); walk(k.id); } };
+  walk(target.id);
+  return out;
 }
 
 /** The nodes from the root down to `id`, in order. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isChain, pathTo, personAt, targetNode } from "./orgchain";
+import { isChain, pathTo, personAt, runsBelow, targetNode } from "./orgchain";
 import type { Hierarchy, Institution } from "./board";
 
 const chain = { id: "grw", title: "Germany: who owns GRW", cite: [], nodes: [
@@ -13,6 +13,15 @@ describe("the org chain's point", () => {
     expect(isChain(chain)).toBe(true);
     expect(targetNode(chain)?.id).toBe("ib3");
     expect(pathTo(chain, "ib3").map((n) => n.id)).toEqual(["bmwe", "i", "ib", "ib3"]);
+  });
+  it("never targets a programme: the deepest body on the chain, with what it runs below", () => {
+    const eu = { id: "eu", title: "EU", cite: [], nodes: [
+      { id: "ec", label: "European Commission", kind: "institution", cite: ["c1"] },
+      { id: "cinea", label: "CINEA", kind: "institution", parent: "ec", cite: ["c1"] },
+      { id: "if", label: "Innovation Fund call", kind: "programme", parent: "cinea", cite: ["c1"] },
+      { id: "topic", label: "Clean-tech manufacturing topic", kind: "instrument", parent: "if", cite: ["c1"] }] } as unknown as Hierarchy;
+    expect(targetNode(eu)?.id).toBe("cinea");
+    expect(runsBelow(eu, targetNode(eu)!).map((n) => n.id)).toEqual(["if", "topic"]);
   });
   it("uses a node marked target in a tree, and none when unmarked", () => {
     const tree = { ...chain, nodes: [...chain.nodes, { id: "x", label: "Other unit", kind: "unit", parent: "ib", cite: ["c1"] }] } as unknown as Hierarchy;

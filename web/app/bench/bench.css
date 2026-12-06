@@ -533,3 +533,4 @@ li .bench-md { font-size: inherit; line-height: inherit; color: inherit; }
 .bench-landed__fold { display: block; margin: 0 0 1rem auto; padding: .25rem .5rem; border: 1px solid var(--b-line); border-radius: 6px; background: #fbf9f4; font-size: 11px; color: #7f5820; cursor: pointer; }
 .bench-landed[data-folded] .bench-landed__fold { margin: 0 auto; padding: .7rem .3rem; border: 0; background: none; }
 .bench-landed__tab { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; font-weight: 600; }
+.bench-landed[data-folded] > :not(.bench-landed__fold) { display: none; }

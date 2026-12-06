@@ -11,7 +11,7 @@
 // (funding types, owners) are a fixed order validated for colour-blind
 // separation on the bench paper (#fffdfa); text never wears a series colour.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { isChain, pathTo, personAt, targetNode } from "@/lib/bench/orgchain";
+import { isChain, pathTo, personAt, runsBelow, targetNode } from "@/lib/bench/orgchain";
 import { takeaway } from "@/lib/bench/takeaway";
 import type { Citation } from "@/lib/bench/events";
 import {
@@ -962,6 +962,7 @@ function ChainView({ h, ctx, people }: { h: Hierarchy; ctx: Ctx; people?: Instit
   const path = pathTo(h, t.id);
   const above = path.slice(0, -1);
   const person = personAt(t, people);
+  const runs = runsBelow(h, t);
   return (
     <figure className="mb-pm mb-chain">
       <figcaption className="mb-chain__cap">
@@ -981,6 +982,8 @@ function ChainView({ h, ctx, people }: { h: Hierarchy; ctx: Ctx; people?: Instit
         <p className="mb-chain__unit">{t.label}</p>
         {person ? <p className="mb-chain__person">{person}</p> : <p className="mb-chain__person mb-chain__person--none">No named holder published: ask the unit by its name</p>}
         {(t.note || t.sub) && <p className="mb-chain__remit">{t.note ?? t.sub}</p>}
+        {runs.length > 0 && <p className="mb-chain__runs"><span>Runs</span>{runs.map((r) => (
+          <span key={r.id} className="mb-chain__run" data-status={r.status}>{r.label}{r.status ? ` · ${DOOR_LABEL[r.status]}` : ""}</span>))}</p>}
         <div className="mb-chain__foot">{t.status && <Status status={t.status} label={DOOR_LABEL[t.status]} />}<Cites cite={t.cite} cites={ctx.cites} /></div>
       </div>
       {h.explains && <p className="mb-flow__cap mb-chain__why">{h.explains}</p>}
