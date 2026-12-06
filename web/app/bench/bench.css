@@ -316,7 +316,7 @@ li .bench-md { font-size: inherit; line-height: inherit; color: inherit; }
 
 /* Citation chips: small, quiet, the source on hover or focus. */
 .bench-chip { position: relative; display: inline-block; margin: 0 0 0 1px; padding: 0 1px; font-family: var(--font-sans); font-size: 9px; line-height: 1; vertical-align: super; color: #9a8d70; cursor: default; }
-.bench-chip + .bench-chip::before { content: ","; color: #c9bfa9; margin-right: 1px; }
+.bench-chip + .bench-chip { margin-left: 3px; }
 .bench-chip:hover, .bench-chip:focus { color: #7f5820; }
 .bench-chip[data-kind="web"] { color: #8a93a6; }
 .bench-chip--static { cursor: auto; }

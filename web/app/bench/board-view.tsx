@@ -1161,6 +1161,28 @@ export function Networks({ list, ctx }: { list: Network[]; ctx: Ctx }) {
 
 // ── stakeholders ───────────────────────────────────────────────────────────
 
+/** Who to call first: every route's P1, named where the chart names them, with the unit and how to reach
+ *  them, right under the answer (owner 4 Dec: the people were buried at the bottom of the board). */
+export function WhoToCall({ list, ctx }: { list: Institution[]; ctx: Ctx }) {
+  const p1 = list.flatMap((inst) => inst.units.flatMap((u) => u.roles.filter((r) => r.priority === "P1").map((r) => ({ inst, u, r }))));
+  if (!p1.length) return null;
+  const more = list.reduce((n, i) => n + i.units.reduce((m, u) => m + u.roles.length, 0), 0) - p1.length;
+  return (
+    <Section id="who" eyebrow="Who to call first" title="The people who decide, one per route">
+      <ol className="mb-who__list">
+        {p1.slice(0, 8).map(({ inst, u, r }) => (
+          <li key={`${inst.id}/${u.id}/${r.id}`} className="mb-who__item">
+            <p className="mb-who__person">{r.role}</p>
+            <p className="mb-who__where">{u.name} <span className="mb-sub">· {inst.name}</span></p>
+            <p className="mb-who__reach">{r.reach} <Cites cite={r.cite} cites={ctx.cites} /></p>
+          </li>
+        ))}
+      </ol>
+      {more > 0 && <a className="mb-who__more" href="#board-stakeholders" onClick={(e) => { e.preventDefault(); document.getElementById("board-stakeholders")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{more} more contacts, P2 and the political side, below</a>}
+    </Section>
+  );
+}
+
 export function Stakeholders({ list, ctx }: { list: Institution[]; ctx: Ctx }) {
   const sides = SIDES.filter((s) => list.some((i) => i.side === s));
   const roles = list.flatMap((i) => i.units.flatMap((u) => u.roles));
@@ -1268,6 +1290,7 @@ export function BoardSections({ folded, cites, brain, compact = false }: { folde
     <div className="mb" data-compact={compact || undefined}>
       <AnswerHero board={board} ctx={ctx} brain={brain} />
       <KeyFigures board={board} />
+      {board.stakeholders?.institutions.length ? <WhoToCall list={board.stakeholders.institutions} ctx={ctx} /> : null}
       {nav.length > 1 && (
         <nav className="mb-jump" aria-label="Board sections">
           {nav.map((n) => <a key={n.id} href={`#board-${n.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`board-${n.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{n.label}</a>)}
