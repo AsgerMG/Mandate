@@ -10,7 +10,7 @@ WT="$HOME/Mandate/.claude/worktrees/autopilot"
 LOGDIR="$HOME/Mandate-backups/autopilot"
 LOCK="$LOGDIR/.lock"
 mkdir -p "$LOGDIR"
-export PATH="/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/3.11/bin:$PATH"
+export PATH="/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/3.11/bin:$PATH"
 # a second window never starts while one runs (a stale lock older than 4 hours is cleared)
 if [ -d "$LOCK" ] && [ -z "$(find "$LOCK" -maxdepth 0 -mmin +240 2>/dev/null)" ]; then
   echo "$(date -u +%FT%TZ) skipped: a window is running" >> "$LOGDIR/autopilot.log"; exit 0

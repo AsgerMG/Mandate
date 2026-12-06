@@ -39,7 +39,10 @@ export function checkBrief(input: { text: string; fronts?: string[]; kind?: "bri
     if (n > 250) problems.push(`The turn's prose is ${n} words; keep it under about 250 (the structure goes on the board).`);
     return { ok: !problems.length, problems, words: n };
   }
-  const page1 = text.split(/\n#{1,3}\s*Detail\b/i)[0];
+  // the brief starts at its title: a note to the client above it is not page one
+  const title = text.search(/^#\s/m);
+  const brief = title > 0 ? text.slice(title) : text;
+  const page1 = brief.split(/\n#{1,3}\s*Detail\b/i)[0];
   const n = words(page1);
   if (n > 450) problems.push(`Page one is ${n} words; trim it to 450 (move detail under "## Detail").`);
   const need: [string, RegExp][] = [["The answer", /answer/i], ["Your next three moves", /next three moves|next moves/i], ["Who to talk to", /who to talk to/i], ["What to expect", /what to expect/i], ["What we need you to decide", /decide/i]];

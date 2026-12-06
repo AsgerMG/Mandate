@@ -41,6 +41,9 @@ describe("check_brief: the pre-send test as code", () => {
     const bold = good.replace(/^## (The answer|Your next three moves|Who to talk to|What to expect|What we need you to decide)$/gm, "**$1**").replace("GRW, Germany", "GRW, German Land");
     expect(checkBrief({ text: bold, fronts: ["Germany", "Italy"] })).toMatchObject({ ok: true });
   });
+  it("counts page one from the brief's title, not a note above it", () => {
+    expect(checkBrief({ text: "word ".repeat(300) + "\n\n" + good, fronts: ["Germany", "Italy"] }).ok).toBe(true);
+  });
   it("flags a long turn", () => {
     expect(checkBrief({ text: "word ".repeat(300), kind: "turn" }).ok).toBe(false);
   });

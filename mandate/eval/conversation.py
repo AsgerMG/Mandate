@@ -242,13 +242,37 @@ class Budget(Exception):
     pass
 
 
+_MARKET_NAME = {"DE": "Germany", "FR": "France", "IT": "Italy", "GB": "United Kingdom", "UK": "United Kingdom", "EU": "EU",
+                "DK": "Denmark", "SE": "Sweden", "ES": "Spain", "NL": "Netherlands", "PT": "Portugal"}
+
+
+def fronts_of(s: Scenario) -> list[str]:
+    """The countries the case names (profile_hint.markets), as check_brief takes them."""
+    hint = getattr(s, "profile_hint", None) or {}
+    markets = hint.get("markets") if isinstance(hint, dict) else None
+    return [_MARKET_NAME.get(str(m).upper(), str(m)) for m in (markets or [])]
+
+
+def presend_problems(reply: str, kind: str, fronts: list[str]) -> list[str]:
+    """check_brief (web/lib/mandate/agent/briefcheck.ts, the ONE definition) through the bench's brain tool."""
+    import json as _json
+    import subprocess as _sp
+    args = _json.dumps({"text": reply, "kind": kind, "fronts": fronts if kind == "brief" else []})
+    try:
+        r = _sp.run(["npx", "--prefix", "web", "tsx", "web/scripts/brain_tool.ts", "check_brief", args, "--no-log"],
+                    cwd=str(bench.REPO), capture_output=True, text=True, timeout=120)
+        return list((_json.loads(r.stdout).get("result") or {}).get("problems") or [])
+    except Exception:  # noqa: BLE001  the gate never stops a run
+        return []
+
+
 def _now() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
 def converse(s: Scenario, *, brain: str, max_turns: int | None = None, max_cost: float | None = None,
              model: str | None = None, tag: str = "converse", runner=None,
-             lib_path: Path | None = None, session_note=None, disallowed: list[str] | None = None,
+             lib_path: Path | None = None, session_note=None, disallowed: list[str] | None = None, gate: bool = True,
              log=lambda m: print(m, file=sys.stderr, flush=True)) -> dict:
     """Run the conversation. Returns {turns, stopped, client_calls, cost_usd, brain_session, sid}.
     With max_cost: at WRAP_AT of it the founder asks for the brief early, so the
@@ -307,6 +331,29 @@ def converse(s: Scenario, *, brain: str, max_turns: int | None = None, max_cost:
         pending.duration_s = t.get("duration_s") or 0.0
         pending.cost_usd = t.get("cost_usd")
         cost += float(t.get("cost_usd") or 0.0)
+        # THE PRE-SEND GATE (proposal 9, 6 Dec): the system runs check_brief on every reply before it is shown;
+        # if it fails, the brain gets the problems back once and sends the corrected reply. The written pre-send
+        # test was not followed (both 6 Dec briefs); a check in the system is, like CI before a merge.
+        if gate:
+            kind = "brief" if (wrapped or pending.move == "brief") else "turn"
+            problems = presend_problems(pending.reply, kind, fronts_of(s))
+            if problems:
+                log(f"   pre-send gate ({kind}): {len(problems)} problem(s); asking for the corrected reply")
+                fix = ("Your pre-send check (check_brief) found these problems in the reply you just wrote:\n"
+                       + "\n".join(f"- {p}" for p in problems)
+                       + "\nFix every one and send the corrected reply in full; it replaces your last reply.")
+                try:
+                    f = runner(brain, fix, tools=bench.BRAIN_TOOLS, model=model, append_system=note,
+                               timeout_s=2400, disallowed=disallowed, resume=brain_session)
+                    brain_session = f["session_id"]
+                    if f["text"].strip():
+                        pending.reply = f["text"].strip()
+                    pending.duration_s += f.get("duration_s") or 0.0
+                    cost += float(f.get("cost_usd") or 0.0)
+                    left = presend_problems(pending.reply, kind, fronts_of(s))
+                    log(f"   pre-send gate: {len(left)} problem(s) left after the fix")
+                except bench.BenchError as e:
+                    log(f"   pre-send gate: the fix call failed ({str(e)[:120]}); the first reply is kept")
         pending.board = board_summary(board_blocks(pending.reply))
         turns.append(pending)
         log(f"   {BRAIN_LABEL[brain]}: {len(pending.reply)} chars, board {pending.board['sections'] or '-'}, {pending.duration_s}s")
