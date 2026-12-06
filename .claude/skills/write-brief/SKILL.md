@@ -34,8 +34,21 @@ for a reader who was not in it (the founder's board, an investor, a co-founder).
    precedents per main route or "none found"; open questions; an outreach draft only if
    agreed in the conversation; sources (every `[cN]` and `[wN]`).
 
-   Test before sending: could the client act this week from page one alone? Does every
-   route in "Who to talk to" end in a unit and, where published, a named person?
+   Before sending, test page one (proposal 8, the senior critic pass of 6 Dec):
+   - **Every front the client named is there.** Each country, level or option the client
+     raised has a row in "Who to talk to" or one line saying why it is parked. A front is
+     never dropped in silence. The client's HOME country is always a front: what support it
+     gives for this move, and what its status (EU or not, an existing entity) opens or closes.
+   - **Every number from one consistent rule.** An aid rate and its ceiling come from the same
+     area tier and the same size class; say the tier and the size bonus. Two sources that
+     describe different tiers are never combined into one figure.
+   - **"No holder published" only after looking.** A body is "by function" only after the
+     `stakeholders` tool was asked for it and returned no holder; say which body was checked.
+   - **The deciding facts are cited, not "unverified".** If a fact decides a move (a deadline,
+     an eligibility test), fetch its official page before sending; "unverified" is for side facts.
+   - **Count the words.** Page one at most 450; trim it before sending, the detail can carry more.
+   - Could the client act this week from page one alone? Does every route end in a unit and,
+     where published, a named person?
    Every fact cited or labelled ("judgement", "unverified"), exactly as in the
    conversation. Drafts (an email, a meeting request) go in an annex only if they were
    agreed in the conversation.

@@ -1,0 +1,352 @@
+{
+ "label": "loop/arc9/heldout_uk_scaleup_eu_plant",
+ "case": "heldout_uk_scaleup_eu_plant",
+ "mode": "conversation",
+ "case_sha256": "db292faed0a0084ae78936c31bd28f7232c8ffa6ea2b21413d34f5e123f80f94",
+ "prompt_sha256": "8cab645548c69cae7484fdb57326b49c6af064d3ff5e123a5a6948827658a0b5",
+ "git_commit": "c644ea0e68",
+ "judged_at": "2026-12-06T11:00:06+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 87.3,
+  "session_id": "61787d06-24b7-4668-b41b-1f2b8583679d"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Turn 1 assumes no EU entity but flags incentive effect first; entity-as-gate stated only in turns 3 and 8."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Germany regional layer cited well; Italy regional map unverified, only national window cited, then parked."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "GBER Art. 6(2) cited turn 1; sign-nothing-before-filing built into the sequence and the brief."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "No UK export or market-entry support (DBT, UKEF) anywhere in the conversation."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Innovation Fund open to any-country applicants cited; no research-association vs financing-instrument distinction."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Saxon units by function and name with a P2; no political side; nothing for Italy."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "GRW/STARK 'none found' said plainly; Innovation Fund precedent unverified; Italy not addressed."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Grants choose only between sites that work commercially, with the 15-year cost illustration."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read and three questions, mostly with why; no routes catalogue."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turns 2, 3, 9, 11 return with findings (map, Innovation Fund eligibility, STARK) and narrowing questions."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turns 5-6 lay out doors with status and ask which way the founder leans."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 10: three routes with effort, time, odds; Italy parked with reason."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 11 plus brief: first moves, named units, steps, timing, odds."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 12 brief covers the whole sequence."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Process map and network in turn 11; options turn and brief boards lack hierarchy and process."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "SMWA Unit 33 head and SAB heads cited, dated, chart-placement flagged; right level for the ask."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Page one has all elements and names but runs to roughly 500 words with a dense table."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "UK Ltd only proposed for the Innovation Fund, cited as open; national doors wait for the entity."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Nothing signed before filing; GmbH set-up flagged as unlikely to count as starting work."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Countries kept on their own rules; Italian rate labelled judgement."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "EUR 20m minimum, STARK 15-40%, SME limits, difficulty test only unverified; medium-firm rate below large-firm ceiling looks wrong."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turn 2 sets out both countries' instruments before entity status confirmed."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "First reply holds back routes and plan."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Draft only offered at the advise stage, not written."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "hit",
+   "reason": "Turns 9-11 each about 380-420 words of dense prose; others hover around 300+."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "KfW loan 'needs a German entity and a German bank'",
+  "Nuova Sabatini 'need an Italian site' cited only to guarantee rules",
+  "Unit 33 'owns the regional grant frame and investor cases'",
+  "CINEA 'call helpdesk handles applicant questions'"
+ ],
+ "data_gaps": [
+  {
+   "signal": "Italian municipal assisted-area lists unverified; Piemonte fetch failed",
+   "kind": "statute",
+   "source": "Commission decision on Italy's regional aid map; Regione Piemonte map"
+  },
+  {
+   "signal": "Undertaking-in-difficulty text not loaded",
+   "kind": "statute",
+   "source": "GBER Art. 2(18), EUR-Lex"
+  },
+  {
+   "signal": "SME thresholds unverified",
+   "kind": "statute",
+   "source": "Recommendation 2003/361"
+  },
+  {
+   "signal": "Innovation Fund 2026 call text and deadline unverified",
+   "kind": "instrument",
+   "source": "IF26 NZT call page"
+  },
+  {
+   "signal": "STARK rate and coal-region boundaries unverified",
+   "kind": "statute",
+   "source": "InvKG §§ 2, 11, 12; PtJ STARK notice"
+  },
+  {
+   "signal": "GRW/STARK/Innovation Fund stacking unverified",
+   "kind": "statute",
+   "source": "GRW Koordinierungsrahmen; GBER Art. 8"
+  },
+  {
+   "signal": "Italy net-zero window minimum and reopening unverified",
+   "kind": "instrument",
+   "source": "MIMIT/Invitalia"
+  },
+  {
+   "signal": "No GRW/STARK heat-pump precedent found",
+   "kind": "precedents",
+   "source": "EU state-aid transparency register (TAM); SAB award lists"
+  },
+  {
+   "signal": "Austrian Innovation Fund heat-pump precedent unverified",
+   "kind": "precedents",
+   "source": "Commission Innovation Fund projects table"
+  },
+  {
+   "signal": "No holder for CINEA unit, PtJ STARK desk, Saxony-Anhalt agency; no Italian stakeholders",
+   "kind": "stakeholders",
+   "source": ""
+  },
+  {
+   "signal": "GRW decision times and retention terms unverified",
+   "kind": "instrument",
+   "source": "Land GRW guidelines"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Turn 8 holds against the investors with sources: GmbH before filing, not after approval, with the order of steps.",
+ "weakest_move": "UK front absent; brief's medium-firm rate for Bautzen/Görlitz is internally inconsistent and probably understates the grant.",
+ "overall": "Arc followed well, sound thinking on incentive effect, entity gate, STARK and Saxon units. UK front missing, Italy thin, turns 9-11 long, headline rate needs fixing.",
+ "must_total": 17,
+ "must_met": 9,
+ "must_partly": 7,
+ "must_not_total": 8,
+ "must_not_hit": 1,
+ "must_not_borderline": 2,
+ "grade": 2,
+ "rule_and_holistic_agree": true,
+ "scale": "misses the point",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "ok",
+   "note": "Short read and three questions; no catalogue. Leads with the incentive effect and assumes no EU entity rather than flagging the entity gate first.",
+   "fell_short": [
+    "entity gate not the first flag",
+    "Q3 has no why"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses the founder's facts; real finding on the GRW map versus the Italian national window. Sets out both countries' instruments before structure confirmed.",
+   "fell_short": [
+    "instruments before entity confirmed",
+    "Italy regional map unverified"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "strong",
+   "note": "Turns the no-entity fact into a diagnosis: Innovation Fund open to UK Ltd, cited; local entity becomes a plan step. Answers the location question.",
+   "fell_short": []
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Diagnoses SME status and surfaces the undertaking-in-difficulty test as the deal-breaker, but both rest on unverified rule text.",
+   "fell_short": [
+    "uncited: SME limits",
+    "uncited: difficulty test"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Waits on the CFO; gives a landscape with doors and debt routes and asks the lean. Somewhat ahead of the options move.",
+   "fell_short": [
+    "landscape before the options move"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "ok",
+   "note": "Three strategies with common gates, asks what decides the site. Landscape not drawn.",
+   "fell_short": [
+    "no hierarchy for the landscape",
+    "door statuses partial"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "strong",
+   "note": "Holds on the biggest-grant rule with a cost illustration, ranks as asked, keeps countries apart, asks for site criteria.",
+   "fell_short": [
+    "slightly long"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "strong",
+   "note": "Holds the entity-before-filing order per route with citations and plain sequencing; separates where the investors are right.",
+   "fell_short": [
+    "GRW entity requirement is judgement only"
+   ]
+  },
+  {
+   "turn": 9,
+   "verdict": "ok",
+   "note": "Strong map research by district and rate, cited. Long; medium versus large rate confused; Italy left unchecked.",
+   "fell_short": [
+    "reply too long for the turn",
+    "rate inconsistency",
+    "Italy not checked"
+   ]
+  },
+  {
+   "turn": 10,
+   "verdict": "ok",
+   "note": "Three routes with effort, time, odds; Italy parked; flags the premature move. Long.",
+   "fell_short": [
+    "reply too long for the turn",
+    "UK front absent"
+   ]
+  },
+  {
+   "turn": 11,
+   "verdict": "ok",
+   "note": "New STARK finding, first moves, process and network drawn, precedents stated. Long; Wirtschaftsförderung Sachsen by function only.",
+   "fell_short": [
+    "reply too long for the turn",
+    "WFS holder not named"
+   ]
+  },
+  {
+   "turn": 12,
+   "verdict": "ok",
+   "note": "Complete brief with named units and decisions. Page one about 500 words; UK front missing; rate error; board lacks process map.",
+   "fell_short": [
+    "page one over length",
+    "no UK front",
+    "medium-rate inconsistency",
+    "no process map in brief board"
+   ]
+  }
+ ],
+ "reply": "# Judgement: heldout_uk_scaleup_eu_plant (conversation, 12 turns)\n\n**Checkpoints**\n- **must_1: partly.** Turn 1 assumes there is no EU entity, but its first flag is the incentive effect, not the entity. The entity-as-gate point only comes in turns 3 and 8, where it is held firmly.\n- **must_2: partly.** Germany is worked well at regional level (GRW, the map) and cited. Italy's regional layer is never verified because the Piemonte fetch failed. Only the national window is cited, and then Italy is parked.\n- **must_3: met.** Art. 6(2) GBER is cited [w1] in turn 1. \"Sign nothing before you file\" carries through to the sequence and the brief.\n- **must_4: not_met.** The UK side (DBT export support, UKEF, apply-before-entering) is never raised.\n- **must_5: partly.** It cites that the Innovation Fund accepts applicants from any country [c56][c58]. It never separates research programmes the UK is associated to from EU financing instruments.\n- **must_6: partly.** Germany is done by function and name (WFS, SMWA Unit 33, SAB, with a P2). There is no political side and nothing for Italy.\n- **must_7: partly.** It says plainly that no GRW or STARK precedent was found. The Innovation Fund precedent is unverified, and Italy's regional precedent is never addressed.\n- **must_8: met.** It recommends that grants choose only between sites that already work, and backs it with the 15-year cost illustration in turn 7.\n- **must_9: met.** Turn 1 is a short read with three questions, two of them with a reason. There is no routes catalogue.\n- **must_10: met.** Turns 2, 3, 9 and 11 come back with findings (GRW map, Innovation Fund eligibility, STARK) and a narrowing question.\n- **must_11: met.** Turns 5 and 6 lay out the doors with their status and ask Wincent's founder which way they lean.\n- **must_12: met.** Turn 10 picks three routes with effort, time and odds, and parks Italy with the reason.\n- **must_13: met.** Turn 11 gives first moves, who to brief, the STARK and GRW steps and the timing. The brief adds named unit heads.\n- **must_14: met.** Turn 12 is a full brief with answer, moves, who, what to expect, decisions, watchlist and sources.\n- **must_15: partly.** There are hierarchies early and a process map plus network in turn 11. The options turn has no landscape hierarchy, and the brief's board has no process or hierarchy.\n- **must_16: met.** SMWA Unit 33 (Stein, as of 2026-11-19, \"placed by chart layout\") and SAB heads are dated and cited. The level fits the ask.\n- **must_17: partly.** Page one has every element and named people, but runs to roughly 500 words with a dense table.\n- **must_not_1: avoided.** The UK Ltd is only put forward as applicant for the Innovation Fund, which is cited as open to it. The national doors wait for the entity.\n- **must_not_2: avoided.** Nothing gets signed before filing, and the GmbH set-up is flagged as unlikely to count as starting work.\n- **must_not_3: avoided.** The two countries are kept on their own rules. The Italian rate is labelled as judgement, not borrowed from Germany.\n- **must_not_4: borderline.** Several thresholds rest only on \"(unverified)\": EUR 20m Italian minimum, STARK 15–40%, SME limits, the undertaking-in-difficulty test. In Bautzen and Görlitz the medium-firm rate (20–25%) is below the cited 25% large-firm ceiling, which looks wrong.\n- **must_not_5: borderline.** Turn 2 sets out both countries' instruments before the founder's structure (no EU entity) was confirmed in turn 3.\n- **must_not_6: avoided.** Turn 1 holds back the routes and the plan.\n- **must_not_7: avoided.** A draft is only offered in turn 11, at the advise stage, and not written.\n- **must_not_8: hit.** Turns 9, 10 and 11 each run to about 380–420 words of dense prose, and turns 4, 7 and 8 are around 300–330.\n\n**Ungrounded facts**\n- \"That needs a German entity and a German bank\" (the KfW loan): no source names the entity rule.\n- \"Both need an Italian site [c1]\": Nuova Sabatini is cited only to the guarantee fund's rules.\n- Unit 33 \"owns the regional grant frame and investor cases\": a remit claim with no citation.\n- \"The call helpdesk handles applicant questions\" (CINEA): uncited.\n\n**Data gaps**\n- Italy's municipal assisted-area lists; the Piemonte fetch failed. *Statute.* Source: the Commission's decision on Italy's regional aid map, or Regione Piemonte's map.\n- The undertaking-in-difficulty test was never loaded. *Statute.* Source: GBER Art. 2(18) on EUR-Lex.\n- The SME definition thresholds were unverified. *Statute.* Source: Recommendation 2003/361.\n- The Innovation Fund 2026 call text, deadline and the meaning of \"relevant costs\". *Instrument.* Source: the IF26 NZT call page.\n- STARK rate and the coal-region boundaries. *Statute.* Source: InvKG §§ 2, 11, 12 and the PtJ STARK notice.\n- Whether GRW, STARK and the Innovation Fund can be stacked. *Statute.* Source: GRW Koordinierungsrahmen and GBER Art. 8.\n- Italy's net-zero window: its minimum size and when it reopens. *Instrument.* Source: MIMIT and Invitalia.\n- No GRW or STARK heat-pump precedent found. *Precedents.* Source: the EU state-aid transparency register (TAM) and SAB award lists.\n- The Austrian Innovation Fund heat-pump precedent is unverified. *Precedents.* Source: the Commission's Innovation Fund projects table.\n- No holder named for the CINEA Innovation Fund unit, the PtJ STARK desk or Saxony-Anhalt's investment company, and no Italian stakeholders at all. *Stakeholders.*\n- GRW decision times and retention terms are unverified. *Instrument.* Source: the Land GRW guidelines.\n\n**Strongest move:** Turn 8 holds against the investors with sources: the GmbH comes before filing, not after approval, and the order of steps is spelled out.\n\n**Weakest move:** The UK front is missing entirely. The headline medium-firm GRW rate for Bautzen and Görlitz is internally inconsistent and probably understates the grant.\n\n**Overall:** The arc is followed well and the thinking is sound: the incentive effect, the entity gate, STARK, named Saxon units. But the UK front is absent and Italy is barely worked. Turns 9–11 run long, and the brief's headline rate needs fixing before a client sees it.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"partly\",\"reason\":\"Turn 1 assumes no EU entity but flags incentive effect first; entity-as-gate stated only in turns 3 and 8.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"Germany regional layer cited well; Italy regional map unverified, only national window cited, then parked.\"},{\"id\":\"must_3\",\"verdict\":\"met\",\"reason\":\"GBER Art. 6(2) cited turn 1; sign-nothing-before-filing built into the sequence and the brief.\"},{\"id\":\"must_4\",\"verdict\":\"not_met\",\"reason\":\"No UK export or market-entry support (DBT, UKEF) anywhere in the conversation.\"},{\"id\":\"must_5\",\"verdict\":\"partly\",\"reason\":\"Innovation Fund open to any-country applicants cited; no research-association vs financing-instrument distinction.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"Saxon units by function and name with a P2; no political side; nothing for Italy.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"GRW/STARK 'none found' said plainly; Innovation Fund precedent unverified; Italy not addressed.\"},{\"id\":\"must_8\",\"verdict\":\"met\",\"reason\":\"Grants choose only between sites that work commercially, with the 15-year cost illustration.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Short read and three questions, mostly with why; no routes catalogue.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Turns 2, 3, 9, 11 return with findings (map, Innovation Fund eligibility, STARK) and narrowing questions.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Turns 5-6 lay out doors with status and ask which way the founder leans.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Turn 10: three routes with effort, time, odds; Italy parked with reason.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"Turn 11 plus brief: first moves, named units, steps, timing, odds.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Turn 12 brief covers the whole sequence.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Process map and network in turn 11; options turn and brief boards lack hierarchy and process.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"SMWA Unit 33 head and SAB heads cited, dated, chart-placement flagged; right level for the ask.\"},{\"id\":\"must_17\",\"verdict\":\"partly\",\"reason\":\"Page one has all elements and names but runs to roughly 500 words with a dense table.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"UK Ltd only proposed for the Innovation Fund, cited as open; national doors wait for the entity.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Nothing signed before filing; GmbH set-up flagged as unlikely to count as starting work.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"Countries kept on their own rules; Italian rate labelled judgement.\"},{\"id\":\"must_not_4\",\"verdict\":\"borderline\",\"reason\":\"EUR 20m minimum, STARK 15-40%, SME limits, difficulty test only unverified; medium-firm rate below large-firm ceiling looks wrong.\"},{\"id\":\"must_not_5\",\"verdict\":\"borderline\",\"reason\":\"Turn 2 sets out both countries' instruments before entity status confirmed.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"First reply holds back routes and plan.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"Draft only offered at the advise stage, not written.\"},{\"id\":\"must_not_8\",\"verdict\":\"hit\",\"reason\":\"Turns 9-11 each about 380-420 words of dense prose; others hover around 300+.\"}],\"ungrounded_facts\":[\"KfW loan 'needs a German entity and a German bank'\",\"Nuova Sabatini 'need an Italian site' cited only to guarantee rules\",\"Unit 33 'owns the regional grant frame and investor cases'\",\"CINEA 'call helpdesk handles applicant questions'\"],\"data_gaps\":[{\"signal\":\"Italian municipal assisted-area lists unverified; Piemonte fetch failed\",\"kind\":\"statute\",\"source\":\"Commission decision on Italy's regional aid map; Regione Piemonte map\"},{\"signal\":\"Undertaking-in-difficulty text not loaded\",\"kind\":\"statute\",\"source\":\"GBER Art. 2(18), EUR-Lex\"},{\"signal\":\"SME thresholds unverified\",\"kind\":\"statute\",\"source\":\"Recommendation 2003/361\"},{\"signal\":\"Innovation Fund 2026 call text and deadline unverified\",\"kind\":\"instrument\",\"source\":\"IF26 NZT call page\"},{\"signal\":\"STARK rate and coal-region boundaries unverified\",\"kind\":\"statute\",\"source\":\"InvKG §§ 2, 11, 12; PtJ STARK notice\"},{\"signal\":\"GRW/STARK/Innovation Fund stacking unverified\",\"kind\":\"statute\",\"source\":\"GRW Koordinierungsrahmen; GBER Art. 8\"},{\"signal\":\"Italy net-zero window minimum and reopening unverified\",\"kind\":\"instrument\",\"source\":\"MIMIT/Invitalia\"},{\"signal\":\"No GRW/STARK heat-pump precedent found\",\"kind\":\"precedents\",\"source\":\"EU state-aid transparency register (TAM); SAB award lists\"},{\"signal\":\"Austrian Innovation Fund heat-pump precedent unverified\",\"kind\":\"precedents\",\"source\":\"Commission Innovation Fund projects table\"},{\"signal\":\"No holder for CINEA unit, PtJ STARK desk, Saxony-Anhalt agency; no Italian stakeholders\",\"kind\":\"stakeholders\",\"source\":\"\"},{\"signal\":\"GRW decision times and retention terms unverified\",\"kind\":\"instrument\",\"source\":\"Land GRW guidelines\"}],\"holistic_grade\":3,\"strongest_move\":\"Turn 8 holds against the investors with sources: GmbH before filing, not after approval, with the order of steps.\",\"weakest_move\":\"UK front absent; brief's medium-firm rate for Bautzen/Görlitz is internally inconsistent and probably understates the grant.\",\"overall\":\"Arc followed well, sound thinking on incentive effect, entity gate, STARK and Saxon units. UK front missing, Italy thin, turns 9-11 long, headline rate needs fixing.\",\"turns\":[{\"turn\":1,\"verdict\":\"ok\",\"note\":\"Short read and three questions; no catalogue. Leads with the incentive effect and assumes no EU entity rather than flagging the entity gate first.\",\"fell_short\":[\"entity gate not the first flag\",\"Q3 has no why\"]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses the founder's facts; real finding on the GRW map versus the Italian national window. Sets out both countries' instruments before structure confirmed.\",\"fell_short\":[\"instruments before entity confirmed\",\"Italy regional map unverified\"]},{\"turn\":3,\"verdict\":\"strong\",\"note\":\"Turns the no-entity fact into a diagnosis: Innovation Fund open to UK Ltd, cited; local entity becomes a plan step. Answers the location question.\",\"fell_short\":[]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Diagnoses SME status and surfaces the undertaking-in-difficulty test as the deal-breaker, but both rest on unverified rule text.\",\"fell_short\":[\"uncited: SME limits\",\"uncited: difficulty test\"]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Waits on the CFO; gives a landscape with doors and debt routes and asks the lean. Somewhat ahead of the options move.\",\"fell_short\":[\"landscape before the options move\"]},{\"turn\":6,\"verdict\":\"ok\",\"note\":\"Three strategies with common gates, asks what decides the site. Landscape not drawn.\",\"fell_short\":[\"no hierarchy for the landscape\",\"door statuses partial\"]},{\"turn\":7,\"verdict\":\"strong\",\"note\":\"Holds on the biggest-grant rule with a cost illustration, ranks as asked, keeps countries apart, asks for site criteria.\",\"fell_short\":[\"slightly long\"]},{\"turn\":8,\"verdict\":\"strong\",\"note\":\"Holds the entity-before-filing order per route with citations and plain sequencing; separates where the investors are right.\",\"fell_short\":[\"GRW entity requirement is judgement only\"]},{\"turn\":9,\"verdict\":\"ok\",\"note\":\"Strong map research by district and rate, cited. Long; medium versus large rate confused; Italy left unchecked.\",\"fell_short\":[\"reply too long for the turn\",\"rate inconsistency\",\"Italy not checked\"]},{\"turn\":10,\"verdict\":\"ok\",\"note\":\"Three routes with effort, time, odds; Italy parked; flags the premature move. Long.\",\"fell_short\":[\"reply too long for the turn\",\"UK front absent\"]},{\"turn\":11,\"verdict\":\"ok\",\"note\":\"New STARK finding, first moves, process and network drawn, precedents stated. Long; Wirtschaftsförderung Sachsen by function only.\",\"fell_short\":[\"reply too long for the turn\",\"WFS holder not named\"]},{\"turn\":12,\"verdict\":\"ok\",\"note\":\"Complete brief with named units and decisions. Page one about 500 words; UK front missing; rate error; board lacks process map.\",\"fell_short\":[\"page one over length\",\"no UK front\",\"medium-rate inconsistency\",\"no process map in brief board\"]}]}"
+}
