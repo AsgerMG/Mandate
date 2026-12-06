@@ -49,19 +49,28 @@ export function checkBrief(input: { text: string; fronts?: string[]; kind?: "bri
   for (const [label, re] of need) if (section(page1, re) === null) problems.push(`Page one has no "${label}" section.`);
   const moves = section(page1, /next three moves|next moves/i);
   if (moves) {
-    const items = moves.split("\n").filter((l) => /^\s*\d+\.\s/.test(l));
+    // a move is its numbered line plus the lines indented under it (sub-bullets carry dates too)
+    const items: string[] = [];
+    for (const l of moves.split("\n")) {
+      if (/^\d+\.\s/.test(l.trimStart()) && !/^\s{2,}/.test(l)) items.push(l);
+      else if (items.length && /^\s+\S/.test(l)) items[items.length - 1] += "\n" + l;
+    }
     if (items.length !== 3) problems.push(`"Your next three moves" has ${items.length} numbered moves; give exactly three.`);
-    items.forEach((l, k) => { if (!/\b(by|before|this week|today|tomorrow|end of|within)\b/i.test(l)) problems.push(`Move ${k + 1} has no date ("by 13 Dec", "this week").`); });
+    items.forEach((l, k) => { if (!/\b(by|before|this week|today|tomorrow|end of|within|until)\b/i.test(l)) problems.push(`Move ${k + 1} has no date ("by 13 Dec", "this week").`); });
   }
   const who = section(page1, /who to talk to/i) ?? "";
   const rows = who.split("\n").filter((l) => /^\s*\|/.test(l) && !/^\s*\|\s*-/.test(l)).slice(1);
   if (who && !rows.length) problems.push(`"Who to talk to" has no table rows.`);
-  const parked = fold(page1);
   for (const f of input.fronts ?? []) {
     const ff = fold(f).trim(); if (!ff) continue;
     const names = [ff, ...(ALIASES[ff] ?? [])];
     const inTable = rows.some((r) => names.some((x) => new RegExp(`\\b${x}\\b`).test(fold(r))));
-    if (!inTable && !new RegExp(`${ff}[^\\n]{0,120}(park|not now|later|shut)|(park|not now|later|shut)[^\\n]{0,120}${ff}`).test(parked))
+    // parked: a line naming it with the reason, or a line naming it under a "Parked / Later / Watch" label
+    const lines = page1.split("\n");
+    const PARK = /(park|not now|later|shut|watch|after (the )?close|not yet)/i;
+    const underParked = lines.some((l, k) => names.some((x) => new RegExp(`\\b${x}\\b`).test(fold(l)))
+      && (PARK.test(l) || lines.slice(Math.max(0, k - 6), k).some((b) => headLevel(b) > 0 && PARK.test(b))));
+    if (!inTable && !underParked)
       problems.push(`The client named "${f}" but page one has no row for it in "Who to talk to" and no line saying why it is parked.`);
   }
   if (rows.length && !rows.some((r) => REGIONAL.test(r))) problems.push(`"Who to talk to" has no regional body (region, Land, regional agency): work the client's own region before parking it.`);

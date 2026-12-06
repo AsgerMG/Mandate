@@ -44,6 +44,10 @@ describe("check_brief: the pre-send test as code", () => {
   it("counts page one from the brief's title, not a note above it", () => {
     expect(checkBrief({ text: "word ".repeat(300) + "\n\n" + good, fronts: ["Germany", "Italy"] }).ok).toBe(true);
   });
+  it("reads a move's dates from its sub-bullets, and a front listed under a Parked label", () => {
+    const sub = good.replace("3. By end of January: brief Unit 33.", "3. CEO and CFO.\n   - Decide by 11 December.").replace("## What to expect", "**Parked**\n- EU, EIC Accelerator: after close.\n## What to expect");
+    expect(checkBrief({ text: sub, fronts: ["Germany", "Italy", "EU"] })).toMatchObject({ ok: true });
+  });
   it("flags a long turn", () => {
     expect(checkBrief({ text: "word ".repeat(300), kind: "turn" }).ok).toBe(false);
   });

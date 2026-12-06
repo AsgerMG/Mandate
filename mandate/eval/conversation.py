@@ -337,7 +337,9 @@ def converse(s: Scenario, *, brain: str, max_turns: int | None = None, max_cost:
         if gate:
             kind = "brief" if (wrapped or pending.move == "brief") else "turn"
             problems = presend_problems(pending.reply, kind, fronts_of(s))
-            if problems:
+            for _round in range(2):   # at most two fix rounds; the system checks the text actually sent
+                if not problems:
+                    break
                 log(f"   pre-send gate ({kind}): {len(problems)} problem(s); asking for the corrected reply")
                 fix = ("Your pre-send check (check_brief) found these problems in the reply you just wrote:\n"
                        + "\n".join(f"- {p}" for p in problems)
@@ -350,10 +352,11 @@ def converse(s: Scenario, *, brain: str, max_turns: int | None = None, max_cost:
                         pending.reply = f["text"].strip()
                     pending.duration_s += f.get("duration_s") or 0.0
                     cost += float(f.get("cost_usd") or 0.0)
-                    left = presend_problems(pending.reply, kind, fronts_of(s))
-                    log(f"   pre-send gate: {len(left)} problem(s) left after the fix")
+                    problems = presend_problems(pending.reply, kind, fronts_of(s))
+                    log(f"   pre-send gate: {len(problems)} problem(s) left after fix round {_round + 1}")
                 except bench.BenchError as e:
-                    log(f"   pre-send gate: the fix call failed ({str(e)[:120]}); the first reply is kept")
+                    log(f"   pre-send gate: the fix call failed ({str(e)[:120]}); the reply so far is kept")
+                    break
         pending.board = board_summary(board_blocks(pending.reply))
         turns.append(pending)
         log(f"   {BRAIN_LABEL[brain]}: {len(pending.reply)} chars, board {pending.board['sections'] or '-'}, {pending.duration_s}s")
