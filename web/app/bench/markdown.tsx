@@ -16,7 +16,9 @@ export function Chip({ id, cite }: { id: string; cite?: Citation }) {
   const web = id.startsWith("w");
   return (
     <span className="bench-chip" data-kind={web ? "web" : "grounded"} tabIndex={0}>
-      {id}
+      {/* a footnote mark, not a code: the reader sees a small number, the source on hover (owner 4 Dec: codes
+          on every line made the brief hard to read) */}
+      {web ? id : id.replace(/^c/, "")}
       <span className="bench-chip__card" role="tooltip">
         <span className="bench-chip__kind">{web ? "Web source, fetched this run" : "Grounded citation"}</span>
         {cite?.label && <span className="bench-chip__label">{cite.label}</span>}
