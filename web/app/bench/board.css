@@ -436,3 +436,8 @@
 .mb-who__where { margin: .2rem 0 0; font-size: 12.5px; color: #3c4250; }
 .mb-who__reach { margin: .3rem 0 0; font-size: 12px; color: #6b6556; }
 .mb-who__more { display: inline-block; margin-top: .6rem; font-size: 12px; color: #7f5820; }
+
+/* one visual under a reply, open, no inner scroll */
+.mb-turnvisual { margin-top: .9rem; }
+.mb-turnvisual .mb-section { margin: 0; }
+.mb-turnvisual__more { margin-top: .4rem; padding: 0; border: 0; background: none; font-size: 12px; color: #7f5820; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }

@@ -13,7 +13,8 @@ import {
 import { api, BenchError, readTurn } from "./api";
 import { Markdown } from "./markdown";
 import { boardBlocks, boardIsEmpty, foldBoard, withoutBoard } from "@/lib/bench/board";
-import { BoardSections } from "./board-view";
+import { BoardSections, TurnVisual } from "./board-view";
+import { splitReply } from "@/lib/bench/reply";
 import { Recorder, type RecorderHandle, type RecState } from "./recorder";
 import { ReviewComments, RunPanel } from "./review-views";
 
@@ -336,7 +337,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
                     <div className="bench-avatar" data-agent={conv.agent}>{who.charAt(0)}</div>
                     <div className="bench-reply">
                       <p className="bench-reply__who">{who}</p>
-                      {m.text ? <Markdown text={isInterviewer ? withoutProposals(m.text) : withoutBoard(m.text)} cites={allCites} />
+                      {m.text ? (isInterviewer ? <Markdown text={withoutProposals(m.text)} cites={allCites} /> : <ReplyBody text={withoutBoard(m.text)} cites={allCites} />)
                         : busy && i === conv.messages.length - 1 ? <p className="bench-working"><Typing />{plainLabel(busy.label)}</p> : null}
                       {busy && i === conv.messages.length - 1 && m.text && <p className="bench-working bench-working--after"><Typing />{plainLabel(busy.label)}</p>}
                       {!busy && m.error && (
@@ -348,8 +349,8 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
                       {!busy && !m.error && m.interrupted && (
                         <p className="bench-note">Stopped.{i === conv.messages.length - 1 && lastClient && <> <button className="bench-link" onClick={() => void send(lastClient.text, { retry: true })}>Send it again</button></>}</p>
                       )}
-                      {reviewing && m.text && boardBlocks(m.text).length > 0 && (
-                        <TurnBoard messages={conv.messages} index={i} cites={allCites} who={who} />
+                      {!isInterviewer && m.text && boardBlocks(m.text).length > 0 && !(busy && i === conv.messages.length - 1) && (
+                        <ReplyVisual messages={conv.messages} index={i} cites={allCites} who={who} onOpenBoard={() => setTab("board")} />
                       )}
                       {reviewing && !expert && m.judge_note && <JudgeTurnNote n={m.judge_note} />}
                       {reviewing && conv.id && m.text && !(busy && i === conv.messages.length - 1) && (
@@ -737,32 +738,35 @@ const MOVE_LABEL: Record<string, string> = {
   funding: "A funding question", narrow: "Narrow it down", use_right: "Use a right", practical: "Practical ask", media: "Media", timing: "Timing",
 };
 const moveLabel = (m: string) => MOVE_LABEL[m] ?? m.replace(/_/g, " ");
-const SECTION_LABEL: Record<string, string> = {
-  answer: "answer", routes: "routes", roadmap: "roadmap", stakeholders: "stakeholders", funding_stack: "funding stack",
-  process: "mechanisms", process_maps: "process maps", risks_flags: "risks",
-};
 
-/** Under a reply that drew or changed the board: the board as it stood after
- *  this turn (folded up to here), collapsed; rendered only when opened. */
-function TurnBoard({ messages, index, cites, who }: { messages: BenchMessage[]; index: number; cites: Record<string, Citation>; who: string }) {
-  const [open, setOpen] = useState(false);
-  const m = messages[index];
-  const sections = m.board?.sections ? Object.entries(m.board.sections) : [];
-  const folded = useMemo(() => (open ? foldBoard(messages.slice(0, index + 1)) : null), [open, messages, index]);
-  const maps = m.board?.sections?.process_maps ?? 0;
+/** A reply's prose, with its trailing source list folded into one line (the marks in the text keep their
+ *  hover cards). */
+function ReplyBody({ text, cites }: { text: string; cites: Record<string, Citation> }) {
+  const { body, sources, count } = splitReply(text);
   return (
-    <details className="bench-turnboard" onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
-      <summary>
-        <span className="bench-eyebrow">Board after {m.turn ? `turn ${m.turn}` : "this reply"}</span>
-        <span className="bench-turnboard__sections">
-          {sections.length ? sections.map(([k, n]) => <span key={k} data-kind={k}>{SECTION_LABEL[k] ?? k} {n}</span>) : <span>updated</span>}
-          {m.board && !maps && <span data-missing>no process map</span>}
-        </span>
-      </summary>
-      {folded && <div className="bench-turnboard__body"><BoardSections folded={folded} cites={cites} brain={who} compact /></div>}
-    </details>
+    <>
+      <Markdown text={body} cites={cites} />
+      {sources && (
+        <details className="bench-sources">
+          <summary>Sources{count ? ` (${count})` : ""}</summary>
+          <Markdown text={sources} cites={cites} />
+        </details>
+      )}
+    </>
   );
 }
+
+/** The one visual a reply added, open under it: the section its own board block carries, drawn as the
+ *  board stands after this reply. */
+function ReplyVisual({ messages, index, cites, who, onOpenBoard }: { messages: BenchMessage[]; index: number; cites: Record<string, Citation>; who: string; onOpenBoard: () => void }) {
+  const folded = useMemo(() => foldBoard(messages.slice(0, index + 1)), [messages, index]);
+  const changed = useMemo(() => {
+    const own = foldBoard([messages[index]]).board as Record<string, unknown>;
+    return new Set(Object.keys(own).filter((k) => own[k] !== undefined));
+  }, [messages, index]);
+  return <TurnVisual folded={folded} changed={changed} cites={cites} brain={who} onOpenBoard={onOpenBoard} />;
+}
+
 
 const VERDICT_LABEL: Record<string, string> = { strong: "Strong", ok: "OK", short: "Fell short", wrong: "Wrong" };
 

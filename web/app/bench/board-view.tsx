@@ -1326,3 +1326,54 @@ export function usePrintOpen() {
     return () => { window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); };
   }, []);
 }
+
+/** The board sections in the order a reader needs them: who and through which chain first, then how, then where. */
+const TURN_VISUAL_ORDER = ["hierarchies", "stakeholders", "process_maps", "routes", "roadmap", "funding_stack", "networks", "process", "risks_flags"] as const;
+
+/** One visual per reply, open under the prose (owner 6 Dec: "you should be able to understand it in 1-2 seconds";
+ *  the whole board in a closed fold under every reply was "super hard to dissect"). It draws the ONE section this
+ *  reply added or changed, the first in TURN_VISUAL_ORDER, as it stands after this reply; the full board stays on
+ *  the Board tab. */
+export function TurnVisual({ folded, changed, cites, brain, onOpenBoard }: {
+  folded: Folded; changed: Set<string>; cites: Record<string, Citation>; brain?: string; onOpenBoard?: () => void;
+}) {
+  const { board } = folded;
+  const ctx: Ctx = { cites, fresh: new Set() };
+  const pick = TURN_VISUAL_ORDER.find((k) => changed.has(k) && !boardSectionEmpty(board, k));
+  const view = (() => {
+    switch (pick) {
+      case "hierarchies": return board.hierarchies ? <Hierarchies list={board.hierarchies.slice(-1)} ctx={ctx} /> : null;
+      case "stakeholders": return board.stakeholders ? <WhoToCall list={board.stakeholders.institutions} ctx={ctx} /> : null;
+      case "process_maps": return board.process_maps ? <ProcessMaps list={board.process_maps.slice(-1)} ctx={ctx} /> : null;
+      case "routes": return board.routes ? <RouteMap levels={board.routes.levels} ctx={ctx} /> : null;
+      case "roadmap": return board.roadmap ? <RoadmapView r={board.roadmap} ctx={ctx} /> : null;
+      case "funding_stack": return board.funding_stack ? <FundingStack f={board.funding_stack} ctx={ctx} /> : null;
+      case "networks": return board.networks ? <Networks list={board.networks.slice(-1)} ctx={ctx} /> : null;
+      case "process": return board.process ? <Processes list={board.process.slice(-1)} ctx={ctx} /> : null;
+      case "risks_flags": return board.risks_flags ? <Risks list={board.risks_flags} ctx={ctx} /> : null;
+      default: return null;
+    }
+  })();
+  if (!view) return null;
+  return (
+    <div className="mb mb-turnvisual" data-compact data-brain={brain}>
+      {view}
+      {onOpenBoard && <button type="button" className="mb-turnvisual__more" onClick={onOpenBoard}>Open the full board</button>}
+    </div>
+  );
+}
+
+function boardSectionEmpty(b: Board, k: string): boolean {
+  switch (k) {
+    case "hierarchies": return !b.hierarchies?.length;
+    case "stakeholders": return !b.stakeholders?.institutions.some((i) => i.units.some((u) => u.roles.some((r) => r.priority === "P1")));
+    case "process_maps": return !b.process_maps?.length;
+    case "routes": return !b.routes?.levels.length;
+    case "roadmap": return !b.roadmap?.tracks.length;
+    case "funding_stack": return !b.funding_stack?.instruments.length;
+    case "networks": return !b.networks?.length;
+    case "process": return !b.process?.length;
+    case "risks_flags": return !b.risks_flags?.length;
+    default: return true;
+  }
+}

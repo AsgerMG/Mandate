@@ -440,16 +440,6 @@ li .bench-md { font-size: inherit; line-height: inherit; color: inherit; }
 .bench-move { margin-left: .45rem; border-radius: 999px; padding: .08rem .45rem; background: #efe6cf; color: #5d4a17; font-size: 10px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .bench-move[data-source="client_agent"], .bench-move[data-source="if_asked+client_agent"] { background: #e8e0f0; color: #46306a; }
 .bench-move[data-source="if_asked"] { background: #e9ece6; color: #3c4a35; }
-.bench-turnboard { margin-top: .8rem; border: 1px solid var(--b-line); border-radius: 10px; background: #fbf9f4; }
-.bench-turnboard > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .5rem .75rem; list-style: none; }
-.bench-turnboard > summary::-webkit-details-marker { display: none; }
-.bench-turnboard > summary::before { content: "▸"; color: var(--b-faint); font-size: 10px; }
-.bench-turnboard[open] > summary::before { content: "▾"; }
-.bench-turnboard__sections { display: flex; flex-wrap: wrap; gap: .35rem; font-size: 10.5px; color: #4a5468; }
-.bench-turnboard__sections > span { border-radius: 4px; background: #eef0f4; padding: .08rem .4rem; }
-.bench-turnboard__sections > span[data-kind="process_maps"] { background: #dfe6f2; color: #1f3560; font-weight: 600; }
-.bench-turnboard__sections > span[data-missing] { background: #f7ecd6; color: #8a5a14; }
-.bench-turnboard__body { border-top: 1px solid var(--b-line-soft); padding: .75rem; max-height: 70vh; overflow: auto; }
 .bench-judgenote { margin-top: .7rem; border-left: 3px solid #c9ced8; border-radius: 0 8px 8px 0; background: #f6f7f9; padding: .45rem .75rem; font-size: 12px; line-height: 1.5; color: #3a4456; }
 .bench-judgenote[data-verdict="strong"] { border-left-color: #6d9a6f; background: #f1f6ef; }
 .bench-judgenote[data-verdict="short"] { border-left-color: #c9962f; background: #fbf5e7; }
@@ -528,3 +518,10 @@ li .bench-md { font-size: inherit; line-height: inherit; color: inherit; }
 .bench-know__bar { flex: 1; height: 6px; border-radius: 3px; background: var(--b-line-soft); overflow: hidden; }
 .bench-know__bar i { display: block; height: 100%; background: #2a9a84; }
 .bench-know__missing { columns: 2; padding-left: 1rem; list-style: disc; font-size: 12px; line-height: 1.6; }
+
+/* a reply's sources: one folded line under the prose */
+.bench-sources { margin-top: .6rem; font-size: 12px; color: #6b6556; }
+.bench-sources > summary { cursor: pointer; list-style: none; color: #9a8d70; }
+.bench-sources > summary::before { content: "▸ "; }
+.bench-sources[open] > summary::before { content: "▾ "; }
+.bench-sources .bench-md { margin-top: .4rem; font-size: 11.5px; }
