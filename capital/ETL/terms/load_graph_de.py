@@ -217,12 +217,14 @@ def fetch_charts(con, charts: dict, src: int, bucket, report: list) -> dict:
     return out
 
 
-def load(db_url: str, *, apply: bool, market: str = MARKET) -> tuple[dict, list[str]]:
+def load(db_url: str, *, apply: bool, market: str = MARKET, only: set[str] | None = None) -> tuple[dict, list[str]]:
     from mandate.grounding.bucket import bucket_from_env  # noqa: PLC0415
     m = load_map(market)
     BATCH = f"graph_{market.lower()}_" + dt.date.today().strftime("%Y_%m")
     nodes = {n["key"]: n for n in m["institutions"]}
     charts = {c["key"]: c.get("url") or "" for c in m.get("org_charts") or []}
+    if only:   # retry a few charts (a site that refused) without asking every other site again
+        charts = {k: u for k, u in charts.items() if k in only}
     bucket = bucket_from_env() if apply else DryBucket()
     counts: dict = {}
     report: list[str] = []
@@ -331,9 +333,11 @@ def main() -> int:
     ap.add_argument("--database-url", required=True)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--market", default=MARKET, help="DE, FR, IT, EU, UK or DK (the knowledge map)")
+    ap.add_argument("--only", default="", help="comma-separated chart keys: fetch only these (a retry)")
     a = ap.parse_args()
     try:
-        counts, report = load(a.database_url, apply=a.apply, market=a.market.upper())
+        counts, report = load(a.database_url, apply=a.apply, market=a.market.upper(),
+                              only={k.strip() for k in a.only.split(",") if k.strip()} or None)
     except Drift as e:
         print(f"REFUSED (drift): {e}", file=sys.stderr)
         return 3

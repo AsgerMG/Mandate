@@ -64,6 +64,11 @@ loops:
     brain: wincent
     state: parked
     trigger: "After people_quality (quality before volume). Then: list the 125 by country and size; cite their gates from the official page with a subscription agent (no API credit), the same dry-run-then-approve as every load."
+  - id: de_two_charts
+    title: "BMLEH and BMWSB charts refused (403) during the approved apply of 6 Dec: 246 units/people wait on them"
+    brain: wincent
+    state: parked
+    trigger: "Mon 7 Dec: retry `load_graph_de.py --market DE --only de.bmleh,de.bmwsb --apply`, then `load_graph_de_structure.py --market DE --apply` (both inside the owner's 6 Dec approval). Still refused: the monthly refresh of Sun 20 Dec retries them."
   - id: sendable_brief
     title: "THE MILESTONE (owner 4 Dec): by Fri 18 Dec, on 8 cases, Wincent's brief is one the owner would SEND to a client, graded by HIM"
     brain: wincent
