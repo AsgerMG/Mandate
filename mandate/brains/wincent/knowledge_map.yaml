@@ -1199,3 +1199,51 @@ markets:
       - {key: dk.ens.cea, url: 'https://ens.dk/om-os/om-energistyrelsen/organisationsdiagram-og-centre', cadence: monthly}  # centre descriptions with Ledelse names; the Energy Administration Centre runs the EUDP secretariat
       - {key: dk.eudp, url: 'https://eudp.dk/om-eudp/bestyrelsen', cadence: monthly}  # EUDP board, appointed by the climate, energy and utilities minister
       - {key: dk.eudp.sek, url: 'https://eudp.dk/om-eudp/sekretariatet', cadence: monthly}  # secretariat: sekretariatschef and team
+  SE:
+    # Sweden (6 Dec 2026), scoped by rule: budget owners -> operational arms they instruct -> funding vehicles for business finance and innovation.
+    # Built for a client case (a Swedish battery-materials recycler: pilot in Sweden, EUR 20M first commercial plant in eastern Germany).
+    # The government changed on 4 Dec 2026: regeringen.se has no organisation page for the Klimat- och näringslivsdepartementet yet (404), so only its ministers are read; its units and heads are NOT loaded.
+    # government.se answers the fetcher with HTTP 403, so the Swedish regeringen.se pages are the charts. No regional body is mapped: the case names no pilot site.
+    institutions:
+      - {key: se.stat, name: Swedish state, kind: ministry, level: national}
+      - {key: se.fm, name: "Finansdepartementet (Ministry of Finance)", kind: ministry, parent: se.stat, level: national}
+      - {key: se.fm.bol, name: "Avdelningen för bolag med statligt ägande (Department for state-owned enterprises, Ministry of Finance)", kind: division, parent: se.fm, level: national}
+      - {key: se.fm.bud, name: "Budgetavdelningen (Budget Department, Ministry of Finance)", kind: division, parent: se.fm, level: national}
+      - {key: se.kn, name: "Klimat- och näringslivsdepartementet (Ministry of Climate and Enterprise)", kind: ministry, parent: se.stat, level: national}
+      - {key: se.ud, name: "Utrikesdepartementet (Ministry for Foreign Affairs)", kind: ministry, parent: se.stat, level: national}
+      - {key: se.vinnova, name: "Vinnova (Sweden's Innovation Agency, Verket för innovationssystem)", kind: institution, parent: se.kn, level: national}
+      - {key: se.ei, name: "Energimyndigheten (Swedish Energy Agency)", kind: institution, parent: se.kn, level: national}
+      - {key: se.tv, name: "Tillväxtverket (Swedish Agency for Economic and Regional Growth)", kind: institution, parent: se.kn, level: national}
+      - {key: se.nv, name: "Naturvårdsverket (Swedish Environmental Protection Agency)", kind: institution, parent: se.kn, level: national}
+      - {key: se.almi, name: "Almi AB (Almi group: state-owned loans, advice and venture capital)", kind: institution, parent: se.stat, level: national}
+      - {key: se.ekn, name: "Exportkreditnämnden (EKN, Swedish Export Credit Agency)", kind: institution, parent: se.ud, level: national}
+      - {key: se.sek, name: "AB Svensk Exportkredit (SEK, Swedish Export Credit Corporation)", kind: institution, parent: se.stat, level: national}
+    products:
+      - {key: se.ei.industriklivet, name: "Industriklivet (Energy Agency grants for industry's climate transition: feasibility, pilot, demonstration and investments)", offered_by: se.ei, type: grant}
+      - {key: se.ei.batteri, name: "Hållbar batterivärdekedja (Energy Agency research and innovation calls for the battery value chain)", offered_by: se.ei, type: grant}
+      - {key: se.nv.klimatklivet, name: "Klimatklivet (grants for local climate investments, incl. industry and circular flows)", offered_by: se.nv, type: grant}
+      - {key: se.vinnova.impact, name: "Impact Innovation (Vinnova, Energimyndigheten and Formas: Net Zero Industry, Swedish Metals and Minerals)", offered_by: se.vinnova, type: grant}
+      - {key: se.tv.regionalfonden, name: "Regionalfonden (EU regional fund calls run by Tillväxtverket, 8.7 billion SEK 2021-2027)", offered_by: se.tv, type: grant}
+      - {key: se.almi.lan, name: "Almi loans (företagslån, grönt lån, tillväxtlån, innovationslån, exportlån, mikrolån)", offered_by: se.almi, type: loan}
+      - {key: se.ekn.kreditgaranti, name: "EKN rörelse- och investeringskreditgaranti (50% bank-risk guarantee for exporters and their subcontractors)", offered_by: se.ekn, type: guarantee}
+      - {key: se.sek.gront_lan, name: "SEK green loans (earmarked financing for investments that reduce climate and environmental impact)", offered_by: se.sek, type: loan}
+      - {key: se.sek.rorelsekapital, name: "SEK working capital and project financing for Swedish exporters", offered_by: se.sek, type: loan}
+    processes:
+      - {key: se.p.industriklivet_apply, title: "An Industriklivet application through Mina sidor", for: se.ei.industriklivet}
+      - {key: se.p.batteri_apply, title: "A battery value chain call application through Mina sidor", for: se.ei.batteri}
+      - {key: se.p.klimatklivet_apply, title: "A Klimatklivet application from idea to final report", for: se.nv.klimatklivet}
+      - {key: se.p.almi_apply, title: "An Almi loan application and what follows", for: se.almi.lan}
+      - {key: se.p.ekn_apply, title: "An EKN credit-guarantee application by the bank through EKN Online", for: se.ekn.kreditgaranti}
+    org_charts:
+      - {key: se.fm, url: 'https://www.regeringen.se/sveriges-regering/finansdepartementet/organisation/', cadence: monthly}  # Finansdepartementets organisation: two ministers, seven avdelningar (enhetscheferna carry the title departementsråd; not named)
+      - {key: se.fm.bol, url: 'https://www.regeringen.se/regeringens-politik/bolag-med-statligt-agande/forvaltningsorganisationen/', cadence: monthly}  # the state-ownership department: avdelningschef, deputy and group heads named
+      - {key: se.fm.bud, url: 'https://www.regeringen.se/sveriges-regering/finansdepartementet/budgetavdelningen/', cadence: monthly}  # Budgetavdelningen: seven units with what each handles (heads not named)
+      - {key: se.kn, url: 'https://www.regeringen.se/sveriges-regering/klimat--och-naringslivsdepartementet/', cadence: monthly}  # the department page: three ministers after the 4 Dec 2026 government; the organisation page does not exist yet (404)
+      - {key: se.ud, url: 'https://www.regeringen.se/sveriges-regering/utrikesdepartementet/', cadence: monthly}  # the department page: ministers (the department instructs EKN)
+      - {key: se.vinnova, url: 'https://www.vinnova.se/om-oss/organisation/vinnovas-ledning/', cadence: monthly}  # Vinnovas ledning: generaldirektör and avdelningschefer
+      - {key: se.ei, url: 'https://www.energimyndigheten.se/om-oss/om-energimyndigheten/organisation/', cadence: monthly}  # generaldirektör, seven avdelningar with chiefs, EUN (units below avdelning level are an image: not read)
+      - {key: se.tv, url: 'https://tillvaxtverket.se/tillvaxtverket/omtillvaxtverket/organisation/ledning.3744.html', cadence: monthly}  # ledningsgrupp: generaldirektör, deputy and the avdelningschefer
+      - {key: se.nv, url: 'https://www.naturvardsverket.se/om-oss/om-naturvardsverket/', cadence: monthly}  # five avdelningar with every enhet, its remit and enhetschef; ledningsgrupp
+      - {key: se.almi, url: 'https://www.almi.se/om-almi/organisation/almi-ab/', cadence: monthly}  # Almi AB: styrelse and koncernledning (the nine regional subsidiaries are not read)
+      - {key: se.ekn, url: 'https://www.ekn.se/om-ekn/kontakt-organisation/organisation/', cadence: monthly}  # EKN: ledning (generaldirektör, affärsområdeschefer) and styrelse
+      - {key: se.sek, url: 'https://www.sek.se/en/about-sek/corporate-governance/management/', cadence: monthly}  # SEK executive management (contact details on the page are not loaded)
