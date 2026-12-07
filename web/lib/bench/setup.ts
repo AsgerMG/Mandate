@@ -30,7 +30,9 @@ export type Deliverable = z.infer<typeof Deliverable>;
 export type Charter = Omit<z.infer<typeof CharterSchema>, "from"> & { from: Quote[] };
 export type WorkstreamDraft = Omit<z.infer<typeof WorkstreamDraftSchema>, "from"> & { from: Quote[] };
 export type SetupProposal = { charter: Charter; workstreams: WorkstreamDraft[]; questions: string[] };
-export type Workstream = WorkstreamDraft & { id: string; status: (typeof WORKSTREAM_STATUS)[number]; created_at: string };
+export type Workstream = WorkstreamDraft & { id: string; status: (typeof WORKSTREAM_STATUS)[number]; created_at: string;
+  /** the conversation that did this workstream's groundwork after setup */
+  groundwork?: string };
 
 const BLOCK = /```mandate-setup\s*\n([\s\S]*?)\n```/g;
 

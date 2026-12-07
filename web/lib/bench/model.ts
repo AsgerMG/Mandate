@@ -8,6 +8,7 @@
 // mandate. Field names follow those tables so the files can later be loaded
 // into mandate-api without a rename table.
 import type { Charter, Workstream } from "./setup";
+import type { ActionState } from "./actions";
 import { foldBoard, withoutBoard } from "./board";
 import { parseLanded, type Citation, type Landed } from "./events";
 
@@ -41,6 +42,8 @@ export type BenchMandate = {
   charter?: Charter;
   /** pa_os.md §2 "files": the streams of work under the mandate; conversations sit in one */
   workstreams?: Workstream[];
+  /** the owner's handling of each drafted action (lib/bench/actions.ts), by action key */
+  actions_state?: Record<string, ActionState>;
   created_at: string;
   updated_at: string;
 };

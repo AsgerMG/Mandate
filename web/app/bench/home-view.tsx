@@ -31,7 +31,7 @@ const GOVERNS = new Set(["ministry", "committee", "institution", "parliament", "
 
 export function HomeView({ openQ, openIn, openNode, openMarket, mandates = [], onOpenMandate, onNewMandate, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
   openQ?: string; openIn?: string[]; openNode?: string; openMarket?: string; cases: Case[];
-  mandates?: { id: string; client: string; brief: string; markets: string[]; status: string; updated_at: string }[]; onOpenMandate?: (id: string) => void; onNewMandate?: () => void; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
+  mandates?: { id: string; client: string; brief: string; markets: string[]; status: string; updated_at: string; ready?: number }[]; onOpenMandate?: (id: string) => void; onNewMandate?: () => void; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
 }) {
   const [figs, setFigs] = useState<Figures[] | null>(null);
   const [market, setMarket] = useState(openMarket && MARKET_NAME[openMarket] ? openMarket : "DE");
@@ -115,7 +115,7 @@ export function HomeView({ openQ, openIn, openNode, openMarket, mandates = [], o
                 <span className="mb-chain__kind">{m.status}{m.markets.length ? ` · ${m.markets.join(" · ")}` : ""}</span>
                 <span className="bench-home__unitname">{m.client}</span>
                 {m.brief && <span className="bench-home__unitremit">{m.brief.length > 140 ? `${m.brief.slice(0, 139)}…` : m.brief}</span>}
-                <span className="bench-home__unitcount">updated {m.updated_at.slice(0, 10)}</span>
+                <span className="bench-home__unitcount">{m.ready ? <b className="bench-ws-card__ask">{m.ready} ready for you · </b> : null}updated {m.updated_at.slice(0, 10)}</span>
               </button>
             ))}
           </div>

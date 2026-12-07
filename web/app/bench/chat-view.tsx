@@ -4,6 +4,7 @@
 // panel (what landed and sources for a brain; proposals for the interviewer).
 // The conversation lives on the server: this view loads it, streams a turn,
 // re-attaches to a turn still running after a reload, and stops it for real.
+import { withoutActions } from "@/lib/bench/actions";
 import { LiveMapView } from "./live-map";
 import { emptyMap, mergeMap, type LiveMap } from "@/lib/bench/livemap";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -347,7 +348,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
                     <div className="bench-avatar" data-agent={conv.agent}>{who.charAt(0)}</div>
                     <div className="bench-reply">
                       <p className="bench-reply__who">{who}</p>
-                      {m.text ? (isInterviewer ? <Markdown text={withoutProposals(m.text)} cites={allCites} /> : <ReplyBody text={withoutBoard(m.text)} cites={allCites} />)
+                      {m.text ? (isInterviewer ? <Markdown text={withoutProposals(m.text)} cites={allCites} /> : <ReplyBody text={withoutActions(withoutBoard(m.text))} cites={allCites} />)
                         : busy && i === conv.messages.length - 1 ? <p className="bench-working"><Typing />{plainLabel(busy.label)}</p> : null}
                       {busy && i === conv.messages.length - 1 && m.text && <p className="bench-working bench-working--after"><Typing />{plainLabel(busy.label)}</p>}
                       {!isInterviewer && i === conv.messages.length - 1 && <LiveMapView map={liveMap} running={!!busy} />}

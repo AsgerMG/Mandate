@@ -10,6 +10,8 @@ import {
 } from "@/lib/bench/model";
 import { api, when } from "./api";
 import { Markdown } from "./markdown";
+import { ReadyForYou } from "./ready-view";
+import type { ActionView } from "@/lib/bench/actions";
 import { SETUP_PROMPT, WORKSTREAM_STATUS, type Charter, type Quote, type SetupProposal, type Workstream } from "@/lib/bench/setup";
 
 type Card = { mandate: BenchMandate; conversations: number; decisions: string[]; steps: string[]; counts: { decisions: number; steps: number; flags: number; watches: number }; last_activity: string };
@@ -137,6 +139,8 @@ export function MandateForm({ initial, onSaved, onCancel }: { initial?: BenchMan
 type MandateData = {
   mandate: BenchMandate; rollup: Rollup; streams: Record<string, Rollup>; conversations: ConversationSummary[];
   setup: { conversation: string; running: boolean; proposal: SetupProposal | null; error: string | null; summary: string } | null;
+  actions: ActionView[];
+  groundwork: Record<string, { conversation: string; state: "queued" | "running" | "done" | "none"; place?: number; error?: string }>;
 };
 
 export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, onNewConversation, onEdit, refreshKey }: {
@@ -151,7 +155,8 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
   useEffect(() => { load(); }, [load, refreshKey]);
   // while the setup is being drafted, look again every few seconds
   const drafting = !!data?.setup?.running;
-  useEffect(() => { if (!drafting) return; const t = setInterval(load, 4000); return () => clearInterval(t); }, [drafting, load]);
+  const working = Object.values(data?.groundwork ?? {}).some((g) => g.state === "queued" || g.state === "running");
+  useEffect(() => { if (!drafting && !working) return; const t = setInterval(load, drafting ? 4000 : 15000); return () => clearInterval(t); }, [drafting, working, load]);
   if (err) return <section className="bench-page"><div className="bench-alert"><p>{err}</p></div></section>;
   if (!data) return <section className="bench-page"><div className="bench-skel h-24" /><div className="bench-skel mt-6 h-64" /></section>;
   const { mandate: m, conversations } = data;
@@ -161,6 +166,9 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
 
   const general = conversations.filter((c) => !c.workstream_id || !streams.some((w) => w.id === c.workstream_id));
   const lead = m.brains[0] ?? "wincent";
+  const streamTitle = (sid: string | null) => streams.find((w) => w.id === sid)?.title ?? "General";
+  const noGroundwork = streams.filter((w) => w.status === "active" && !data.groundwork[w.id]);
+  async function startGroundwork() { await api("/api/bench/mandates/groundwork", { json: { id: m.id } }); load(); }
   return (
     <section className="bench-page bench-mandate">
       <header className="bench-mandate__head">
@@ -181,6 +189,15 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
         </div>
       )}
 
+      <ReadyForYou mandateId={m.id} actions={data.actions} streamTitle={streamTitle} onChanged={load} onOpenConversation={onOpenConversation} />
+      {noGroundwork.length > 0 && (
+        <div className="bench-mandate__asks">
+          <p className="bench-eyebrow">Groundwork not started</p>
+          <p className="text-[14px]">{noGroundwork.length} {noGroundwork.length === 1 ? "workstream has" : "workstreams have"} no groundwork yet. The brains research each one (who decides down to the unit, the route, the political side, the media) and draft the actions for you.</p>
+          <button className="bench-btn bench-btn--small mt-3" onClick={() => void startGroundwork()}>Start the groundwork</button>
+        </div>
+      )}
+
       {streams.length === 0 ? <SetupCard m={m} setup={data.setup} onChanged={load} onOpenConversation={onOpenConversation} /> : (
         <div className="bench-mandate__block">
           <p className="bench-eyebrow">Workstreams</p>
@@ -189,12 +206,18 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
               const r = data.streams[w.id];
               const n = conversations.filter((c) => c.workstream_id === w.id).length;
               const next = w.deliverables.filter((d) => d.due).sort((a, b) => (a.due ?? "").localeCompare(b.due ?? ""))[0];
+              const gw = data.groundwork[w.id];
+              const ready = data.actions.filter((a) => a.workstream === w.id && (!a.state || a.state.status === "ready")).length;
               return (
                 <button key={w.id} type="button" className="bench-ws-card" data-status={w.status} onClick={() => onOpenWorkstream(w.id)}>
                   <span className="mb-chain__kind">{BRAIN_LABEL[w.brain]}{w.status !== "active" ? ` · ${w.status}` : ""}</span>
                   <span className="bench-ws-card__title">{w.title}</span>
                   <span className="bench-ws-card__goal">{w.goal.length > 150 ? `${w.goal.slice(0, 149)}…` : w.goal}</span>
                   <span className="bench-ws-card__foot">
+                    {ready > 0 && <b className="bench-ws-card__ask">{ready} ready for you</b>}
+                    {gw?.state === "running" && <b className="bench-ws-card__gw">groundwork running…</b>}
+                    {gw?.state === "queued" && <span className="bench-ws-card__gw">groundwork queued{gw.place ? ` (#${gw.place})` : ""}</span>}
+                    {gw?.state === "done" && gw.error && <span className="bench-ws-card__gw">groundwork stopped: {gw.error.slice(0, 60)}</span>}
                     {r?.questions.length ? <b className="bench-ws-card__ask">{r.questions.length} questions for you</b> : null}
                     <span>{n} {n === 1 ? "conversation" : "conversations"}</span>
                     {next && <span>next due {next.due}</span>}
@@ -324,6 +347,7 @@ function SetupReview({ m, setup, onApplied, onRedo, onOpenConversation }: { m: B
   const [charter, setCharter] = useState<Charter>(p.charter);
   const [streams, setStreams] = useState(p.workstreams.map((w) => ({ ...w, on: true })));
   const [saving, setSaving] = useState(false);
+  const [startWork, setStartWork] = useState(true);
   const [err, setErr] = useState<string | null>(null);
   const missing = [...p.charter.from, ...p.workstreams.flatMap((w) => w.from)].filter((q) => !q.found).length;
   async function apply() {
@@ -333,6 +357,8 @@ function SetupReview({ m, setup, onApplied, onRedo, onOpenConversation }: { m: B
         id: m.id, charter, workstreams: streams.filter((w) => w.on).map((w) => { const rest: Partial<typeof w> = { ...w }; delete rest.on; return rest; }),
         ...(charter.markets.length ? { markets: charter.markets } : {}), ...(charter.objectives && !m.brief ? { brief: charter.objectives.slice(0, 4000) } : {}),
       } });
+      // the brains start the analyst work at once, one workstream at a time
+      if (startWork) await api("/api/bench/mandates/groundwork", { json: { id: m.id } });
       onApplied();
     } catch (e) { setErr((e as Error).message); setSaving(false); }
   }
@@ -375,6 +401,7 @@ function SetupReview({ m, setup, onApplied, onRedo, onOpenConversation }: { m: B
       {err && <div className="bench-alert"><p>{err}</p></div>}
       <div className="bench-setup__go">
         <button className="bench-btn" disabled={saving || !streams.some((w) => w.on)} onClick={() => void apply()}>{saving ? "Applying…" : `Apply: ${streams.filter((w) => w.on).length} workstreams`}</button>
+        <label className="bench-setup__start"><input type="checkbox" checked={startWork} onChange={(e) => setStartWork(e.target.checked)} /> and start the groundwork on each workstream</label>
         <button className="bench-link" onClick={onRedo}>Draft again</button>
       </div>
     </div>
@@ -408,6 +435,9 @@ function WorkstreamPage({ m, w, data, onBack, onOpenConversation, onNew, onChang
         </div>
       </header>
 
+      {data.groundwork[w.id]?.state === "running" && <p className="bench-note">{BRAIN_LABEL[w.brain]} is doing the groundwork now: who decides down to the unit, the route, the political side, the media; the actions land here. <button className="bench-link" onClick={() => onOpenConversation(data.groundwork[w.id].conversation)}>watch</button></p>}
+      {data.groundwork[w.id]?.state === "queued" && <p className="bench-note">Groundwork queued{data.groundwork[w.id].place ? ` (#${data.groundwork[w.id].place} in line)` : ""}: the workstreams run one at a time.</p>}
+      <ReadyForYou mandateId={m.id} actions={data.actions.filter((a) => a.workstream === w.id)} onChanged={onChanged} onOpenConversation={onOpenConversation} />
       {r && r.questions.length > 0 && (
         <div className="bench-mandate__asks">
           <p className="bench-eyebrow">{BRAIN_LABEL[w.brain]} needs from you</p>

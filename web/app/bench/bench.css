@@ -690,3 +690,27 @@ button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px
 .bench-quotes { margin: .35rem 0 .2rem; }
 .bench-quotes > summary { cursor: pointer; font-size: 12px; color: #2f7a4f; }
 .bench-quotes > summary[data-found="no"] { color: #a4472f; font-weight: 600; }
+
+/* Ready for you (ready-view.tsx) */
+.bench-ready { margin-bottom: 1.6rem; }
+.bench-ready__list { margin-top: .5rem; display: grid; gap: .6rem; }
+.bench-ready__item { padding: .85rem 1rem; border: 1px solid #e4dccb; border-radius: 12px; background: #fff; }
+.bench-ready__item[data-status="sent"], .bench-ready__item[data-status="dropped"] { opacity: .6; }
+.bench-ready__line { display: flex; gap: .8rem; align-items: flex-start; }
+.bench-ready__kind { flex: none; min-width: 4.6rem; text-align: center; font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; padding: .22rem .4rem; border-radius: 6px; background: #f4eddd; color: #6b5a3a; }
+.bench-ready__kind[data-kind="email"] { background: #e8eef8; color: #2b4a7a; }
+.bench-ready__kind[data-kind="brief"] { background: #f1e9f6; color: #5d3b78; }
+.bench-ready__kind[data-kind="meeting"], .bench-ready__kind[data-kind="call"] { background: #e6f2ea; color: #2f6a45; }
+.bench-ready__title { font-weight: 600; color: #1f2a44; font-size: 14px; line-height: 1.4; }
+.bench-ready__who { font-size: 12.5px; color: #4a5468; margin-top: .1rem; }
+.bench-ready__why { font-size: 13px; color: #5b6478; margin-top: .3rem; line-height: 1.45; }
+.bench-ready__meta { margin-top: .4rem; display: flex; gap: .8rem; flex-wrap: wrap; font-size: 12px; color: #8a7a5c; }
+.bench-ready__meta .bench-link { font-size: 12px; }
+.bench-ready__done { color: #2f7a4f; }
+.bench-ready__draft { margin-top: .8rem; display: grid; gap: .5rem; border-top: 1px solid #eee6d6; padding-top: .7rem; }
+.bench-ready__draft input, .bench-ready__draft textarea { width: 100%; border: 1px solid #e4dccb; border-radius: 8px; padding: .5rem .65rem; font-size: 13px; background: #fffdf8; line-height: 1.5; }
+.bench-ready__channel { font-size: 12px; color: #4a5468; word-break: break-all; }
+.bench-ready__btns { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+.bench-ready__src { font-size: 11.5px; color: #8a7a5c; display: flex; gap: .5rem; flex-wrap: wrap; }
+.bench-ws-card__gw { color: #8a5a12; }
+.bench-setup__start { font-size: 13px; color: #4a5468; display: flex; gap: .4rem; align-items: center; }

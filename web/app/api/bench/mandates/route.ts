@@ -10,6 +10,25 @@ import { listFiles, textPath } from "@/lib/bench/mandatefiles";
 import { readFileSync, existsSync } from "node:fs";
 import { z } from "zod";
 import { updateConversation } from "@/lib/bench/store";
+import { ACTION_STATUS, actionKey, parseActions, type ActionView } from "@/lib/bench/actions";
+import { pump, queueState } from "@/lib/bench/queue";
+
+/** Every action the brains drafted in this mandate's conversations (the latest block of each), with the owner's status. */
+function actionsOf(m: BenchMandate, convs: ReturnType<typeof listConversations>): ActionView[] {
+  const out: ActionView[] = [];
+  for (const c of convs) {
+    if (c.kind === "setup") continue;
+    const reply = [...c.messages].reverse().find((x) => x.role === "agent" && x.text && x.text.includes("```mandate-actions"));
+    if (!reply) continue;
+    for (const a of parseActions(reply.text).actions) {
+      const key = actionKey(c.id, a);
+      out.push({ ...a, key, conversation: c.id, workstream: c.workstream_id ?? null, state: m.actions_state?.[key] ?? null });
+    }
+  }
+  return out;
+}
+const openActions = (list: ActionView[]) => list.filter((a) => !a.state || a.state.status === "ready").length;
+
 
 /** The latest setup conversation's proposal, its quotes checked against the mandate's files. */
 function setupOf(id: string, convs: ReturnType<typeof listConversations>) {
@@ -40,7 +59,10 @@ export async function GET(req: Request): Promise<Response> {
     const convs = listConversations({ mandate_id: id });
     const work = convs.filter((c) => c.kind !== "setup");
     const byStream = Object.fromEntries((m.workstreams ?? []).map((w) => [w.id, rollup(work.filter((c) => c.workstream_id === w.id))]));
-    return json({ mandate: m, rollup: rollup(work), streams: byStream, setup: setupOf(id, convs), conversations: work.map((c) => summarise(c, isRunning(c.id))) });
+    pump(); // a restarted server resumes the groundwork queue
+    const groundwork = Object.fromEntries((m.workstreams ?? []).filter((w) => w.groundwork).map((w) => [w.id, { conversation: w.groundwork!, ...queueState(w.groundwork!) }]));
+    return json({ mandate: m, rollup: rollup(work), streams: byStream, setup: setupOf(id, convs), actions: actionsOf(m, work), groundwork,
+      conversations: work.map((c) => summarise(c, isRunning(c.id))) });
   }
   const all = listConversations();
   return json({
@@ -48,7 +70,7 @@ export async function GET(req: Request): Promise<Response> {
       const convs = all.filter((c) => c.mandate_id === m.id);
       const r = rollup(convs);
       return {
-        mandate: m, conversations: convs.length,
+        mandate: m, conversations: convs.length, ready: openActions(actionsOf(m, convs)),
         decisions: r.decisions.slice(-3).map((d) => d.text), steps: r.steps.slice(-3).map((d) => d.text),
         counts: { decisions: r.decisions.length, steps: r.steps.length, flags: r.flags.length, watches: r.watches.length },
         last_activity: r.last_activity && r.last_activity > m.updated_at ? r.last_activity : m.updated_at,
@@ -87,6 +109,16 @@ export async function PATCH(req: Request): Promise<Response> {
     const c = updateConversation(body.moveConversation, (x) => { if (x.mandate_id === m.id) x.workstream_id = ws; });
     return c ? json({ ok: true }) : fail("no such conversation", 404);
   }
+  // the owner's handling of a drafted action: sent (by him), later, dropped; an edited draft is kept with it
+  if (typeof body.action === "string") {
+    const status = String(body.status ?? "");
+    if (!/^[0-9a-f]{16}$/.test(body.action) || !(ACTION_STATUS as readonly string[]).includes(status)) return fail("bad action or status");
+    const st = { status: status as (typeof ACTION_STATUS)[number], at: nowIso(),
+      ...(typeof body.body === "string" ? { body: body.body.slice(0, 20000) } : {}), ...(typeof body.subject === "string" ? { subject: body.subject.slice(0, 300) } : {}) };
+    const next: BenchMandate = { ...m, actions_state: { ...(m.actions_state ?? {}), [body.action]: st } };
+    saveMandate(next);
+    return json({ ok: true });
+  }
   const v = validateMandateInput(body, true);
   if (!v.ok) return fail(v.error);
   const extra: Partial<BenchMandate> = {};
@@ -96,7 +128,7 @@ export async function PATCH(req: Request): Promise<Response> {
     extra.charter = c.data;
   }
   if (body.workstreams !== undefined) {
-    const W = z.array(WorkstreamDraftSchema.extend({ id: z.string().max(60).optional(), status: z.enum(WORKSTREAM_STATUS).optional(), created_at: z.string().max(40).optional() })).max(12);
+    const W = z.array(WorkstreamDraftSchema.extend({ id: z.string().max(60).optional(), status: z.enum(WORKSTREAM_STATUS).optional(), created_at: z.string().max(40).optional(), groundwork: z.string().max(60).optional() })).max(12);
     const w = W.safeParse(body.workstreams);
     if (!w.success) return fail(`workstreams: ${w.error.issues[0]?.message}`);
     const now = nowIso();
