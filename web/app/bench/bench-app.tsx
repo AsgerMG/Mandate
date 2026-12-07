@@ -20,7 +20,7 @@ import { KnowledgeView } from "./knowledge-view";
 type Route =
   | { v: "chat"; id: string | null; brain?: Brain; mandateId?: string | null; board?: boolean }
   | { v: "mandates" } | { v: "mandate-new" } | { v: "mandate"; id: string } | { v: "mandate-edit"; id: string }
-  | { v: "home"; q?: string } | { v: "needs" } | { v: "interviews" } | { v: "feedback" } | { v: "review"; id: string | null; board?: boolean } | { v: "runs"; file: string | null } | { v: "playbooks"; file: string | null } | { v: "progress" } | { v: "knowledge" };
+  | { v: "home"; q?: string; in?: string[] } | { v: "needs" } | { v: "interviews" } | { v: "feedback" } | { v: "review"; id: string | null; board?: boolean } | { v: "runs"; file: string | null } | { v: "playbooks"; file: string | null } | { v: "progress" } | { v: "knowledge" };
 
 function parseRoute(hash: string): Route {
   const [p, q = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -33,7 +33,7 @@ function parseRoute(hash: string): Route {
   // the bench opens on Home: what the map knows, a box to find who decides, your cases
   if (!parts.length) return { v: "home" };
   switch (parts[0]) {
-    case "home": return { v: "home", q: qs.get("q") ?? undefined };
+    case "home": return { v: "home", q: qs.get("q") ?? undefined, in: qs.get("in")?.split(" › ").filter(Boolean) };
     case "needs": return { v: "needs" };
     case "c": return { v: "chat", id: parts[1] ?? null, board: parts[2] === "board" };
     case "new": return { v: "chat", id: null, brain: BRAINS.includes(parts[1] as Brain) ? (parts[1] as Brain) : undefined, mandateId: qs.get("m") };
@@ -256,7 +256,7 @@ export function BenchApp() {
       {route.v !== "chat" && !reviewing && (
         <main className="bench-wide">
           {route.v === "home" && (
-            <HomeView key={route.q ?? ""} openQ={route.q} cases={brainChats} needCount={needCount} onOpenCase={(id) => go(`#/c/${id}`)}
+            <HomeView key={`${route.q ?? ""}|${(route.in ?? []).join("|")}`} openQ={route.q} openIn={route.in} cases={brainChats} needCount={needCount} onOpenCase={(id) => go(`#/c/${id}`)}
               onNewCase={() => go(`#/new/${activeBrain}`)} onNeeds={() => go("#/needs")} />
           )}
           {route.v === "mandates" && <MandatesHome refreshKey={refreshKey} onOpen={(id) => go(`#/m/${id}`)} onNew={() => go("#/mandates/new")} />}

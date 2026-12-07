@@ -985,7 +985,7 @@ function ChainView({ h, ctx, people }: { h: Hierarchy; ctx: Ctx; people?: Instit
         {runs.length > 0 && <p className="mb-chain__runs"><span>Runs</span>{runs.map((r) => (
           <span key={r.id} className="mb-chain__run" data-status={r.status}>{r.label}{r.status ? ` · ${DOOR_LABEL[r.status]}` : ""}</span>))}</p>}
         <div className="mb-chain__foot">{t.status && <Status status={t.status} label={DOOR_LABEL[t.status]} />}<Cites cite={t.cite} cites={ctx.cites} />
-          <a className="mb-chain__open" href={`/bench#/home?q=${encodeURIComponent(t.label)}`} target="_blank" rel="noopener" title="See this unit in the full map: who sits above it, who else is there">Open in the map ›</a></div>
+          <a className="mb-chain__open" href={`/bench#/home?q=${encodeURIComponent(t.label)}&in=${encodeURIComponent(above.map((n) => n.label).join(" › "))}`} target="_blank" rel="noopener" title="See this unit in the full map: who sits above it, who else is there">Open in the map ›</a></div>
       </div>
       {h.explains && <p className="mb-flow__cap mb-chain__why">{h.explains}</p>}
     </figure>

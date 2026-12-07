@@ -4,6 +4,7 @@
 // at once as an org chain down to the unit and the people there; your cases; a way to start one.
 import { useEffect, useMemo, useState } from "react";
 import { api } from "./api";
+import { chainMatch, goodMatch } from "@/lib/bench/chainmatch";
 
 type Figures = { market: string; bodies: number; units: number; people: number; remits: number };
 type Node = { key: string; parent: string | null; kind: string; name: string; remit?: string };
@@ -28,8 +29,8 @@ const short = (s: string, n = 42) => (s.length > n ? `${s.slice(0, n - 1)}…` :
 /** At a market's top, the bodies that decide come first, then the banks and agencies that deliver. */
 const GOVERNS = new Set(["ministry", "committee", "institution", "parliament", "government"]);
 
-export function HomeView({ openQ, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
-  openQ?: string; cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
+export function HomeView({ openQ, openIn, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
+  openQ?: string; openIn?: string[]; cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
 }) {
   const [figs, setFigs] = useState<Figures[] | null>(null);
   const [market, setMarket] = useState("DE");
@@ -46,26 +47,32 @@ export function HomeView({ openQ, cases, needCount, onOpenCase, onNewCase, onNee
       .then((d) => { if (live) setDrill(d); }).catch(() => { if (live) setDrill(null); });
     return () => { live = false; };
   }, [market, drillNode]);
-  // Opened from a case's org chain (#/home?q=<unit>): find that unit in whichever market holds it, open it in the map.
+  // Opened from a case's org chain (#/home?q=<unit>&in=<the bodies above it>): look for that unit in every market,
+  // rank by how well the name AND the chain above it agree, and open the map on it only when the match is good.
+  const [closest, setClosest] = useState(false);
   useEffect(() => {
     if (!openQ || openQ.trim().length < 2) return;
     let live = true;
-    const want = openQ.trim().toLowerCase();
     Promise.all(Object.keys(MARKET_NAME).map((m) => api<{ results?: Result[] }>(`/api/bench/explore?market=${m}&q=${encodeURIComponent(openQ)}`)
-      .then((r) => ({ m, results: r.results ?? [] })).catch(() => ({ m, results: [] as Result[] }))))
+      .then((r) => (r.results ?? []).map((res) => ({ m, res }))).catch(() => [] as { m: string; res: Result }[])))
       .then((all) => {
         if (!live) return;
-        const score = (x: { results: Result[] }) => x.results.length === 0 ? -1
-          : (x.results.some((r) => r.unit.name.toLowerCase() === want) ? 4 : 0) + (x.results[0].people.length ? 2 : 0) + 1;
-        const best = [...all].sort((a, b) => score(b) - score(a))[0];
+        const ranked = all.flat().map((x) => ({ ...x, ...chainMatch(openQ, openIn ?? [], x.res) })).sort((a, b) => b.score - a.score);
         setQ(openQ); setAsked(openQ);
-        if (!best || best.results.length === 0) { setResults([]); return; }
-        const hit = best.results.find((r) => r.unit.name.toLowerCase() === want) ?? best.results[0];
-        setMarket(best.m); setResults(best.results); setDrillNode(hit.unit.key);
-        setTimeout(() => document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+        const best = ranked[0];
+        if (!best) { setResults([]); return; }
+        const good = goodMatch(best);
+        setClosest(!good);
+        if (!good) { setResults([]); return; }
+        setMarket(best.m);
+        setResults(ranked.filter((x) => x.m === best.m).map((x) => x.res));
+        {
+          setDrillNode(best.res.unit.key);
+          setTimeout(() => document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+        }
       });
     return () => { live = false; };
-  }, [openQ]);
+  }, [openQ, openIn]);
   const openInMap = (key: string) => { setDrillNode(key); document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   useEffect(() => { api<{ markets: Figures[] }>("/api/bench/figures").then((r) => setFigs(r.markets)).catch(() => setFigs([])); }, []);
@@ -73,7 +80,7 @@ export function HomeView({ openQ, cases, needCount, onOpenCase, onNewCase, onNee
 
   const search = async (topic: string, m = market) => {
     const t = topic.trim(); if (t.length < 2) return;
-    setQ(t); setAsked(t); setBusy(true); setErr(null); setResults(null);
+    setClosest(false); setQ(t); setAsked(t); setBusy(true); setErr(null); setResults(null);
     try {
       const r = await api<{ results?: Result[]; error?: string }>(`/api/bench/explore?market=${m}&q=${encodeURIComponent(t)}`);
       if (r.error) setErr(r.error); else setResults(r.results ?? []);
@@ -115,8 +122,9 @@ export function HomeView({ openQ, cases, needCount, onOpenCase, onNewCase, onNee
           <button key={x} type="button" className="bench-home__chip" onClick={() => void search(x)}>{x}{i < 2 ? "" : ""}</button>))}</p>
 
         {err && <p className="bench-note">{err}</p>}
-        {results && results.length === 0 && <p className="bench-note">Nothing in the {MARKET_NAME[market]} map matches “{asked}”. Try the name of the body or the programme.</p>}
-        {results && results.length > 0 && (
+        {results && results.length === 0 && closest && <p className="bench-note">“{asked}” is not in the map under the name the case uses{openIn?.length ? ` (under ${openIn.join(" › ")})` : ""}. Search it by its official name, or open the body above it below.</p>}
+        {results && results.length === 0 && !closest && <p className="bench-note">Nothing in the {MARKET_NAME[market]} map matches “{asked}”. Try the name of the body or the programme.</p>}
+                {results && results.length > 0 && (
           <div className="bench-home__results">
             {results.slice(0, 3).map((r) => (
               <div key={r.unit.key} className="mb mb-chain bench-home__result">
