@@ -9,7 +9,8 @@ export type MapEvent = { t: "map"; id: string; lookup?: string; nodes?: MapNode[
 
 const MARKET: Record<string, string> = { DE: "Germany", FR: "France", IT: "Italy", UK: "the UK", GB: "the UK", EU: "the EU" };
 const LOOKUPS = new Set(["institution_tree", "stakeholders"]);
-const KEEP = 14; // nodes per lookup: the matches and their chains, never a whole ministry
+const KEEP = 14;
+const NEW_UNITS = 3; // new units one people lookup may add // nodes per lookup: the matches and their chains, never a whole ministry
 
 /** The line shown while a lookup runs, or null when the tool is not a map lookup. */
 export function lookupLabel(tool: string, args: Record<string, unknown>): string | null {
@@ -67,12 +68,21 @@ export function mergeMap(m: LiveMap, ev: MapEvent): LiveMap {
     else nodes[i] = { ...nodes[i], parent: nodes[i].parent ?? n.parent, match: nodes[i].match || n.match };
   }
   // a person in a unit no lookup has drawn yet: the unit hangs under the body the lookup was about
+  // A people lookup on a whole ministry returns every unit head (HR, budget, legal...): attach people to units the
+  // map already shows, and add at most NEW_UNITS new units per lookup (the tool lists the most relevant first).
   const root = ev.nodes?.[0]?.key ?? null;
-  for (const p of ev.people ?? []) {
+  const known = new Set(at.keys());
+  const added = new Set<string>();
+  const take = (ev.people ?? []).filter((p) => {
+    if (known.has(p.unit_key) || added.has(p.unit_key)) return true;
+    if (added.size >= NEW_UNITS) return false;
+    added.add(p.unit_key); return true;
+  });
+  for (const p of take) {
     if (!at.has(p.unit_key)) { at.set(p.unit_key, nodes.length); nodes.push({ key: p.unit_key, parent: p.unit_key === root ? null : root, name: p.unit, kind: "unit" }); order.push(p.unit_key); }
   }
   const seen = new Set(m.people.map((p) => `${p.unit_key}|${p.holder}`));
-  const people = [...m.people, ...(ev.people ?? []).filter((p) => !seen.has(`${p.unit_key}|${p.holder}`))];
+  const people = [...m.people, ...take.filter((p) => !seen.has(`${p.unit_key}|${p.holder}`))];
   return { nodes, people, pending, order };
 }
 

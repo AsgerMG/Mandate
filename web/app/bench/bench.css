@@ -603,7 +603,7 @@ button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px
 .bench-livemap__row[data-new] > a { background: #fbf1d9; transition: background 1.5s; }
 .bench-livemap__row[data-match] .bench-livemap__name { font-weight: 600; }
 .bench-livemap__elbow { color: #c9bb9c; }
-.bench-livemap__kind { font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: #9a8b6c; min-width: 5.5rem; }
+.bench-livemap__kind { font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: #9a8b6c; flex: none; }
 .bench-livemap__person { margin: .05rem 0 .2rem; font-size: .84rem; color: #1f2a44; animation: lm-in .45s ease-out both; }
 .bench-livemap__pending { margin-top: .35rem; font-size: .82rem; color: #8a7a5c; font-style: italic; animation: lm-pulse 1.4s ease-in-out infinite; }
 @keyframes lm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }

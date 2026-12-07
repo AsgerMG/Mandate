@@ -32,4 +32,10 @@ describe("live map", () => {
       { holder: "P.-F. Fournier", role: "Executive Director", unit: "Direction Innovation", unit_key: "fr.bpi.inno" }] }) });
     expect(mapRows(m).map((r) => `${r.depth}:${r.node.name}`)).toEqual(["0:Bpifrance", "1:Direction Innovation"]);
   });
+  it("keeps a ministry-wide people lookup to the units on the map plus three", () => {
+    let m = mergeMap(emptyMap(), { t: "map", id: "a", done: true, ...mapFound("institution_tree", tree) });
+    const heads = ["HR", "Budget", "Legal", "IT", "Audit"].map((u, i) => ({ holder: `H${i}`, role: "Head", unit: u, unit_key: `de.bmwe.${u}` }));
+    m = mergeMap(m, { t: "map", id: "b", done: true, ...mapFound("stakeholders", { institution: "de.bmwe", name: "BMWE", people: [...heads, { holder: "Dr. Alm", role: "Head of Unit I B 3", unit: "Unit I B 3", unit_key: "de.bmwe.i.b3" }] }) });
+    expect(m.people.map((p) => p.holder)).toEqual(["H0", "H1", "H2", "Dr. Alm"]);
+  });
 });
