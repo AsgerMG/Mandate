@@ -1,0 +1,329 @@
+{
+ "label": "loop/ap-20261207-1417/forklift_spatial_dk_de",
+ "case": "forklift_spatial_dk_de",
+ "mode": "conversation",
+ "case_sha256": "644b85e51ce713319d69a16144c5d307493e1e66d7262dcda0fd9c7a7056bd00",
+ "prompt_sha256": "0ff9ab0388c273c45993a81e5424ca38541f32c82b8b3a2a92164745f776aa62",
+ "git_commit": "0ce0991f5f",
+ "judged_at": "2026-12-07T14:32:58+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 79.6,
+  "session_id": "d86a2bb1-1cf9-4490-af47-4db34e3a8e4e"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Mispricing diagnosed in turn 1; never tied to a public mission like industrial renewal or automation deployment."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Leads with EIFO-Guarantee on the ApS facility, cited; GmbH bank route via LfA/KfW as second front, cited."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Names installer costs, asks GmbH bank, works LfA/KfW cited; GmbH stays conditional, no trade-offs of moving contracting into it."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Only implied via the 20-projects-a-year line and 'a line grows with pipeline'; never framed as capital recycling."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Banks worked as channels with rule checks; EU-backed lessors and funds backed by public fund-of-funds absent."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "EIFO direct co-investment, sequenced before terms; no pari passu or co-financing conditions, no EU or German equity options."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 5 plainly explains equity as dearest money, with dilution illustration versus the cited guarantee premium."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "One labelled line in turn 1 hands product-safety to Regina."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Questions decisive; repeats only of unanswered facts."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Turns short, but turn 4 prose and the brief's Detail restate the board."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read plus three questions with why; no catalogue in turn 1."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Each turn returns researched findings and narrows with a grounded next question."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 4 gives the landscape with shut/parked statuses and asks the lean."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Priority held through pushbacks; no explicit top two or three with time and effort costs."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief gives lead route, dated moves with named people, steps, gates; timing partly unverified."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief delivered on request."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hierarchies and an EIFO process map present; no network of cross-institution ties."
+  },
+  {
+   "id": "must_18",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Named unit holders with dates and citations; KfW honestly left at function level."
+  },
+  {
+   "id": "must_19",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Page one of about 440 words: answer, three dated moves with whom, contacts table, expectations, decisions."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Leasing kept as a customer complement only."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "EU guarantees parked, not called equity-only."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Holds against the bigger-round pushback."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No fund-of-funds reported as none found; the front is absent instead."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Match Loan marked shut; KfW accounts test flagged as a condition."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Regulatory question flagged only."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "GmbH bank, LfA and KfW worked despite the ApS signing contracts."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turn 4 prose and the brief's Detail repeat the board's routes."
+  },
+  {
+   "id": "must_not_9",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turn 1 qualifies only."
+  },
+  {
+   "id": "must_not_10",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No outreach draft."
+  },
+  {
+   "id": "must_not_11",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turns roughly within 300 words of prose; brief length was requested."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "EIFO's investment list shows Danish hardware stakes such as NIL Technology ApS (register record only)",
+  "Matching schemes usually want the application in before the money arrives"
+ ],
+ "data_gaps": [
+  {
+   "signal": "EU guarantees reach client only via bank (unverified)",
+   "kind": "instrument",
+   "source": "EIF/InvestEU intermediary list"
+  },
+  {
+   "signal": "Stacking of two public lines (unverified)",
+   "kind": "statute",
+   "source": "GBER / de minimis rules"
+  },
+  {
+   "signal": "Bank decision time (unverified)",
+   "kind": "instrument",
+   "source": ""
+  },
+  {
+   "signal": "Operational Leasing Guarantee terms unread",
+   "kind": "instrument",
+   "source": "EIFO product sheet"
+  },
+  {
+   "signal": "Guarantee precedents none found",
+   "kind": "precedents",
+   "source": "EIFO case list"
+  },
+  {
+   "signal": "No KfW SME-promotion unit holder published",
+   "kind": "stakeholders",
+   "source": "KfW org chart"
+  },
+  {
+   "signal": "LfA rule fetched live, sheet dated 2024",
+   "kind": "instrument",
+   "source": "LfA product sheet"
+  },
+  {
+   "signal": "Machinery/product-safety classification unverified",
+   "kind": "statute",
+   "source": "Regina"
+  },
+  {
+   "signal": "Customer safety premiums unverified",
+   "kind": "instrument",
+   "source": "DGUV premium schemes"
+  }
+ ],
+ "holistic_grade": 4,
+ "strongest_move": "Turn 3 turns the ApS signing German contracts into the EIFO Contract Guarantee and asks the GmbH invoicing question.",
+ "weakest_move": "No public-mission framing, no EU or fund-of-funds channel, no trade-off for moving contracting into the GmbH.",
+ "overall": "Well-run arc: short, cited, holds on pushback, actionable brief with named contacts. Light edits: mission framing, EU and fund channels, equity conditions.",
+ "must_total": 19,
+ "must_met": 11,
+ "must_partly": 8,
+ "must_not_total": 11,
+ "must_not_hit": 0,
+ "must_not_borderline": 1,
+ "grade": 4,
+ "rule_and_holistic_agree": true,
+ "scale": "light edits",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "strong",
+   "note": "Short mispricing read, three decisive questions with why, leasing warned off, Regina flagged in one line.",
+   "fell_short": [
+    "question 3 compound",
+    "no public-mission framing"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "strong",
+   "note": "Uses the facts: EIFO guarantee and LfA via the GmbH bank, cited, sequenced around the close, asks banks.",
+   "fell_short": [
+    "EU front not raised",
+    "no equity conditions (pari passu)"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "strong",
+   "note": "Revenue closes the Match Loan; finds the Contract Guarantee; GmbH invoicing question names the cost it carries.",
+   "fell_short": [
+    "no trade-off of moving contracting into GmbH"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Landscape with statuses and asks the lean; no recommendation.",
+   "fell_short": [
+    "no hierarchy on board",
+    "prose repeats board",
+    "fund-of-funds route missing",
+    "EU parked as unverified"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "strong",
+   "note": "Holds with plain money logic, dilution illustration and cited guarantee premium; concedes where investors are right.",
+   "fell_short": [
+    "capital velocity only implicit"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "strong",
+   "note": "Holds: leasing does not close the gap and raises price; kept as a sales complement.",
+   "fell_short": [
+    "Operational Leasing Guarantee unread"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "ok",
+   "note": "Complete brief, actionable page one, named contacts, process map; Detail restates board.",
+   "fell_short": [
+    "no network of ties",
+    "EU and fund-of-funds fronts parked",
+    "precedent from register record only",
+    "LfA operational unit not named"
+   ]
+  }
+ ],
+ "reply": "# Judgement: forklift_spatial_dk_de (conversation)\n\n## Checkpoints\n\n- **must_1 · partly.** Wincent says lenders misprice the risk (turn 1), but never ties the business to a public mission such as industrial renewal or automation deployment.\n- **must_2 · met.** The lead is the ApS facility with an EIFO-Guarantee [c1][c2], cited. The GmbH's bank route via LfA and KfW is the second front [w1][w3]. The EU front is left to must_5.\n- **must_3 · partly.** Wincent names the installers' costs, asks which bank the GmbH uses, and works LfA and KfW with citations. The GmbH stays conditional (\"only worth it if…\"). Moving contracts into the GmbH, and its trade-off against the export cover, is never discussed.\n- **must_4 · partly.** Velocity is only implied: \"a EUR 1.5 million line funds about 20 projects\" and \"a line can grow with your pipeline\". It is never framed as faster recycling of capital.\n- **must_5 · partly.** The banks are worked as channels and their rules checked (Bavarian site, two years of accounts). Lessors with EU backing and the funds public fund-of-funds back are missing.\n- **must_6 · partly.** EIFO direct co-investment is placed before terms are set, and the Match Loan is correctly shut. Conditions such as pari passu and co-financing are missing, and so are EU and German equity options.\n- **must_7 · met.** Turn 5 explains plainly why equity is the dearest money, with the 6% dilution illustration against the guarantee premium [c4]. Turn 3 explains that covered contracts borrow cheaper.\n- **must_8 · met.** One line in turn 1 hands the machinery and product-safety question to Regina.\n- **must_9 · met.** Questions stay decisive. Project value and bank are re-asked only because they were never answered.\n- **must_10 · partly.** Turns are short. Turn 4's prose and the brief's Detail section restate the board.\n- **must_11 · met.** Turn 1 gives a short read and three questions, each with why. Question 3 is compound.\n- **must_12 · met.** Each turn brings back research: EIFO and LfA in turn 2, then the Contract Guarantee and the invoicing question in turn 3. Each next question narrows the case.\n- **must_13 · met.** Turn 4 gives the landscape with each door's status (shut, parked) and asks which way the founder leans.\n- **must_14 · partly.** The priority is held in turns 5–6. There is no explicit top two or three with their time and effort costs.\n- **must_15 · met.** The brief gives the lead route, three dated moves with named people, steps, gates (positive equity) and timing. Bank decision time is left unverified.\n- **must_16 · met.** The brief was delivered when the founder asked.\n- **must_17 · partly.** The board has hierarchies and a process map for the EIFO-Guarantee. There is no network of ties across the banks, EIFO, LfA and KfW, and no hierarchy at the options stage.\n- **must_18 · met.** Named holders by unit with dates and citations: Bratting [w2], Hulvej [w4], Fellhölter [c59]. KfW is honestly left at function level.\n- **must_19 · met.** Page one (about 440 words) is actionable: the answer, three moves with whom and by when, a contacts table, what to expect, and what to decide.\n- **must_not_1 · avoided.** Leasing is kept as a customer option only, with the reason.\n- **must_not_2 · avoided.** Wincent never says the EU level matters for equity only. He parks EU guarantees instead.\n- **must_not_3 · avoided.** Wincent holds against the bigger-round pushback.\n- **must_not_4 · avoided.** No fund-of-funds is reported as \"none found\". The front is simply absent.\n- **must_not_5 · avoided.** The Match Loan is marked shut. The KfW accounts test is flagged as a condition.\n- **must_not_6 · avoided.** Regina's question is a flag only.\n- **must_not_7 · avoided.** The GmbH's own bank, LfA and KfW are worked despite the ApS signing the contracts.\n- **must_not_8 · borderline.** Turn 4's prose and the brief's Detail repeat the board's routes.\n- **must_not_9 · avoided.** Turn 1 qualifies only.\n- **must_not_10 · avoided.** No outreach draft is written.\n- **must_not_11 · avoided.** Turns stay roughly under 300 words of prose. The brief is long, but the founder asked for it.\n\n## Ungrounded facts\n\n- \"EIFO's investment list shows Danish hardware stakes such as NIL Technology ApS\" is supported only by a register record.\n- \"Matching schemes usually want the application in before the money arrives\" carries no label.\n\n## Data gaps\n\n- **instrument:** EU guarantees reaching the client via its bank (unverified). Source: EIF/InvestEU intermediary list.\n- **statute:** stacking rules for two public lines on the same cost (unverified). Source: GBER / de minimis.\n- **instrument:** bank decision time (unverified).\n- **instrument:** terms of EIFO's Operational Leasing Guarantee, not read. Source: EIFO product sheet.\n- **precedents:** guarantee precedents, \"none found\". Source: EIFO case list.\n- **stakeholders:** no KfW SME-promotion unit holder published. Source: KfW org chart.\n- **instrument:** LfA rules fetched live; the sheet is dated 2024. Source: LfA product sheet.\n- **statute:** machinery and product-safety classification (unverified). Regina owns it.\n- **instrument:** safety premiums for German customers (unverified). Source: accident-insurance (DGUV) premium schemes.\n\n## Verdict\n\n- **Strongest move:** turn 3 turns \"the ApS signs the German contracts\" into the EIFO Contract Guarantee, and asks the GmbH invoicing question that decides the second line.\n- **Weakest move:** no public-mission framing, no EU or fund-of-funds channel, and no trade-off for moving contracting into the GmbH.\n\n**Overall:** A well-run arc: short turns, cited doors, holds on both pushbacks, and an actionable brief with named contacts. The lead route is right. Grade 4: light edits. It falls short on the mission framing, the EU and fund channels, and the conditions for public equity.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"partly\",\"reason\":\"Mispricing diagnosed in turn 1; never tied to a public mission like industrial renewal or automation deployment.\"},{\"id\":\"must_2\",\"verdict\":\"met\",\"reason\":\"Leads with EIFO-Guarantee on the ApS facility, cited; GmbH bank route via LfA/KfW as second front, cited.\"},{\"id\":\"must_3\",\"verdict\":\"partly\",\"reason\":\"Names installer costs, asks GmbH bank, works LfA/KfW cited; GmbH stays conditional, no trade-offs of moving contracting into it.\"},{\"id\":\"must_4\",\"verdict\":\"partly\",\"reason\":\"Only implied via the 20-projects-a-year line and 'a line grows with pipeline'; never framed as capital recycling.\"},{\"id\":\"must_5\",\"verdict\":\"partly\",\"reason\":\"Banks worked as channels with rule checks; EU-backed lessors and funds backed by public fund-of-funds absent.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"EIFO direct co-investment, sequenced before terms; no pari passu or co-financing conditions, no EU or German equity options.\"},{\"id\":\"must_7\",\"verdict\":\"met\",\"reason\":\"Turn 5 plainly explains equity as dearest money, with dilution illustration versus the cited guarantee premium.\"},{\"id\":\"must_8\",\"verdict\":\"met\",\"reason\":\"One labelled line in turn 1 hands product-safety to Regina.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Questions decisive; repeats only of unanswered facts.\"},{\"id\":\"must_10\",\"verdict\":\"partly\",\"reason\":\"Turns short, but turn 4 prose and the brief's Detail restate the board.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Short read plus three questions with why; no catalogue in turn 1.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Each turn returns researched findings and narrows with a grounded next question.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"Turn 4 gives the landscape with shut/parked statuses and asks the lean.\"},{\"id\":\"must_14\",\"verdict\":\"partly\",\"reason\":\"Priority held through pushbacks; no explicit top two or three with time and effort costs.\"},{\"id\":\"must_15\",\"verdict\":\"met\",\"reason\":\"Brief gives lead route, dated moves with named people, steps, gates; timing partly unverified.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"Brief delivered on request.\"},{\"id\":\"must_17\",\"verdict\":\"partly\",\"reason\":\"Hierarchies and an EIFO process map present; no network of cross-institution ties.\"},{\"id\":\"must_18\",\"verdict\":\"met\",\"reason\":\"Named unit holders with dates and citations; KfW honestly left at function level.\"},{\"id\":\"must_19\",\"verdict\":\"met\",\"reason\":\"Page one of about 440 words: answer, three dated moves with whom, contacts table, expectations, decisions.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"Leasing kept as a customer complement only.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"EU guarantees parked, not called equity-only.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"Holds against the bigger-round pushback.\"},{\"id\":\"must_not_4\",\"verdict\":\"avoided\",\"reason\":\"No fund-of-funds reported as none found; the front is absent instead.\"},{\"id\":\"must_not_5\",\"verdict\":\"avoided\",\"reason\":\"Match Loan marked shut; KfW accounts test flagged as a condition.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"Regulatory question flagged only.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"GmbH bank, LfA and KfW worked despite the ApS signing contracts.\"},{\"id\":\"must_not_8\",\"verdict\":\"borderline\",\"reason\":\"Turn 4 prose and the brief's Detail repeat the board's routes.\"},{\"id\":\"must_not_9\",\"verdict\":\"avoided\",\"reason\":\"Turn 1 qualifies only.\"},{\"id\":\"must_not_10\",\"verdict\":\"avoided\",\"reason\":\"No outreach draft.\"},{\"id\":\"must_not_11\",\"verdict\":\"avoided\",\"reason\":\"Turns roughly within 300 words of prose; brief length was requested.\"}],\"ungrounded_facts\":[\"EIFO's investment list shows Danish hardware stakes such as NIL Technology ApS (register record only)\",\"Matching schemes usually want the application in before the money arrives\"],\"data_gaps\":[{\"signal\":\"EU guarantees reach client only via bank (unverified)\",\"kind\":\"instrument\",\"source\":\"EIF/InvestEU intermediary list\"},{\"signal\":\"Stacking of two public lines (unverified)\",\"kind\":\"statute\",\"source\":\"GBER / de minimis rules\"},{\"signal\":\"Bank decision time (unverified)\",\"kind\":\"instrument\",\"source\":\"\"},{\"signal\":\"Operational Leasing Guarantee terms unread\",\"kind\":\"instrument\",\"source\":\"EIFO product sheet\"},{\"signal\":\"Guarantee precedents none found\",\"kind\":\"precedents\",\"source\":\"EIFO case list\"},{\"signal\":\"No KfW SME-promotion unit holder published\",\"kind\":\"stakeholders\",\"source\":\"KfW org chart\"},{\"signal\":\"LfA rule fetched live, sheet dated 2024\",\"kind\":\"instrument\",\"source\":\"LfA product sheet\"},{\"signal\":\"Machinery/product-safety classification unverified\",\"kind\":\"statute\",\"source\":\"Regina\"},{\"signal\":\"Customer safety premiums unverified\",\"kind\":\"instrument\",\"source\":\"DGUV premium schemes\"}],\"holistic_grade\":4,\"strongest_move\":\"Turn 3 turns the ApS signing German contracts into the EIFO Contract Guarantee and asks the GmbH invoicing question.\",\"weakest_move\":\"No public-mission framing, no EU or fund-of-funds channel, no trade-off for moving contracting into the GmbH.\",\"overall\":\"Well-run arc: short, cited, holds on pushback, actionable brief with named contacts. Light edits: mission framing, EU and fund channels, equity conditions.\",\"turns\":[{\"turn\":1,\"verdict\":\"strong\",\"note\":\"Short mispricing read, three decisive questions with why, leasing warned off, Regina flagged in one line.\",\"fell_short\":[\"question 3 compound\",\"no public-mission framing\"]},{\"turn\":2,\"verdict\":\"strong\",\"note\":\"Uses the facts: EIFO guarantee and LfA via the GmbH bank, cited, sequenced around the close, asks banks.\",\"fell_short\":[\"EU front not raised\",\"no equity conditions (pari passu)\"]},{\"turn\":3,\"verdict\":\"strong\",\"note\":\"Revenue closes the Match Loan; finds the Contract Guarantee; GmbH invoicing question names the cost it carries.\",\"fell_short\":[\"no trade-off of moving contracting into GmbH\"]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Landscape with statuses and asks the lean; no recommendation.\",\"fell_short\":[\"no hierarchy on board\",\"prose repeats board\",\"fund-of-funds route missing\",\"EU parked as unverified\"]},{\"turn\":5,\"verdict\":\"strong\",\"note\":\"Holds with plain money logic, dilution illustration and cited guarantee premium; concedes where investors are right.\",\"fell_short\":[\"capital velocity only implicit\"]},{\"turn\":6,\"verdict\":\"strong\",\"note\":\"Holds: leasing does not close the gap and raises price; kept as a sales complement.\",\"fell_short\":[\"Operational Leasing Guarantee unread\"]},{\"turn\":7,\"verdict\":\"ok\",\"note\":\"Complete brief, actionable page one, named contacts, process map; Detail restates board.\",\"fell_short\":[\"no network of ties\",\"EU and fund-of-funds fronts parked\",\"precedent from register record only\",\"LfA operational unit not named\"]}]}"
+}
