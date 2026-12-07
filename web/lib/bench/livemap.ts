@@ -49,8 +49,10 @@ export function mapFound(tool: string, out: unknown, args: Record<string, unknow
     // the people in the unit Wincent asked about first (its query words in the unit's name or the role)
     const q = words(String(args.query ?? ""));
     const fit = (p: { unit: string; role: string }) => { const w = words(`${p.unit} ${p.role}`); return [...q].filter((x) => w.has(x)).length; };
-    const people = (o.people ?? []).filter((p) => p.holder).map((p, i) => ({ p, i, f: fit(p) }))
-      .sort((a, b) => b.f - a.f || a.i - b.i).slice(0, 8)
+    const scored = (o.people ?? []).filter((p) => p.holder).map((p, i) => ({ p, i, f: fit(p) }));
+    // when some unit fits the question, the ones that fit nothing (HR, budget...) are not what was asked
+    const anyFit = scored.some((x) => x.f > 0);
+    const people = scored.filter((x) => !anyFit || x.f > 0).sort((a, b) => b.f - a.f || a.i - b.i).slice(0, 8)
       .map(({ p }) => ({ holder: p.holder as string, role: p.role, unit_key: p.unit_key, unit: p.unit }));
     return { nodes, people };
   }
