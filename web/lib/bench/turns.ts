@@ -9,13 +9,14 @@
 // conversation file is updated as text arrives, so a reload or a restart loses
 // at most a second of it; a turn cut off by a restart is marked interrupted.
 import { lookupLabel, mapFound } from "./livemap";
+import { filesContext, filesDir, listFiles } from "./mandatefiles";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { brainToolHint, type BenchEvent } from "./events";
-import { BRAIN_LABEL, isBrainAgent, type BenchConversation, type BenchMandate } from "./model";
-import { BENCH_RUNS_DIR, getConversation, getMandate, nowIso, repoRoot, updateConversation } from "./store";
+import { BRAIN_LABEL, isBrainAgent, rollup, type BenchConversation, type BenchMandate, type LandedItem, type Rollup } from "./model";
+import { BENCH_RUNS_DIR, getConversation, getMandate, listConversations, nowIso, repoRoot, updateConversation } from "./store";
 
 type Turn = {
   conversationId: string;
@@ -99,13 +100,20 @@ The one exception to "no JSON": from the options stage onward, end the reply wit
 }
 
 /** The client profile the brain reads before the first message of a mandate's conversation. */
-export function mandateContext(m: BenchMandate): string {
+export function mandateContext(m: BenchMandate, opts: { files?: string; earlier?: Rollup | null } = {}): string {
+  const r = opts.earlier;
+  const list = (title: string, items: LandedItem[] | undefined, n: number) =>
+    items?.length ? `${title}:\n${items.slice(-n).map((i) => `- ${i.text.replace(/\s+/g, " ").slice(0, 300)}`).join("\n")}` : "";
+  const settled = r ? [list("Decided", r.decisions, 8), list("Next steps agreed", r.steps, 8), list("Flags raised", r.flags, 5),
+    r.question ? `Last open question: ${r.question.replace(/\s+/g, " ").slice(0, 300)}` : ""].filter(Boolean) : [];
   return [
-    "Context from the bench app (the mandate this conversation belongs to; treat it as the client profile, and ask for what it does not say):",
+    "Context from the bench app (a REAL client mandate the owner is running; treat this as the client profile, ask for what it does not say, and never invent what the client decided):",
     `Client: ${m.client}`,
     m.markets.length ? `Markets: ${m.markets.join(", ")}` : "",
     m.brief ? `Mandate brief: ${m.brief}` : "",
     m.profile ? `Client profile:\n${m.profile}` : "",
+    opts.files ?? "",
+    settled.length ? `Where the mandate stands (settled in its earlier conversations; build on it, do not redo it):\n${settled.join("\n")}` : "",
     "---",
   ].filter(Boolean).join("\n");
 }
@@ -131,6 +139,8 @@ export function claudeArgs(c: BenchConversation, sid: string, resume: boolean): 
     ...(resume ? ["--resume", sid] : ["--session-id", sid]),
     "--permission-mode", "dontAsk", "--strict-mcp-config",
     "--allowedTools", ...tools,
+    // a mandate's file room lives outside the repo: let the brain read it
+    ...(c.mandate_id && isBrainAgent(c.agent) ? ["--add-dir", filesDir(c.mandate_id)] : []),
     ...(isEvalRun(c) ? ["--disallowedTools", ...ANSWER_KEY_READS] : []),
     "--append-system-prompt", sessionNote(c, sid),
   ];
@@ -210,10 +220,17 @@ export function startTurn(conversationId: string, message: string, opts: { onDon
   const resume = !!conv.session_id;
   const sid = conv.session_id ?? randomUUID();
   let prompt = message;
+  const m = conv.mandate_id ? getMandate(conv.mandate_id) : null;
   if (!resume) {
     const prior = conv.messages.length ? transcriptContext(conv) : "";
-    const m = conv.mandate_id ? getMandate(conv.mandate_id) : null;
-    prompt = [m && isBrainAgent(conv.agent) ? mandateContext(m) : "", prior, message].filter(Boolean).join("\n\n");
+    const earlier = m ? rollup(listConversations({ mandate_id: m.id }).filter((x) => x.id !== conv.id)) : null;
+    prompt = [m && isBrainAgent(conv.agent) ? mandateContext(m, { files: filesContext(m.id), earlier }) : "", prior, message].filter(Boolean).join("\n\n");
+  } else if (m && isBrainAgent(conv.agent)) {
+    // files the owner added since the last reply: say so, so the brain reads them
+    const last = conv.messages[conv.messages.length - 1]?.at ?? "";
+    const fresh = listFiles(m.id).filter((f) => f.added_at > last);
+    const note = filesContext(m.id, fresh, "New client files since your last reply (read them before answering):");
+    if (note) prompt = `${note}\n---\n\n${message}`;
   }
   const at = nowIso();
   updateConversation(conversationId, (c) => {

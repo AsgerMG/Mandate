@@ -609,3 +609,19 @@ button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px
 @keyframes lm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes lm-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bench-livemap__row, .bench-livemap__person, .bench-livemap__pending, .bench-livemap[data-running] .bench-livemap__head::before { animation: none; } }
+
+/* a mandate's file room (mandate-views.tsx FilesPanel) */
+.bench-files[data-drag] { outline: 2px dashed #b8862b; outline-offset: 3px; }
+.bench-files__list { margin-top: .6rem; display: grid; gap: .35rem; }
+.bench-files__list li { display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; gap: .8rem; font-size: 13px; }
+.bench-files__name { display: flex; gap: .5rem; align-items: baseline; text-align: left; color: #1f2a44; min-width: 0; }
+.bench-files__name:not(:disabled):hover { text-decoration: underline; }
+.bench-files__kind { font-size: .62rem; letter-spacing: .06em; color: #8a7a5c; border: 1px solid #e4dccb; border-radius: 4px; padding: 0 .3rem; flex: none; }
+.bench-files__warn { color: #a4472f; font-weight: 500; }
+.bench-files__note { margin-top: .6rem; display: grid; gap: .45rem; }
+.bench-files__note input, .bench-files__note textarea { width: 100%; border: 1px solid #e4dccb; border-radius: 8px; padding: .45rem .6rem; font-size: 13px; background: #fff; }
+.bench-files__view { margin-top: .8rem; border-top: 1px solid #e6dfd1; padding-top: .6rem; }
+.bench-files__view pre { max-height: 22rem; overflow: auto; white-space: pre-wrap; font-size: 12px; line-height: 1.5; color: #23304a; }
+
+.bench-home__mandates { margin-top: 2rem; padding: 1.2rem 1.4rem; border: 1px solid #e4dccb; border-radius: 14px; background: #fffdf8; }
+.bench-home__mandates .bench-home__units { margin-top: .8rem; }

@@ -256,7 +256,7 @@ export function BenchApp() {
       {route.v !== "chat" && !reviewing && (
         <main className="bench-wide">
           {route.v === "home" && (
-            <HomeView key={`${route.q ?? ""}|${(route.in ?? []).join("|")}|${route.node ?? ""}`} openQ={route.q} openIn={route.in} openNode={route.node} openMarket={route.m} cases={brainChats} needCount={needCount} onOpenCase={(id) => go(`#/c/${id}`)}
+            <HomeView key={`${route.q ?? ""}|${(route.in ?? []).join("|")}|${route.node ?? ""}`} openQ={route.q} openIn={route.in} openNode={route.node} openMarket={route.m} cases={brainChats} mandates={mandates} onOpenMandate={(id) => go(`#/m/${id}`)} onNewMandate={() => go("#/mandates/new")} needCount={needCount} onOpenCase={(id) => go(`#/c/${id}`)}
               onNewCase={() => go(`#/new/${activeBrain}`)} onNeeds={() => go("#/needs")} />
           )}
           {route.v === "mandates" && <MandatesHome refreshKey={refreshKey} onOpen={(id) => go(`#/m/${id}`)} onNew={() => go("#/mandates/new")} />}

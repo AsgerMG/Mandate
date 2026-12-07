@@ -29,8 +29,9 @@ const short = (s: string, n = 42) => (s.length > n ? `${s.slice(0, n - 1)}…` :
 /** At a market's top, the bodies that decide come first, then the banks and agencies that deliver. */
 const GOVERNS = new Set(["ministry", "committee", "institution", "parliament", "government"]);
 
-export function HomeView({ openQ, openIn, openNode, openMarket, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
-  openQ?: string; openIn?: string[]; openNode?: string; openMarket?: string; cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
+export function HomeView({ openQ, openIn, openNode, openMarket, mandates = [], onOpenMandate, onNewMandate, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
+  openQ?: string; openIn?: string[]; openNode?: string; openMarket?: string; cases: Case[];
+  mandates?: { id: string; client: string; brief: string; markets: string[]; status: string; updated_at: string }[]; onOpenMandate?: (id: string) => void; onNewMandate?: () => void; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
 }) {
   const [figs, setFigs] = useState<Figures[] | null>(null);
   const [market, setMarket] = useState(openMarket && MARKET_NAME[openMarket] ? openMarket : "DE");
@@ -195,6 +196,25 @@ export function HomeView({ openQ, openIn, openNode, openMarket, cases, needCount
           </div>
         ))}
         {!drill && <div className="bench-skel h-40" />}
+      </div>
+
+      <div className="bench-home__mandates">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="bench-eyebrow">Your mandates</p>
+          {onNewMandate && <button type="button" className="bench-btn bench-btn--small" onClick={onNewMandate}>New mandate</button>}
+        </div>
+        {mandates.length === 0 ? <p className="bench-home__text">Register a client you are running: its profile and files, then every case for it in one place, each building on the last.</p> : (
+          <div className="bench-home__units">
+            {mandates.filter((m) => m.status !== "closed").map((m) => (
+              <button key={m.id} type="button" className="bench-home__unit" onClick={() => onOpenMandate?.(m.id)}>
+                <span className="mb-chain__kind">{m.status}{m.markets.length ? ` · ${m.markets.join(" · ")}` : ""}</span>
+                <span className="bench-home__unitname">{m.client}</span>
+                {m.brief && <span className="bench-home__unitremit">{m.brief.length > 140 ? `${m.brief.slice(0, 139)}…` : m.brief}</span>}
+                <span className="bench-home__unitcount">updated {m.updated_at.slice(0, 10)}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="bench-home__cols">

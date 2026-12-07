@@ -168,9 +168,10 @@ export function MandateOverview({ id, onOpenConversation, onNewConversation, onE
             {m.profile ? <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-[#23304a]">{m.profile}</p>
               : <p className="bench-panel-empty">No profile yet. <button className="bench-link" onClick={() => onEdit(m)}>Add one</button>: the brains then skip the questions it answers.</p>}
           </div>
+          <FilesPanel mandateId={m.id} />
           <div className="bench-panel-card">
             <h3 className="bench-eyebrow">Conversations <span className="bench-count">{conversations.length}</span></h3>
-            {conversations.length === 0 ? <p className="bench-panel-empty">None yet. Ask Wincent about money or Regina about rules; both start from the profile.</p> : (
+            {conversations.length === 0 ? <p className="bench-panel-empty">None yet. Ask Wincent about money or Regina about rules; both start from the profile, the files and what earlier conversations settled.</p> : (
               <ul className="mt-2 divide-y divide-[#e6dfd1]">
                 {conversations.map((c) => (
                   <li key={c.id}>
@@ -213,6 +214,97 @@ function RollupList({ title, items, empty, convTitle, onOpen }: { title: string;
             </li>
           ))}
         </ul>
+      )}
+    </div>
+  );
+}
+
+type MFile = { stored: string; name: string; kind: "upload" | "note"; bytes: number; chars: number; added_at: string };
+const size = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+
+/** The mandate's file room: the client's documents and the owner's notes, read by the brains (owner 7 Dec: "register
+ *  them and work on their files"). Drop files anywhere on the card; a note can be pasted (an email, call notes). */
+export function FilesPanel({ mandateId, onChanged }: { mandateId: string; onChanged?: () => void }) {
+  const [files, setFiles] = useState<MFile[] | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [drag, setDrag] = useState(false);
+  const [note, setNote] = useState<{ title: string; text: string } | null>(null);
+  const [view, setView] = useState<{ name: string; text: string } | null>(null);
+  const load = useCallback(() => {
+    api<{ files: MFile[] }>(`/api/bench/mandates/files?id=${mandateId}`).then((r) => setFiles(r.files)).catch((e) => setErr((e as Error).message));
+  }, [mandateId]);
+  useEffect(() => { load(); }, [load]);
+
+  async function upload(list: FileList | File[]) {
+    const arr = [...list];
+    if (!arr.length) return;
+    setBusy(`Reading ${arr.length === 1 ? arr[0].name : `${arr.length} files`}…`); setErr(null);
+    const fd = new FormData(); fd.set("id", mandateId); for (const f of arr) fd.append("file", f);
+    try {
+      const res = await fetch("/api/bench/mandates/files", { method: "POST", body: fd });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error ?? `The app answered ${res.status}.`);
+      setFiles(j.files); onChanged?.();
+    } catch (e) { setErr((e as Error).message); } finally { setBusy(null); }
+  }
+  async function saveNote() {
+    if (!note || note.text.trim().length < 2) return;
+    setBusy("Saving the note…"); setErr(null);
+    try { const r = await api<{ files: MFile[] }>("/api/bench/mandates/files", { json: { id: mandateId, ...note } }); setFiles(r.files); setNote(null); onChanged?.(); }
+    catch (e) { setErr((e as Error).message); } finally { setBusy(null); }
+  }
+  async function archive(f: MFile) {
+    if (!confirm(`Take “${f.name}” off this mandate? It is archived, not destroyed.`)) return;
+    try { const r = await api<{ files: MFile[] }>(`/api/bench/mandates/files?id=${mandateId}&stored=${encodeURIComponent(f.stored)}`, { method: "DELETE" }); setFiles(r.files); }
+    catch (e) { setErr((e as Error).message); }
+  }
+  async function open(f: MFile) {
+    try { const r = await api<{ text: string }>(`/api/bench/mandates/files?id=${mandateId}&stored=${encodeURIComponent(f.stored)}`); setView({ name: f.name, text: r.text }); }
+    catch (e) { setErr((e as Error).message); }
+  }
+
+  return (
+    <div className="bench-panel-card bench-files" data-drag={drag || undefined}
+      onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
+      onDrop={(e) => { e.preventDefault(); setDrag(false); void upload(e.dataTransfer.files); }}>
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="bench-eyebrow">Files <span className="bench-count">{files?.length ?? 0}</span> <span className="bench-muted">read by the brains</span></h3>
+        <div className="flex gap-2">
+          <label className="bench-btn bench-btn--small">Add files<input type="file" multiple hidden accept=".pdf,.doc,.docx,.rtf,.odt,.pages,.txt,.md,.csv,.tsv,.html,.eml,.json,.xlsx,.pptx,.key"
+            onChange={(e) => { if (e.target.files) void upload(e.target.files); e.target.value = ""; }} /></label>
+          <button type="button" className="bench-btn bench-btn--small bench-btn--ghost" onClick={() => setNote(note ? null : { title: "", text: "" })}>Add a note</button>
+        </div>
+      </div>
+      {note && (
+        <div className="bench-files__note">
+          <input placeholder="Title, e.g. Call with the founders, 7 Dec" value={note.title} onChange={(e) => setNote({ ...note, title: e.target.value })} />
+          <textarea rows={6} placeholder="Paste an email, call notes, figures, what the client asked for…" value={note.text} onChange={(e) => setNote({ ...note, text: e.target.value })} />
+          <div className="flex gap-2"><button type="button" className="bench-btn bench-btn--small" onClick={() => void saveNote()} disabled={!!busy}>Save note</button>
+            <button type="button" className="bench-btn bench-btn--small bench-btn--ghost" onClick={() => setNote(null)}>Cancel</button></div>
+        </div>
+      )}
+      {busy && <p className="bench-note">{busy}</p>}
+      {err && <div className="bench-alert"><p>{err}</p></div>}
+      {files && files.length === 0 && !note && <p className="bench-panel-empty">Drop the deck, a one-pager, the financials or a term sheet here. Wincent reads them before he answers, so he asks less and cites the client&apos;s own figures.</p>}
+      {files && files.length > 0 && (
+        <ul className="bench-files__list">
+          {[...files].reverse().map((f) => (
+            <li key={f.stored}>
+              <button type="button" className="bench-files__name" onClick={() => void open(f)} disabled={!f.chars} title={f.chars ? "Show the text the brains read" : ""}>
+                <span className="bench-files__kind">{f.kind === "note" ? "Note" : (f.name.split(".").pop() ?? "").toUpperCase()}</span>{f.name}
+              </button>
+              <span className="bench-muted">{f.added_at.slice(0, 10)} · {size(f.bytes)} · {f.chars ? `${Math.round(f.chars / 6).toLocaleString("en-GB")} words read` : <b className="bench-files__warn">no text read: upload a PDF</b>}</span>
+              <button type="button" className="bench-link" onClick={() => void archive(f)}>Remove</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {view && (
+        <div className="bench-files__view">
+          <div className="flex items-baseline justify-between"><p className="bench-eyebrow">What the brains read · {view.name}</p><button type="button" className="bench-link" onClick={() => setView(null)}>Close</button></div>
+          <pre>{view.text || "(no text)"}</pre>
+        </div>
       )}
     </div>
   );
