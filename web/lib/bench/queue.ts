@@ -7,7 +7,11 @@ import path from "node:path";
 import { atomicWrite, dataRoot, getConversation, nowIso } from "./store";
 import { isRunning, startTurn, TurnBusy } from "./turns";
 
-export type QueueItem = { conversation: string; message: string; added_at: string; started_at?: string; done_at?: string; error?: string };
+export type QueueItem = { conversation: string; message: string; added_at: string; started_at?: string; done_at?: string; error?: string;
+  /** the process running it: only that process can tell whether its turn is still alive */
+  pid?: number };
+
+const alive = (pid?: number) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch { return false; } };
 
 const file = () => path.join(dataRoot(), "queue.json");
 export function readQueue(): QueueItem[] {
@@ -30,12 +34,16 @@ export function pump(): void {
   const active = q.find((x) => x.started_at && !x.done_at);
   if (active) {
     if (isRunning(active.conversation)) return;
-    // started but no longer running and never finished: the server restarted mid-turn; run it again
-    active.started_at = undefined;
+    // another live process owns it (the dev server, when this is a script): never take it over (7 Dec: a script
+    // that pumped the queue restarted a running turn in itself)
+    if (active.pid !== process.pid && alive(active.pid)) return;
+    // started, its process gone, never finished: the server restarted mid-turn; run it again
+    active.started_at = undefined; active.pid = undefined;
   }
   const next = q.find((x) => !x.started_at && !x.done_at && getConversation(x.conversation));
   if (!next) { write(q); return; }
   next.started_at = nowIso();
+  next.pid = process.pid;
   write(q);
   try {
     startTurn(next.conversation, next.message, {
