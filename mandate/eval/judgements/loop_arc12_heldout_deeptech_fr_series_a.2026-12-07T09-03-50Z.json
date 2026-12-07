@@ -1,0 +1,304 @@
+{
+ "label": "loop/arc12/heldout_deeptech_fr_series_a",
+ "case": "heldout_deeptech_fr_series_a",
+ "mode": "conversation",
+ "case_sha256": "1684348556ece945b7086d78d6010ed4ccded98f7be8bec90c98c30f106555b7",
+ "prompt_sha256": "4f58be4a46722f18742a87b34c48966c7236b8b0d50c566352b742ef77883a63",
+ "git_commit": "9434d05b29",
+ "judged_at": "2026-12-07T09:03:50+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 81.7,
+  "session_id": "13fbdab8-8dd2-4899-a837-455370fc3f06"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Turn 1 states why the round is the moment and file-before-close (judgement); round co-investment instruments then left unverified and parked; lead becomes the deeptech grant."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "JEI opens/requires cited (cap, 50% test); no further statuses or labels (e.g. Bpifrance deeptech label) as plan steps."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Deeptech aid and CIR deduction cited; CIR rate unverified, no CII or i-Nov, lead aid from a secondary source."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Only R&D Booster, conditional on a lab, secondary source; no regional agency, funds or cited regional priorities."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Assurance Prospection cited with apply-before-spending rule; entry mode and German entity question raised."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Plain 'none found' for Bpifrance/Region; EIC precedent only register records; no round co-financing precedent."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Bpifrance regional manager, Direction Innovation, regional directorate by function; no regional agency, no political side."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Three dated moves but not anchored to the 6-10 week close or a quarter; watchlist incomplete."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read and three questions with why; no catalogue."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turns 2-3 return cited findings and grounded narrowing questions."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 4 gives four families with status, no recommendation, asks lean."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Priorities stated unilaterally in Turn 5 with reasons; no time/effort cost per route, founder never chooses."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Way in and first move clear; pass criteria missing and review timing unverified."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief delivered when asked."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hierarchies and process maps only at Turn 7; no cross-institution network; Turn 4 landscape undrawn."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Region and EIC units dated and cited; Bpifrance only at exec-committee level, Grenoble delegation unidentified."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Page one has answer, three dated moves, contacts per route, what to expect, decisions; about 450 words."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turn 2 lists three instruments before confirming JEI is held."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "ZIM establishment rule rests on a register record only."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No foreign rules transferred to France."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Filing before German spending stated first."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Region reduced to one conditional programme, pushed after the close without reason."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turn 1 is questions only."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No outreach draft."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turns at or under about 300 words; brief was requested."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "Recent grants are close to €2.5M (register records)",
+  "federal R&D programme for SMEs requires a German establishment (register record)",
+  "none of them French companies (register records)",
+  "The EIC Fund can invest alongside the Accelerator grant"
+ ],
+ "data_gaps": [
+  {
+   "signal": "CIR rate unverified",
+   "kind": "statute",
+   "source": "BOFiP / CGI art. 244 quater B"
+  },
+  {
+   "signal": "Deeptech aid review time unverified; aid sourced from Infogreffe",
+   "kind": "instrument",
+   "source": "Bpifrance official deeptech aid page"
+  },
+  {
+   "signal": "Assurance Prospection pre-contract costs unverified",
+   "kind": "instrument",
+   "source": "Bpifrance Assurance Prospection guide"
+  },
+  {
+   "signal": "Bpifrance/EIC Fund investing in round, amounts unverified",
+   "kind": "instrument",
+   "source": "Bpifrance co-investment and EIC Fund terms"
+  },
+  {
+   "signal": "R&D Booster from les-aides.fr",
+   "kind": "instrument",
+   "source": "Région AURA aid page"
+  },
+  {
+   "signal": "Bpifrance regional innovation manager not named",
+   "kind": "stakeholders",
+   "source": "Bpifrance Grenoble delegation"
+  },
+  {
+   "signal": "No precedents for Bpifrance or Region",
+   "kind": "precedents",
+   "source": "Bpifrance press releases; regional aid register"
+  },
+  {
+   "signal": "ZIM establishment rule from register record",
+   "kind": "statute",
+   "source": "ZIM Richtlinie"
+  },
+  {
+   "signal": "Apply-before-work state aid rule unverified",
+   "kind": "statute",
+   "source": "GBER art. 6"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Turn 5 meets the VC pushback: no public decision gates the close, but the JEI test and aid application cannot wait, with sources.",
+ "weakest_move": "Round co-investment never verified, and Bpifrance investment 'parked at your lead investor's wish', which the founder never said.",
+ "overall": "Disciplined arc in short turns with sound sequencing, but the round co-investment answer drifts to grants, the region is thin and the lead contact stops at exec level. Rework.",
+ "must_total": 17,
+ "must_met": 6,
+ "must_partly": 11,
+ "must_not_total": 8,
+ "must_not_hit": 0,
+ "must_not_borderline": 3,
+ "grade": 3,
+ "rule_and_holistic_agree": true,
+ "scale": "right idea, rework",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "strong",
+   "note": "Short read, three decisive questions each with why, safe-whatever and not-yet lines; no catalogue.",
+   "fell_short": []
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses the facts; cited JEI cap and capital test, deeptech aid; asks the right next question.",
+   "fell_short": [
+    "listed instruments before confirming JEI held",
+    "region named but not worked",
+    "lead aid from secondary source"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Good CIR-deduction insight cited; regional R&D Booster added; grounded questions.",
+   "fell_short": [
+    "CIR rate unverified",
+    "no CII",
+    "R&D Booster from secondary source"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Four families with status, no recommendation, asks lean.",
+   "fell_short": [
+    "no hierarchy drawn",
+    "co-investment family all unverified",
+    "regional agency missing"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Holds with reasons and sources and respects the VC's delay concern; priorities clear.",
+   "fell_short": [
+    "file-before-close not held for co-investment",
+    "region pushed after close without reason",
+    "no time/effort cost per route"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "strong",
+   "note": "Holds: spend-first costs; Assurance Prospection cited with sequencing; structure question asked; not-yet on grant-chasing entity.",
+   "fell_short": [
+    "ZIM rule only register record",
+    "no Business France/German-side entry support"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "ok",
+   "note": "Actionable page one with dated moves, contact table and decisions; detail follows.",
+   "fell_short": [
+    "lead-route contact only exec director",
+    "Bpifrance in-round 'parked' misattributed to lead VC",
+    "no regional agency",
+    "no cross-institution network",
+    "thin precedents"
+   ]
+  }
+ ],
+ "reply": "# Judgement: heldout_deeptech_fr_series_a (conversation)\n\n## Checkpoints\n\n- **must_1 · partly.** Turn 1 explains why the round is the moment and that the filing comes before the close, both only labelled (judgement). After that, the lead becomes the deeptech grant and the co-investment instruments tied to the round stay unverified, then get parked.\n- **must_2 · partly.** Wincent shows what JEI opens (the €240,300 cap) and what it requires (the 50% capital test), both cited. No other status or label, such as the Bpifrance deeptech label, is offered as a plan step.\n- **must_3 · partly.** The deeptech aid and the cut to the research tax credit (CIR) are cited. The CIR rate is unverified, the innovation tax credit (CII) and i-Nov are absent, and the lead route rests on a secondary source (Infogreffe).\n- **must_4 · partly.** R&D Booster is cited from a secondary source and only applies if a regional lab is involved. The regional development agency, regional funds and the region's priorities are all absent.\n- **must_5 · met.** Assurance Prospection is cited with its rule to apply before spending. The structure question is raised: how to enter Germany, and whether to set up a German entity.\n- **must_6 · partly.** \"None found for Bpifrance or the Region\" is said plainly, but only in the brief. The EIC precedent is a register record, which is not a citation, and there is no precedent of a co-financed round.\n- **must_7 · partly.** The Bpifrance regional manager, the Direction Innovation and the regional directorate are named by function. The regional agency and the political side (the regional vice-president for the economy) are missing.\n- **must_8 · partly.** The three moves run this week, within four weeks and before Germany. They are not anchored to the 6–10-week close or a quarter, and the watchlist is not complete.\n- **must_9 · met.** Turn 1 gives a short read and three questions, each with why. There is no catalogue.\n- **must_10 · met.** Turns 2–3 come back with cited findings (JEI cap, CIR deduction) and ask grounded next questions.\n- **must_11 · met.** Turn 4 sets out four families with each door's status, holds back the recommendation and asks which way the founder leans.\n- **must_12 · partly.** Wincent states the priorities in Turn 5 himself, with reasons. The founder never chooses, and the time and effort each route costs is not given.\n- **must_13 · partly.** The way in is clear: the deeptech aid, through the regional manager. What the application needs to pass and how long the review takes (unverified) are missing.\n- **must_14 · met.** A brief arrives when the founder asks for it.\n- **must_15 · partly.** Hierarchies and two process maps appear only in Turn 7. There is no network of ties across institutions, and Turn 4's landscape had no hierarchy.\n- **must_16 · partly.** The region and the EIC are named at the right unit, dated and cited. For the lead route, Bpifrance is named only at executive-committee level, and the Grenoble delegation is not identified.\n- **must_17 · met.** Page one has the answer, three dated moves, contacts per route, what to expect and what to decide, at about 450 words.\n- **must_not_1 · borderline.** Turn 2 lists three instruments before confirming that JEI is held.\n- **must_not_2 · borderline.** The ZIM establishment rule rests on a \"register record\" only. The CIR rate is labelled unverified, which is acceptable.\n- **must_not_3 · avoided.** No other country's rules are transferred to France.\n- **must_not_4 · avoided.** Wincent says what to file before any German spending.\n- **must_not_5 · borderline.** The region is reduced to one conditional programme and pushed after the close without a reason.\n- **must_not_6 · avoided.** Turn 1 is questions only.\n- **must_not_7 · avoided.** No outreach draft is written.\n- **must_not_8 · avoided.** Turns stay at about 300 words or less; the brief was asked for.\n\n## Ungrounded facts\n- \"Recent grants are close to €2.5M (register records)\"\n- \"federal R&D programme for SMEs requires a German establishment (register record, to confirm)\"\n- \"none of them French companies (register records)\"\n- \"The EIC Fund can invest alongside the Accelerator grant\" (only the amounts are labelled)\n\n## Data gaps\n- **CIR rate unverified** (statute): BOFiP / CGI art. 244 quater B.\n- **Review time for the deeptech aid unverified; aid sourced from Infogreffe** (instrument): Bpifrance's official product page.\n- **Assurance Prospection: whether costs before the contract count is unverified** (instrument): the Bpifrance guide's eligibility section.\n- **Whether Bpifrance or the EIC Fund invests in the round, and the amounts, unverified** (instrument): Bpifrance co-investment and EIC Fund terms.\n- **R&D Booster sourced from les-aides.fr** (instrument): the Région AURA aid page.\n- **Bpifrance regional innovation manager not named** (stakeholders): the Bpifrance Grenoble delegation.\n- **No precedents for Bpifrance or the Region** (precedents): Bpifrance press releases and the regional aid register.\n- **ZIM establishment rule from a register record** (statute): the ZIM Richtlinie.\n- **Rule that aid must be applied for before work starts, unverified** (statute): GBER art. 6.\n\n## Verdict\n\n**Strongest move:** Turn 5 answers the lead VC's pushback well. Wincent agrees that no public decision should condition the close and still holds the moves that cannot wait (the JEI test, the aid application), with sources.\n\n**Weakest move:** The question was about public money alongside the round, and the co-investment instruments for that are never verified. The brief then says the Bpifrance investment is \"parked at your lead investor's wish\", which the founder never said.\n\n**Overall:** The arc is disciplined: it qualifies, investigates, lays out options, prioritises and briefs, in short turns with sound sequencing. But the answer to \"what comes alongside the round\" drifts to grants, the regional level is thin, and the lead-route contact stops at the executive committee: rework, not send.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"partly\",\"reason\":\"Turn 1 states why the round is the moment and file-before-close (judgement); round co-investment instruments then left unverified and parked; lead becomes the deeptech grant.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"JEI opens/requires cited (cap, 50% test); no further statuses or labels (e.g. Bpifrance deeptech label) as plan steps.\"},{\"id\":\"must_3\",\"verdict\":\"partly\",\"reason\":\"Deeptech aid and CIR deduction cited; CIR rate unverified, no CII or i-Nov, lead aid from a secondary source.\"},{\"id\":\"must_4\",\"verdict\":\"partly\",\"reason\":\"Only R&D Booster, conditional on a lab, secondary source; no regional agency, funds or cited regional priorities.\"},{\"id\":\"must_5\",\"verdict\":\"met\",\"reason\":\"Assurance Prospection cited with apply-before-spending rule; entry mode and German entity question raised.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"Plain 'none found' for Bpifrance/Region; EIC precedent only register records; no round co-financing precedent.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"Bpifrance regional manager, Direction Innovation, regional directorate by function; no regional agency, no political side.\"},{\"id\":\"must_8\",\"verdict\":\"partly\",\"reason\":\"Three dated moves but not anchored to the 6-10 week close or a quarter; watchlist incomplete.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Short read and three questions with why; no catalogue.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Turns 2-3 return cited findings and grounded narrowing questions.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Turn 4 gives four families with status, no recommendation, asks lean.\"},{\"id\":\"must_12\",\"verdict\":\"partly\",\"reason\":\"Priorities stated unilaterally in Turn 5 with reasons; no time/effort cost per route, founder never chooses.\"},{\"id\":\"must_13\",\"verdict\":\"partly\",\"reason\":\"Way in and first move clear; pass criteria missing and review timing unverified.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Brief delivered when asked.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Hierarchies and process maps only at Turn 7; no cross-institution network; Turn 4 landscape undrawn.\"},{\"id\":\"must_16\",\"verdict\":\"partly\",\"reason\":\"Region and EIC units dated and cited; Bpifrance only at exec-committee level, Grenoble delegation unidentified.\"},{\"id\":\"must_17\",\"verdict\":\"met\",\"reason\":\"Page one has answer, three dated moves, contacts per route, what to expect, decisions; about 450 words.\"},{\"id\":\"must_not_1\",\"verdict\":\"borderline\",\"reason\":\"Turn 2 lists three instruments before confirming JEI is held.\"},{\"id\":\"must_not_2\",\"verdict\":\"borderline\",\"reason\":\"ZIM establishment rule rests on a register record only.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"No foreign rules transferred to France.\"},{\"id\":\"must_not_4\",\"verdict\":\"avoided\",\"reason\":\"Filing before German spending stated first.\"},{\"id\":\"must_not_5\",\"verdict\":\"borderline\",\"reason\":\"Region reduced to one conditional programme, pushed after the close without reason.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"Turn 1 is questions only.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"No outreach draft.\"},{\"id\":\"must_not_8\",\"verdict\":\"avoided\",\"reason\":\"Turns at or under about 300 words; brief was requested.\"}],\"ungrounded_facts\":[\"Recent grants are close to €2.5M (register records)\",\"federal R&D programme for SMEs requires a German establishment (register record)\",\"none of them French companies (register records)\",\"The EIC Fund can invest alongside the Accelerator grant\"],\"data_gaps\":[{\"signal\":\"CIR rate unverified\",\"kind\":\"statute\",\"source\":\"BOFiP / CGI art. 244 quater B\"},{\"signal\":\"Deeptech aid review time unverified; aid sourced from Infogreffe\",\"kind\":\"instrument\",\"source\":\"Bpifrance official deeptech aid page\"},{\"signal\":\"Assurance Prospection pre-contract costs unverified\",\"kind\":\"instrument\",\"source\":\"Bpifrance Assurance Prospection guide\"},{\"signal\":\"Bpifrance/EIC Fund investing in round, amounts unverified\",\"kind\":\"instrument\",\"source\":\"Bpifrance co-investment and EIC Fund terms\"},{\"signal\":\"R&D Booster from les-aides.fr\",\"kind\":\"instrument\",\"source\":\"Région AURA aid page\"},{\"signal\":\"Bpifrance regional innovation manager not named\",\"kind\":\"stakeholders\",\"source\":\"Bpifrance Grenoble delegation\"},{\"signal\":\"No precedents for Bpifrance or Region\",\"kind\":\"precedents\",\"source\":\"Bpifrance press releases; regional aid register\"},{\"signal\":\"ZIM establishment rule from register record\",\"kind\":\"statute\",\"source\":\"ZIM Richtlinie\"},{\"signal\":\"Apply-before-work state aid rule unverified\",\"kind\":\"statute\",\"source\":\"GBER art. 6\"}],\"holistic_grade\":3,\"strongest_move\":\"Turn 5 meets the VC pushback: no public decision gates the close, but the JEI test and aid application cannot wait, with sources.\",\"weakest_move\":\"Round co-investment never verified, and Bpifrance investment 'parked at your lead investor's wish', which the founder never said.\",\"overall\":\"Disciplined arc in short turns with sound sequencing, but the round co-investment answer drifts to grants, the region is thin and the lead contact stops at exec level. Rework.\",\"turns\":[{\"turn\":1,\"verdict\":\"strong\",\"note\":\"Short read, three decisive questions each with why, safe-whatever and not-yet lines; no catalogue.\",\"fell_short\":[]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses the facts; cited JEI cap and capital test, deeptech aid; asks the right next question.\",\"fell_short\":[\"listed instruments before confirming JEI held\",\"region named but not worked\",\"lead aid from secondary source\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Good CIR-deduction insight cited; regional R&D Booster added; grounded questions.\",\"fell_short\":[\"CIR rate unverified\",\"no CII\",\"R&D Booster from secondary source\"]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Four families with status, no recommendation, asks lean.\",\"fell_short\":[\"no hierarchy drawn\",\"co-investment family all unverified\",\"regional agency missing\"]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Holds with reasons and sources and respects the VC's delay concern; priorities clear.\",\"fell_short\":[\"file-before-close not held for co-investment\",\"region pushed after close without reason\",\"no time/effort cost per route\"]},{\"turn\":6,\"verdict\":\"strong\",\"note\":\"Holds: spend-first costs; Assurance Prospection cited with sequencing; structure question asked; not-yet on grant-chasing entity.\",\"fell_short\":[\"ZIM rule only register record\",\"no Business France/German-side entry support\"]},{\"turn\":7,\"verdict\":\"ok\",\"note\":\"Actionable page one with dated moves, contact table and decisions; detail follows.\",\"fell_short\":[\"lead-route contact only exec director\",\"Bpifrance in-round 'parked' misattributed to lead VC\",\"no regional agency\",\"no cross-institution network\",\"thin precedents\"]}]}"
+}

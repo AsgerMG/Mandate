@@ -54,7 +54,11 @@ for a reader who was not in it (the founder's board, an investor, a co-founder).
    - Could the client act this week from page one alone? Does every route end in a unit and,
      where published, a named person?
    Every fact cited or labelled ("judgement", "unverified"), exactly as in the
-   conversation. Drafts (an email, a meeting request) go in an annex only if they were
+   conversation. What the client said, wants or decided comes ONLY from the conversation, in
+   their words: never infer a wish, a decision or a constraint and attribute it to them (7 Dec:
+   a brief said a route was "parked at your lead investor's wish"; the founder never said so).
+   Test: could you point to the client's message that says it? If not, it is your judgement:
+   label it as yours. Drafts (an email, a meeting request) go in an annex only if they were
    agreed in the conversation.
 3. **Close the board**: call the `case-board` skill and append one block with
    `"stage": "write_up"` and every section complete (the visuals included).
