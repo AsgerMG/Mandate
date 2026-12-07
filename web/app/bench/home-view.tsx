@@ -23,6 +23,10 @@ const EXAMPLES: Record<string, string[]> = {
   EU: ["Innovation Fund", "European Investment Fund", "DG GROW"],
 };
 const fmt = (n: number) => n.toLocaleString("en-GB");
+const kindLabel = (k: string) => k.replace(/_/g, " ");
+const short = (s: string, n = 42) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+/** At a market's top, the bodies that decide come first, then the banks and agencies that deliver. */
+const GOVERNS = new Set(["ministry", "committee", "institution", "parliament", "government"]);
 
 export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
   cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
@@ -98,7 +102,7 @@ export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
               <div key={r.unit.key} className="mb mb-chain bench-home__result">
                 <ol className="mb-chain__path">
                   {r.chain.slice(0, -1).map((n) => (
-                    <li key={n.key} className="mb-chain__step"><span className="mb-chain__kind">{n.kind}</span><span className="mb-chain__name">{n.name}</span></li>
+                    <li key={n.key} className="mb-chain__step"><span className="mb-chain__kind">{kindLabel(n.kind)}</span><span className="mb-chain__name">{n.name}</span></li>
                   ))}
                 </ol>
                 <div className="mb-chain__target">
@@ -122,12 +126,12 @@ export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
           <button type="button" onClick={() => setDrillNode(null)} data-on={!drillNode || undefined}>{MARKET_NAME[market]}</button>
           {(drill?.path ?? []).map((p) => (
             <span key={p.key}><span className="bench-home__sep">›</span>
-              <button type="button" onClick={() => setDrillNode(p.key)} data-on={drillNode === p.key || undefined}>{p.name}</button></span>
+              <button type="button" onClick={() => setDrillNode(p.key)} data-on={drillNode === p.key || undefined} title={p.name}>{short(p.name)}</button></span>
           ))}
         </nav>
         {drill?.node && (
           <div className="bench-home__here">
-            <p className="mb-chain__kind">{drill.node.kind}</p>
+            <p className="mb-chain__kind">{kindLabel(drill.node.kind)}</p>
             <h3 className="bench-home__herename">{drill.node.name}</h3>
             {drill.node.remit && <p className="mb-chain__remit">{drill.node.remit}</p>}
             {drill.people.length ? (
@@ -136,18 +140,24 @@ export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
             ) : <p className="bench-home__hint">No named holder at this level{drill.children.length ? ": open a unit below to reach the people who handle it." : "."}</p>}
           </div>
         )}
-        {drill && drill.children.length > 0 && (
+        {drill && drill.children.length > 0 && (drill.node ? [{ label: "", list: drill.children }] : [
+          { label: "Government and parliament", list: drill.children.filter((c) => GOVERNS.has(c.kind)) },
+          { label: "Promotional banks and agencies", list: drill.children.filter((c) => !GOVERNS.has(c.kind)) },
+        ]).filter((g) => g.list.length).map((g) => (
+          <div key={g.label || "units"}>
+          {g.label && <p className="bench-home__group">{g.label}</p>}
           <div className="bench-home__units">
-            {drill.children.map((c) => (
+            {g.list.map((c) => (
               <button key={c.key} type="button" className="bench-home__unit" onClick={() => setDrillNode(c.key)}>
-                <span className="mb-chain__kind">{c.kind}</span>
+                <span className="mb-chain__kind">{kindLabel(c.kind)}</span>
                 <span className="bench-home__unitname">{c.name}</span>
                 {c.remit && <span className="bench-home__unitremit">{c.remit.length > 110 ? `${c.remit.slice(0, 109)}…` : c.remit}</span>}
                 <span className="bench-home__unitcount">{c.units ? `${c.units} units · ` : ""}{c.people} people</span>
               </button>
             ))}
           </div>
-        )}
+          </div>
+        ))}
         {!drill && <div className="bench-skel h-40" />}
       </div>
 
