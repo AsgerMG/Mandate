@@ -4,6 +4,8 @@
 // panel (what landed and sources for a brain; proposals for the interviewer).
 // The conversation lives on the server: this view loads it, streams a turn,
 // re-attaches to a turn still running after a reload, and stops it for real.
+import { LiveMapView } from "./live-map";
+import { emptyMap, mergeMap, type LiveMap } from "@/lib/bench/livemap";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { parseWebSources, type BenchEvent, type Citation } from "@/lib/bench/events";
 import {
@@ -68,6 +70,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
   const [loading, setLoading] = useState(!!convId);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [busy, setBusy] = useState<Activity["busy"]>(null);
+  const [liveMap, setLiveMap] = useState<LiveMap>(emptyMap);
   const [rec, setRec] = useState<RecState>("idle");
   const [input, setInput] = useState("");
   const [banner, setBanner] = useState<string | null>(null);
@@ -115,6 +118,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
       L.text = (L.text + d).replace(/^\s+/, "").replace(/\n{3,}/g, "\n\n");
       if (L.raf === null) L.raf = requestAnimationFrame(flush);
     } else if (ev.t === "activity") setBusy({ label: ev.label, kind: ev.kind });
+    else if (ev.t === "map") setLiveMap((m) => mergeMap(m, ev));
     else if (ev.t === "cites") setConv((c) => ({ ...c, cites: { ...c.cites, ...ev.items } }));
     else if (ev.t === "source") setConv((c) => (c.sources.some((s) => s.url === ev.url) ? c : { ...c, sources: [...c.sources, { url: ev.url, label: ev.label }] }));
     else if (ev.t === "saved") setConv((c) => ({ ...c, saved: [...c.saved, { path: ev.path, ledger: ev.ledger }] }));
@@ -148,6 +152,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
     if (!res || res.status === 204) { setBusy(null); return; }
     // the replay starts from the turn's first event: rebuild the reply from it
     live.current = { text: "", saw: false, raf: null };
+    setLiveMap(emptyMap());
     setBusy({ label: "working", kind: "thinking" });
     await follow(res, () => id);
   }, [follow]);
@@ -174,6 +179,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
     setBanner(null);
     if (!opts.retry) setInput("");
     live.current = { text: "", saw: false, raf: null };
+    setLiveMap(emptyMap());
     const at = new Date().toISOString();
     setConv((c) => {
       let msgs = c.messages;
@@ -344,6 +350,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
                       {m.text ? (isInterviewer ? <Markdown text={withoutProposals(m.text)} cites={allCites} /> : <ReplyBody text={withoutBoard(m.text)} cites={allCites} />)
                         : busy && i === conv.messages.length - 1 ? <p className="bench-working"><Typing />{plainLabel(busy.label)}</p> : null}
                       {busy && i === conv.messages.length - 1 && m.text && <p className="bench-working bench-working--after"><Typing />{plainLabel(busy.label)}</p>}
+                      {!isInterviewer && i === conv.messages.length - 1 && <LiveMapView map={liveMap} running={!!busy} />}
                       {!busy && m.error && (
                         <div className="bench-alert" role="alert">
                           <p>{m.error}</p>

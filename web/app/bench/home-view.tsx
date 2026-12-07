@@ -29,17 +29,17 @@ const short = (s: string, n = 42) => (s.length > n ? `${s.slice(0, n - 1)}…` :
 /** At a market's top, the bodies that decide come first, then the banks and agencies that deliver. */
 const GOVERNS = new Set(["ministry", "committee", "institution", "parliament", "government"]);
 
-export function HomeView({ openQ, openIn, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
-  openQ?: string; openIn?: string[]; cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
+export function HomeView({ openQ, openIn, openNode, openMarket, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
+  openQ?: string; openIn?: string[]; openNode?: string; openMarket?: string; cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
 }) {
   const [figs, setFigs] = useState<Figures[] | null>(null);
-  const [market, setMarket] = useState("DE");
+  const [market, setMarket] = useState(openMarket && MARKET_NAME[openMarket] ? openMarket : "DE");
   const [q, setQ] = useState(openQ ?? "");
   const [asked, setAsked] = useState<string | null>(null);
   const [results, setResults] = useState<Result[] | null>(null);
   const [busy, setBusy] = useState(Boolean(openQ && openQ.trim().length >= 2));
   const [err, setErr] = useState<string | null>(null);
-  const [drillNode, setDrillNode] = useState<string | null>(null);
+  const [drillNode, setDrillNode] = useState<string | null>(openNode ?? null);
   const [drill, setDrill] = useState<Drill | null>(null);
   useEffect(() => {
     let live = true;
@@ -74,6 +74,12 @@ export function HomeView({ openQ, openIn, cases, needCount, onOpenCase, onNewCas
       });
     return () => { live = false; };
   }, [openQ, openIn]);
+  // Opened on a body (#/home?node=<key>&m=<market>, from the live map in a case): go straight to the map.
+  useEffect(() => {
+    if (!openNode) return;
+    const t = setTimeout(() => document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }), 400);
+    return () => clearTimeout(t);
+  }, [openNode]);
   const openInMap = (key: string) => { setDrillNode(key); document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   useEffect(() => { api<{ markets: Figures[] }>("/api/bench/figures").then((r) => setFigs(r.markets)).catch(() => setFigs([])); }, []);

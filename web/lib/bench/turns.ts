@@ -8,6 +8,7 @@
 // with its whole process group. One turn per conversation at a time. The
 // conversation file is updated as text arrives, so a reload or a restart loses
 // at most a second of it; a turn cut off by a restart is marked interrupted.
+import { lookupLabel, mapFound } from "./livemap";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -155,6 +156,20 @@ export function citationsOf(out: string): BenchEvent | null {
   } catch { return null; }
 }
 
+/** A brain_tool call in a Bash command: the tool and its JSON arguments. */
+export function brainCall(cmd: string): { tool: string; args: Record<string, unknown> } | null {
+  const m = cmd.match(/brain_tool\.ts\s+([a-z_]+)\s+'([^']*)'/);
+  if (!m) return null;
+  try { return { tool: m[1], args: JSON.parse(m[2]) as Record<string, unknown> }; } catch { return { tool: m[1], args: {} }; }
+}
+/** The one JSON object brain_tool prints, or null. */
+export function jsonOf(out: string): unknown {
+  const nl = out.indexOf("{\n");
+  const at = nl >= 0 ? nl : out.indexOf("{");
+  if (at < 0) return null;
+  try { const j = JSON.parse(out.slice(at)) as { result?: unknown }; return j && typeof j === "object" && "result" in j ? j.result : j; } catch { return null; }
+}
+
 export function hintFor(name: string, input: Record<string, unknown>): BenchEvent[] {
   if (name === "Bash") {
     const cmd = String(input.command ?? "");
@@ -253,6 +268,7 @@ export function startTurn(conversationId: string, message: string, opts: { onDon
 
   const savedMd: string[] = [];
   const bashIds = new Set<string>();
+  const lookups = new Map<string, string>(); // tool_use id -> the map tool it ran
   let stderr = "";
   let resultError: string | null = null;
   let buf = "";
@@ -287,14 +303,22 @@ export function startTurn(conversationId: string, message: string, opts: { onDon
             if (h.t === "source" && !sources.some((s) => s.url === h.url)) { sources.push({ url: h.url, label: h.label }); dirty = true; }
             emit(h);
           }
-          if (b.name === "Bash" && b.id) bashIds.add(b.id);
+          if (b.name === "Bash" && b.id) {
+            bashIds.add(b.id);
+            const lk = brainCall(String(input.command ?? ""));
+            const label = lk && lookupLabel(lk.tool, lk.args);
+            if (lk && label) { lookups.set(b.id, lk.tool); emit({ t: "map", id: b.id, lookup: label }); }
+          }
           const fp = String(input.file_path ?? "");
           if (b.name === "Write" && fp.includes(BENCH_RUNS_DIR) && fp.endsWith(".md")) savedMd.push(fp);
         }
       } else if (ev.type === "user") {
         for (const b of ev.message?.content ?? []) {
           if (b.type !== "tool_result" || !b.tool_use_id || !bashIds.has(b.tool_use_id)) continue;
-          const c = citationsOf(toolResultText(b.content));
+          const out = toolResultText(b.content);
+          const tool = lookups.get(b.tool_use_id);
+          if (tool) emit({ t: "map", id: b.tool_use_id, done: true, ...mapFound(tool, jsonOf(out)) });
+          const c = citationsOf(out);
           if (c && c.t === "cites") { Object.assign(cites, c.items); dirty = true; emit(c); }
         }
       } else if (ev.type === "result" && ev.is_error) {

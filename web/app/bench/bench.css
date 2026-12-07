@@ -591,3 +591,21 @@ button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px
 .bench-home__open { margin-top: .5rem; padding: 0; border: 0; background: none; font-size: 12.5px; color: #7f5820; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .bench-home__group { margin: .9rem 0 .45rem; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #9a8d70; }
 .bench-home__crumbs span { display: inline-flex; align-items: center; }
+
+/* the live map under a running reply (live-map.tsx) */
+.bench-livemap { margin: .75rem 0; padding: .7rem .9rem; border: 1px solid var(--line, #e4dccb); border-radius: 10px; background: #fffdf8; }
+.bench-livemap__head { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #8a7a5c; cursor: pointer; }
+.bench-livemap[data-running] .bench-livemap__head::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: #b8862b; animation: lm-pulse 1.2s ease-in-out infinite; }
+.bench-livemap__tree { margin-top: .5rem; font-size: .88rem; }
+.bench-livemap__row { animation: lm-in .45s ease-out both; }
+.bench-livemap__row a { display: flex; align-items: baseline; gap: .45rem; padding: .18rem .3rem; border-radius: 6px; color: inherit; text-decoration: none; }
+.bench-livemap__row a:hover { background: #f4eddd; }
+.bench-livemap__row[data-new] > a { background: #fbf1d9; transition: background 1.5s; }
+.bench-livemap__row[data-match] .bench-livemap__name { font-weight: 600; }
+.bench-livemap__elbow { color: #c9bb9c; }
+.bench-livemap__kind { font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: #9a8b6c; min-width: 5.5rem; }
+.bench-livemap__person { margin: .05rem 0 .2rem; font-size: .84rem; color: #1f2a44; animation: lm-in .45s ease-out both; }
+.bench-livemap__pending { margin-top: .35rem; font-size: .82rem; color: #8a7a5c; font-style: italic; animation: lm-pulse 1.4s ease-in-out infinite; }
+@keyframes lm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes lm-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bench-livemap__row, .bench-livemap__person, .bench-livemap__pending, .bench-livemap[data-running] .bench-livemap__head::before { animation: none; } }

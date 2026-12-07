@@ -1,6 +1,7 @@
 // The local bench app (/bench): what the server route streams to the page, and
 // the small pieces of reading both sides share. Pure: no node imports, so the
 // client page can use it (check_client_boundary).
+import type { MapEvent } from "./livemap";
 
 /** One line of the NDJSON stream /api/bench/chat sends. */
 export type BenchEvent =
@@ -14,6 +15,8 @@ export type BenchEvent =
   | { t: "conversation"; id: string }
   /** keep-alive while a long researched turn runs without output */
   | { t: "ping" }
+  /** the live map: a lookup started, or what it found (lib/bench/livemap.ts) */
+  | MapEvent
   | { t: "done"; error?: string; stopped?: boolean };
 
 export type Citation = { quote?: string; label?: string; url?: string };
