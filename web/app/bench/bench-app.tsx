@@ -202,7 +202,10 @@ export function BenchApp() {
             ))}
           </RailSection>
 
-          <RailSection title={`Training ${BRAIN_LABEL[activeBrain]}`}>
+          {/* training is occasional work: one folded line, open only while you are in it (owner 7 Dec: "clean") */}
+          <details className="bench-rail__fold" open={["review", "runs", "feedback", "progress", "knowledge", "playbooks", "interviews"].includes(route.v) || undefined}>
+          <summary className="bench-rail__item bench-rail__item--muted">Training {BRAIN_LABEL[activeBrain]}{openFeedback > 0 && <span className="bench-count">{openFeedback}</span>}</summary>
+          <RailSection title="">
             <button className="bench-rail__item" aria-current={navTo("review") ?? navTo("runs")} onClick={() => go("#/train/review")}>Test runs</button>
             <button className="bench-rail__item" aria-current={navTo("feedback")} onClick={() => go("#/train/feedback")}>
               <span className="flex-1">Your notes</span>{openFeedback > 0 && <span className="bench-count">{openFeedback}</span>}
@@ -212,6 +215,7 @@ export function BenchApp() {
             <button className="bench-rail__item" aria-current={navTo("playbooks")} onClick={() => go("#/train/playbooks")}>Playbook</button>
             <button className="bench-rail__item" aria-current={navTo("interviews")} onClick={() => go("#/train/interviews")}>Interviews</button>
           </RailSection>
+          </details>
 
         </nav>
 
