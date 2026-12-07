@@ -16,8 +16,9 @@ heldout_deeptech_fr_series_a, heldout_uk_scaleup_eu_plant, train_cleantech_se_de
 - ONE conversation per window. If `mandate/eval/loop/log.jsonl` shows a `converse` started less than 4.5 hours
   ago, do not start another: write the digest line "skipped: window not open" and stop.
 - Git: stage NAMED paths only (never `git add -A`, `-a`, `.`). Commit, then `git fetch origin && git rebase
-  origin/main && git push origin HEAD:main`; the pre-push preflight must pass. If the rebase or push fails,
-  stop and say so in the digest; never force-push, never delete a branch or worktree.
+  origin/main && git push origin HEAD:main`; the pre-push preflight must pass. If the push is rejected only
+  because main moved meanwhile, fetch, rebase and push again (at most 3 tries). If the rebase conflicts, the
+  preflight fails, or the 3rd try fails, stop and say so in the digest; never force-push, never delete a branch or worktree.
 - Never change playbooks, agents, skills, tools or code. Method changes are the owner's session's work: you
   may only DRAFT a proposal as a new file `mandate/eval/loop/proposals/NN_<slug>.md` (not applied).
 - Personal data: public roles only; never print secrets or env values.
