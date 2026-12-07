@@ -74,6 +74,7 @@ loops:
     brain: wincent
     state: parked
     trigger: "After tonight's uk_scaleup arc11 shows the gate works: add it to the bench turn with a visible 'checking before sending' step, not a fake user message (UI design first)."
+  - {id: old_wincent_repo, title: "Old AsgerMG/Wincent repo still ran a weekly 'Corpus currency' check that failed and emailed every Sunday since 8 Nov", brain: wincent, state: done, closed: "2026-12-07", note: "repo ARCHIVED (owner 7 Dec): read-only, all its workflows and Dependabot stopped, nothing deleted, unarchivable; superseded by the Mandate monorepo (last push 4 Nov). Its 6 open Dependabot PRs froze with it; the 11 on Mandate remain the owner's decision"}
   - id: sendable_brief
     title: "THE MILESTONE (owner 4 Dec): by Fri 18 Dec, on 8 cases, Wincent's brief is one the owner would SEND to a client, graded by HIM"
     brain: wincent
