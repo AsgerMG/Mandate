@@ -164,3 +164,29 @@ describe("the org chain, not just the top", () => {
     expect(r.people[0].unit_path).toBe("BMWE > Abteilung I > Unterabteilung I B > Referat I B 3: Regionale Wirtschaftspolitik; GRW");
   });
 });
+
+import { drillDown } from "./capital";
+describe("drillDown: ministry > unit > person, people only at the unit", () => {
+  const rows = [
+    { key: "de.bund", parent_key: null, name: "Federal government", kind: "ministry", market: "DE", role: null, citations: [] },
+    { key: "de.bmwe", parent_key: "de.bund", name: "BMWE", kind: "ministry", market: "DE", role: null, citations: [] },
+    { key: "de.bmwe.i", parent_key: "de.bmwe", name: "Abteilung I", kind: "division", market: "DE", role: null, citations: [] },
+    { key: "de.bmwe.ib3", parent_key: "de.bmwe.i", name: "Referat I B 3", kind: "unit", market: "DE", role: "GRW", citations: [] },
+    { key: "de.bmwe.x", parent_key: "de.bmwe", name: "Abteilung X", kind: "division", market: "DE", role: null, citations: [] }];
+  const port = { institutions: async () => rows, stakeholders: async (keys: string[]) => [
+    { key: "m", institution_key: "de.bmwe", role: "Bundesministerin", holder_name: "Minister M", last_verified: "2026-11-18", citations: [] },
+    { key: "a", institution_key: "de.bmwe.ib3", role: "Referatsleiter", holder_name: "Dr. Alm", last_verified: "2026-11-18", citations: [] }].filter((p) => keys.includes(p.institution_key)) } as unknown as CapitalPort;
+  it("starts at the top and counts what sits below each body", async () => {
+    const r = await drillDown(port, "DE") as { children: { key: string; units: number; people: number }[] };
+    expect(r.children[0]).toMatchObject({ key: "de.bund", units: 4, people: 2 });
+  });
+  it("shows a node's units with the busiest first, and only the people AT that node", async () => {
+    const r = await drillDown(port, "DE", "de.bmwe") as { children: { key: string }[]; people: { holder: string }[]; path: { key: string }[] };
+    expect(r.children.map((c) => c.key)).toEqual(["de.bmwe.i", "de.bmwe.x"]);
+    expect(r.people.map((p) => p.holder)).toEqual(["Minister M"]);
+    expect(r.path.map((p) => p.key)).toEqual(["de.bund", "de.bmwe"]);
+    const unit = await drillDown(port, "DE", "de.bmwe.ib3") as { people: { holder: string }[]; node: { remit: string } };
+    expect(unit.people.map((p) => p.holder)).toEqual(["Dr. Alm"]);
+    expect(unit.node.remit).toBe("GRW");
+  });
+});

@@ -10,6 +10,9 @@ type Node = { key: string; parent: string | null; kind: string; name: string; re
 type Person = { role: string; holder: string | null; unit: string; as_of: string; seniority: string };
 type Result = { unit: Node & { remit?: string }; chain: Node[]; people: Person[] };
 type Case = { id: string; title: string; updated_at: string; brain: string; running?: boolean };
+type DrillChild = { key: string; name: string; kind: string; remit: string | null; units: number; people: number };
+type Drill = { node: { key: string; name: string; kind: string; remit: string | null } | null; path: { key: string; name: string; kind: string }[];
+  children: DrillChild[]; people: { holder: string; role: string; as_of: string; seniority: string }[]; error?: string };
 
 const MARKET_NAME: Record<string, string> = { DE: "Germany", FR: "France", IT: "Italy", UK: "United Kingdom", EU: "European Union" };
 const EXAMPLES: Record<string, string[]> = {
@@ -31,6 +34,15 @@ export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
   const [results, setResults] = useState<Result[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [drillNode, setDrillNode] = useState<string | null>(null);
+  const [drill, setDrill] = useState<Drill | null>(null);
+  useEffect(() => {
+    let live = true;
+    api<Drill>(`/api/bench/drill?market=${market}${drillNode ? `&node=${encodeURIComponent(drillNode)}` : ""}`)
+      .then((d) => { if (live) setDrill(d); }).catch(() => { if (live) setDrill(null); });
+    return () => { live = false; };
+  }, [market, drillNode]);
+  const openInMap = (key: string) => { setDrillNode(key); document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   useEffect(() => { api<{ markets: Figures[] }>("/api/bench/figures").then((r) => setFigs(r.markets)).catch(() => setFigs([])); }, []);
   const total = useMemo(() => (figs ?? []).reduce((a, f) => ({ people: a.people + f.people, units: a.units + f.units, remits: a.remits + f.remits }), { people: 0, units: 0, remits: 0 }), [figs]);
@@ -60,7 +72,7 @@ export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
         </div>
         {(figs ?? []).map((f) => (
           <button key={f.market} type="button" className="bench-home__fig" data-on={market === f.market || undefined}
-            onClick={() => { setMarket(f.market); setResults(null); setAsked(null); }} title={`Search ${MARKET_NAME[f.market]}`}>
+            onClick={() => { setMarket(f.market); setResults(null); setAsked(null); setDrillNode(null); }} title={`Search ${MARKET_NAME[f.market]}`}>
             <span className="bench-home__mk">{f.market}</span>
             <span className="bench-home__num bench-home__num--sm">{fmt(f.people)}</span>
             <span className="bench-home__label">people · {fmt(f.units)} units</span>
@@ -96,11 +108,47 @@ export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
                     <p key={`${p.holder}-${p.role}`} className="mb-chain__person">{p.holder}, {p.role}<span className="bench-home__asof"> · as of {p.as_of}</span>{p.unit !== r.unit.name ? <span className="bench-home__asof"> · {p.unit}</span> : null}</p>
                   )) : <p className="mb-chain__person mb-chain__person--none">No named holder published: ask the unit by its name</p>}
                   {r.unit.remit && <p className="mb-chain__remit">{r.unit.remit}</p>}
+                  <button type="button" className="bench-home__open" onClick={() => openInMap(r.unit.key)}>Open in the map ›</button>
                 </div>
               </div>
             ))}
           </div>
         )}
+      </div>
+
+      <div className="bench-home__map" id="home-map">
+        <p className="bench-eyebrow">Explore the map · {MARKET_NAME[market]}</p>
+        <nav className="bench-home__crumbs" aria-label="Where you are">
+          <button type="button" onClick={() => setDrillNode(null)} data-on={!drillNode || undefined}>{MARKET_NAME[market]}</button>
+          {(drill?.path ?? []).map((p) => (
+            <span key={p.key}><span className="bench-home__sep">›</span>
+              <button type="button" onClick={() => setDrillNode(p.key)} data-on={drillNode === p.key || undefined}>{p.name}</button></span>
+          ))}
+        </nav>
+        {drill?.node && (
+          <div className="bench-home__here">
+            <p className="mb-chain__kind">{drill.node.kind}</p>
+            <h3 className="bench-home__herename">{drill.node.name}</h3>
+            {drill.node.remit && <p className="mb-chain__remit">{drill.node.remit}</p>}
+            {drill.people.length ? (
+              <ul className="bench-home__people">{drill.people.slice(0, 8).map((p) => (
+                <li key={`${p.holder}-${p.role}`}><b>{p.holder}</b>, {p.role}<span className="bench-home__asof"> · as of {p.as_of}</span></li>))}</ul>
+            ) : <p className="bench-home__hint">No named holder at this level{drill.children.length ? ": open a unit below to reach the people who handle it." : "."}</p>}
+          </div>
+        )}
+        {drill && drill.children.length > 0 && (
+          <div className="bench-home__units">
+            {drill.children.map((c) => (
+              <button key={c.key} type="button" className="bench-home__unit" onClick={() => setDrillNode(c.key)}>
+                <span className="mb-chain__kind">{c.kind}</span>
+                <span className="bench-home__unitname">{c.name}</span>
+                {c.remit && <span className="bench-home__unitremit">{c.remit.length > 110 ? `${c.remit.slice(0, 109)}…` : c.remit}</span>}
+                <span className="bench-home__unitcount">{c.units ? `${c.units} units · ` : ""}{c.people} people</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {!drill && <div className="bench-skel h-40" />}
       </div>
 
       <div className="bench-home__cols">

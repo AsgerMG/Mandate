@@ -1063,6 +1063,36 @@ export async function institutionTree(port: CapitalPort, input: { market: string
     ...(queryNote ? { query_note: queryNote } : {}), note: "From the institutions' official org charts. With a query, each match (match: true) comes with its chain of parents: draw the chain from the ministry down to the unit as a `hierarchies` entry. Ask for a sub-node (institution: its key) or a higher depth (up to 4) to go deeper." };
 }
 
+/** One step of the drill-down explorer (owner 7 Dec: "Ministry > Units > Person, Government > Committees > people;
+ *  only expand on people once we have drilled down to the correct unit"). For a node (or, without one, the market's
+ *  top): the path down to it, its child units (each with how many units and named people sit below it, the busiest
+ *  first) and the people AT this node only, most senior first. */
+export async function drillDown(port: CapitalPort, market: string, nodeKey?: string | null) {
+  const rows = port.institutions ? await port.institutions(market) : [];
+  const byKey = new Map(rows.map((r) => [r.key, r]));
+  const kids = new Map<string, InstitutionRow[]>();
+  for (const r of rows) if (r.parent_key && byKey.has(r.parent_key)) kids.set(r.parent_key, [...(kids.get(r.parent_key) ?? []), r]);
+  const node = nodeKey ? byKey.get(nodeKey) ?? null : null;
+  if (nodeKey && !node) return { error: `no node '${nodeKey}' in ${market}` };
+  const children = node ? (kids.get(node.key) ?? []) : rows.filter((r) => !r.parent_key || !byKey.has(r.parent_key));
+  const below = (k: string): string[] => { const out: string[] = []; const st = [...(kids.get(k) ?? [])]; while (st.length && out.length < 20000) { const r = st.pop()!; out.push(r.key); st.push(...(kids.get(r.key) ?? [])); } return out; };
+  const scope = node ? [node.key, ...below(node.key)] : rows.map((r) => r.key);
+  const people = port.stakeholders ? (await port.stakeholders(scope)).filter((p) => p.holder_name) : [];
+  const perKey = new Map<string, number>();
+  for (const p of people) perKey.set(p.institution_key, (perKey.get(p.institution_key) ?? 0) + 1);
+  const path: { key: string; name: string; kind: string }[] = [];
+  for (let c: InstitutionRow | undefined = node ?? undefined; c && path.length < 14; c = c.parent_key ? byKey.get(c.parent_key) : undefined) path.unshift({ key: c.key, name: c.name, kind: c.kind });
+  const kidRows = children.map((c) => {
+    const sub = below(c.key);
+    return { key: c.key, name: c.name, kind: c.kind, remit: c.role ?? null, units: sub.length,
+      people: (perKey.get(c.key) ?? 0) + sub.reduce((n, k) => n + (perKey.get(k) ?? 0), 0) };
+  }).sort((a, b) => b.people - a.people || b.units - a.units || a.name.localeCompare(b.name)).slice(0, 80);
+  const here = node ? people.filter((p) => p.institution_key === node.key)
+    .sort((a, b) => roleRank(a.role) - roleRank(b.role))
+    .map((p) => ({ holder: p.holder_name, role: p.role, as_of: p.last_verified, seniority: ["head", "deputy", "director / unit head", "other", "staff"][roleRank(p.role)] })) : [];
+  return { market, node: node ? { key: node.key, name: node.name, kind: node.kind, remit: node.role ?? null } : null, path, children: kidRows, people: here };
+}
+
 /**
  * stakeholders: who holds which role in an institution or unit (and the units under it), as
  * printed in the official org chart, with the date it was verified and how the person is tied to
