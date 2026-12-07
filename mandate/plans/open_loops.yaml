@@ -68,7 +68,7 @@ loops:
     title: "BMLEH and BMWSB charts refused (403) during the approved apply of 6 Dec: 246 units/people wait on them"
     brain: wincent
     state: parked
-    trigger: "Mon 7 Dec: retry `load_graph_de.py --market DE --only de.bmleh,de.bmwsb --apply`, then `load_graph_de_structure.py --market DE --apply` (both inside the owner's 6 Dec approval). Still refused: the monthly refresh of Sun 20 Dec retries them."
+    trigger: "Retried Mon 7 Dec 08:55 UTC: still 403 (the ministries block automated PDF downloads, also via the browser fallback). The monthly refresh of Sun 20 Dec retries them; if it loads the charts, `load_graph_de_structure.py --market DE --apply` (inside the owner's 6 Dec approval). Not on the 8 cases' critical path."
   - id: bench_chat_gate
     title: "The pre-send gate in the owner's own bench chat (web/lib/bench/turns.ts): today only the measured runs (conversation.py) and the autopilot have it"
     brain: wincent
