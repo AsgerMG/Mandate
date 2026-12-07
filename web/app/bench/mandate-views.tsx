@@ -256,9 +256,16 @@ function CharterView({ c }: { c: Charter }) {
 
 function Quotes({ from }: { from: Quote[] }) {
   if (!from.length) return <p className="bench-quote bench-quote--none">No sentence from the documents given.</p>;
-  return <>{from.map((q, i) => (
-    <p key={i} className="bench-quote" data-found={q.found ? "yes" : "no"}>“{q.quote}” <span>{q.file} · {q.found ? "found in the file" : "NOT found in the files: check it"}</span></p>
-  ))}</>;
+  const missing = from.filter((q) => !q.found).length;
+  // folded to one line; open by itself when a quote is not in the files (that is what needs checking)
+  return (
+    <details className="bench-quotes" open={missing > 0 || undefined}>
+      <summary data-found={missing ? "no" : "yes"}>{from.length} {from.length === 1 ? "sentence" : "sentences"} from the documents · {missing ? `${missing} NOT found: check` : "all found"}</summary>
+      {from.map((q, i) => (
+        <p key={i} className="bench-quote" data-found={q.found ? "yes" : "no"}>“{q.quote}” <span>{q.file} · {q.found ? "found" : "NOT found in the files"}</span></p>
+      ))}
+    </details>
+  );
 }
 
 /** Step one of a mandate: the proposal and the contract in, a drafted charter and workstreams out, approved by the owner. */

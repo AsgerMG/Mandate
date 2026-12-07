@@ -687,3 +687,6 @@ button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px
 .bench-charter__row { font-size: 13px; margin: .3rem 0; color: #23304a; }
 .bench-charter__row b { display: inline-block; min-width: 7rem; color: #6b5a3a; font-weight: 500; }
 .bench-charter__row ul { margin: .2rem 0 0 7rem; list-style: disc; }
+.bench-quotes { margin: .35rem 0 .2rem; }
+.bench-quotes > summary { cursor: pointer; font-size: 12px; color: #2f7a4f; }
+.bench-quotes > summary[data-found="no"] { color: #a4472f; font-weight: 600; }
