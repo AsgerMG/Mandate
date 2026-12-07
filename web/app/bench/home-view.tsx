@@ -34,10 +34,10 @@ export function HomeView({ openQ, openIn, cases, needCount, onOpenCase, onNewCas
 }) {
   const [figs, setFigs] = useState<Figures[] | null>(null);
   const [market, setMarket] = useState("DE");
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(openQ ?? "");
   const [asked, setAsked] = useState<string | null>(null);
   const [results, setResults] = useState<Result[] | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(Boolean(openQ && openQ.trim().length >= 2));
   const [err, setErr] = useState<string | null>(null);
   const [drillNode, setDrillNode] = useState<string | null>(null);
   const [drill, setDrill] = useState<Drill | null>(null);
@@ -57,6 +57,7 @@ export function HomeView({ openQ, openIn, cases, needCount, onOpenCase, onNewCas
       .then((r) => (r.results ?? []).map((res) => ({ m, res }))).catch(() => [] as { m: string; res: Result }[])))
       .then((all) => {
         if (!live) return;
+        setBusy(false);
         const ranked = all.flat().map((x) => ({ ...x, ...chainMatch(openQ, openIn ?? [], x.res) })).sort((a, b) => b.score - a.score);
         setQ(openQ); setAsked(openQ);
         const best = ranked[0];
@@ -121,6 +122,7 @@ export function HomeView({ openQ, openIn, cases, needCount, onOpenCase, onNewCas
         <p className="bench-home__try">Try {(EXAMPLES[market] ?? []).map((x, i) => (
           <button key={x} type="button" className="bench-home__chip" onClick={() => void search(x)}>{x}{i < 2 ? "" : ""}</button>))}</p>
 
+        {busy && openQ && !results && <p className="bench-note">Looking for “{openQ}” across Germany, France, Italy, the UK and the EU…</p>}
         {err && <p className="bench-note">{err}</p>}
         {results && results.length === 0 && closest && <p className="bench-note">“{asked}” is not in the map under the name the case uses{openIn?.length ? ` (under ${openIn.join(" › ")})` : ""}. Search it by its official name, or open the body above it below.</p>}
         {results && results.length === 0 && !closest && <p className="bench-note">Nothing in the {MARKET_NAME[market]} map matches “{asked}”. Try the name of the body or the programme.</p>}
