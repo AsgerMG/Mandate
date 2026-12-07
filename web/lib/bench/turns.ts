@@ -268,7 +268,7 @@ export function startTurn(conversationId: string, message: string, opts: { onDon
 
   const savedMd: string[] = [];
   const bashIds = new Set<string>();
-  const lookups = new Map<string, string>(); // tool_use id -> the map tool it ran
+  const lookups = new Map<string, { tool: string; args: Record<string, unknown> }>(); // tool_use id -> the map lookup it ran
   let stderr = "";
   let resultError: string | null = null;
   let buf = "";
@@ -307,7 +307,7 @@ export function startTurn(conversationId: string, message: string, opts: { onDon
             bashIds.add(b.id);
             const lk = brainCall(String(input.command ?? ""));
             const label = lk && lookupLabel(lk.tool, lk.args);
-            if (lk && label) { lookups.set(b.id, lk.tool); emit({ t: "map", id: b.id, lookup: label }); }
+            if (lk && label) { lookups.set(b.id, lk); emit({ t: "map", id: b.id, lookup: label }); }
           }
           const fp = String(input.file_path ?? "");
           if (b.name === "Write" && fp.includes(BENCH_RUNS_DIR) && fp.endsWith(".md")) savedMd.push(fp);
@@ -316,8 +316,8 @@ export function startTurn(conversationId: string, message: string, opts: { onDon
         for (const b of ev.message?.content ?? []) {
           if (b.type !== "tool_result" || !b.tool_use_id || !bashIds.has(b.tool_use_id)) continue;
           const out = toolResultText(b.content);
-          const tool = lookups.get(b.tool_use_id);
-          if (tool) emit({ t: "map", id: b.tool_use_id, done: true, ...mapFound(tool, jsonOf(out)) });
+          const lk = lookups.get(b.tool_use_id);
+          if (lk) emit({ t: "map", id: b.tool_use_id, done: true, ...mapFound(lk.tool, jsonOf(out), lk.args) });
           const c = citationsOf(out);
           if (c && c.t === "cites") { Object.assign(cites, c.items); dirty = true; emit(c); }
         }

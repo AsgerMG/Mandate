@@ -38,4 +38,10 @@ describe("live map", () => {
     m = mergeMap(m, { t: "map", id: "b", done: true, ...mapFound("stakeholders", { institution: "de.bmwe", name: "BMWE", people: [...heads, { holder: "Dr. Alm", role: "Head of Unit I B 3", unit: "Unit I B 3", unit_key: "de.bmwe.i.b3" }] }) });
     expect(m.people.map((p) => p.holder)).toEqual(["H0", "H1", "H2", "Dr. Alm"]);
   });
+  it("puts the unit Wincent asked about first", () => {
+    const out = { institution: "de.smwa", name: "SMWA", people: ["Personal", "Haushalt", "Justiziariat", "Marktordnung"].map((u, i) => ({ holder: `H${i}`, role: "Head", unit: `Referat 1${i}: ${u}`, unit_key: `de.smwa.1${i}` }))
+      .concat([{ holder: "Stephan Stein", role: "Head of Referat 33", unit: "Referat 33: Regionale Wirtschaftsentwicklung", unit_key: "de.smwa.33" }]) };
+    const m = mergeMap(emptyMap(), { t: "map", id: "s", done: true, ...mapFound("stakeholders", out, { query: "Referat 33 Regionale Wirtschaftsentwicklung GRW" }) });
+    expect(m.people[0].holder).toBe("Stephan Stein");
+  });
 });

@@ -25,7 +25,9 @@ type Tree = { nodes?: { key: string; parent: string | null; name: string; kind: 
 type People = { institution?: string; name?: string; people?: { holder: string | null; role: string; unit: string; unit_key: string }[] };
 
 /** What a finished lookup found, cut to what the tree should show. */
-export function mapFound(tool: string, out: unknown): Pick<MapEvent, "nodes" | "people"> {
+const words = (s: string) => new Set(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2));
+
+export function mapFound(tool: string, out: unknown, args: Record<string, unknown> = {}): Pick<MapEvent, "nodes" | "people"> {
   if (!out || typeof out !== "object") return {};
   if (tool === "institution_tree") {
     const all = (out as Tree).nodes ?? [];
@@ -44,8 +46,12 @@ export function mapFound(tool: string, out: unknown): Pick<MapEvent, "nodes" | "
   if (tool === "stakeholders") {
     const o = out as People;
     const nodes: MapNode[] = o.institution && o.name ? [{ key: o.institution, parent: null, name: o.name, kind: "body" }] : [];
-    const people = (o.people ?? []).filter((p) => p.holder).slice(0, 8)
-      .map((p) => ({ holder: p.holder as string, role: p.role, unit_key: p.unit_key, unit: p.unit }));
+    // the people in the unit Wincent asked about first (its query words in the unit's name or the role)
+    const q = words(String(args.query ?? ""));
+    const fit = (p: { unit: string; role: string }) => { const w = words(`${p.unit} ${p.role}`); return [...q].filter((x) => w.has(x)).length; };
+    const people = (o.people ?? []).filter((p) => p.holder).map((p, i) => ({ p, i, f: fit(p) }))
+      .sort((a, b) => b.f - a.f || a.i - b.i).slice(0, 8)
+      .map(({ p }) => ({ holder: p.holder as string, role: p.role, unit_key: p.unit_key, unit: p.unit }));
     return { nodes, people };
   }
   return {};
