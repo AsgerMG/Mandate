@@ -18,8 +18,8 @@ import { HomeView } from "./home-view";
 import { KnowledgeView } from "./knowledge-view";
 
 type Route =
-  | { v: "chat"; id: string | null; brain?: Brain; mandateId?: string | null; board?: boolean }
-  | { v: "mandates" } | { v: "mandate-new" } | { v: "mandate"; id: string } | { v: "mandate-edit"; id: string }
+  | { v: "chat"; id: string | null; brain?: Brain; mandateId?: string | null; workstreamId?: string | null; board?: boolean }
+  | { v: "mandates" } | { v: "mandate-new" } | { v: "mandate"; id: string; ws?: string } | { v: "mandate-edit"; id: string }
   | { v: "home"; q?: string; in?: string[]; node?: string; m?: string } | { v: "needs" } | { v: "interviews" } | { v: "feedback" } | { v: "review"; id: string | null; board?: boolean } | { v: "runs"; file: string | null } | { v: "playbooks"; file: string | null } | { v: "progress" } | { v: "knowledge" };
 
 function parseRoute(hash: string): Route {
@@ -36,9 +36,9 @@ function parseRoute(hash: string): Route {
     case "home": return { v: "home", q: qs.get("q") ?? undefined, in: qs.get("in")?.split(" › ").filter(Boolean), node: qs.get("node") ?? undefined, m: qs.get("m") ?? undefined };
     case "needs": return { v: "needs" };
     case "c": return { v: "chat", id: parts[1] ?? null, board: parts[2] === "board" };
-    case "new": return { v: "chat", id: null, brain: BRAINS.includes(parts[1] as Brain) ? (parts[1] as Brain) : undefined, mandateId: qs.get("m") };
+    case "new": return { v: "chat", id: null, brain: BRAINS.includes(parts[1] as Brain) ? (parts[1] as Brain) : undefined, mandateId: qs.get("m"), workstreamId: qs.get("w") };
     case "mandates": return parts[1] === "new" ? { v: "mandate-new" } : { v: "mandates" };
-    case "m": return parts[2] === "edit" ? { v: "mandate-edit", id: parts[1] } : { v: "mandate", id: parts[1] };
+    case "m": return parts[2] === "edit" ? { v: "mandate-edit", id: parts[1] } : { v: "mandate", id: parts[1], ws: parts[2] === "w" ? parts[3] : undefined };
     case "train":
       if (parts[1] === "review") return { v: "review", id: parts[2] ?? null, board: parts[3] === "board" };
       if (parts[1] === "runs") return { v: "runs", file: parts[2] ?? null };
@@ -117,9 +117,10 @@ export function BenchApp() {
     brain: route.v === "chat" && route.brain ? route.brain : brain,
     kind: "chat",
     mandateId: route.v === "chat" ? route.mandateId ?? null : null,
+    workstreamId: route.v === "chat" ? route.workstreamId ?? null : null,
   }), [route, brain]);
   // One ChatView per conversation; a draft keeps its view when it becomes a conversation.
-  const draftKey = `new:${nonce}:${draft.brain}:${draft.mandateId ?? ""}`;
+  const draftKey = `new:${nonce}:${draft.brain}:${draft.mandateId ?? ""}:${draft.workstreamId ?? ""}`;
   const chatKey = route.v === "chat" && route.id ? aliases[route.id] ?? route.id : draftKey;
   const chatMandateId = route.v === "chat" ? (route.id ? openSummary?.mandate_id ?? null : draft.mandateId) : null;
   const chatMandate = mandates.find((m) => m.id === chatMandateId) ?? null;
@@ -139,7 +140,7 @@ export function BenchApp() {
   const figureName = openSummary && !isBrainAgent(openSummary.agent) ? BRAIN_LABEL[openSummary.agent] : BRAIN_LABEL[figureBrain];
 
   // eval runs are read under Train, Review runs, not among the cases
-  const chats = recent.filter((c) => isBrainAgent(c.agent) && c.kind !== "eval_run" && c.kind !== "eval_conversation");
+  const chats = recent.filter((c) => isBrainAgent(c.agent) && c.kind !== "eval_run" && c.kind !== "eval_conversation" && c.kind !== "setup");
   const brainChats = chats.filter((c) => c.brain === activeBrain);
   const reviewing = route.v === "review" && !!route.id;
   const navTo = (r: Route["v"]) => (route.v === r ? "page" : undefined);
@@ -269,9 +270,10 @@ export function BenchApp() {
             ? <MandateForm initial={mandates.find((m) => m.id === route.id)} onSaved={(m) => { refresh(); go(`#/m/${m.id}`, true); }} onCancel={() => history.back()} />
             : <section className="bench-page"><div className="bench-skel h-64" /></section>)}
           {route.v === "mandate" && (
-            <MandateOverview key={route.id} id={route.id} refreshKey={refreshKey}
+            <MandateOverview key={route.id} id={route.id} ws={route.ws} refreshKey={refreshKey}
               onOpenConversation={(id) => go(`#/c/${id}`)}
-              onNewConversation={(b) => go(`#/new/${b}?m=${route.id}`)}
+              onOpenWorkstream={(w) => go(w ? `#/m/${route.id}/w/${w}` : `#/m/${route.id}`)}
+              onNewConversation={(b, w) => go(`#/new/${b}?m=${route.id}${w ? `&w=${w}` : ""}`)}
               onEdit={(m) => go(`#/m/${m.id}/edit`)} />
           )}
           {route.v === "needs" && <NeedsView key={activeBrain} brain={activeBrain} refreshKey={refreshKey} onGo={(h) => go(h)} />}

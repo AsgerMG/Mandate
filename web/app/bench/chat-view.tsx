@@ -20,7 +20,7 @@ import { splitReply } from "@/lib/bench/reply";
 import { Recorder, type RecorderHandle, type RecState } from "./recorder";
 import { ReviewComments, RunPanel } from "./review-views";
 
-export type Draft = { agent: Agent; brain: Brain; kind: ConversationKind; mandateId: string | null; guide?: string; title?: string };
+export type Draft = { agent: Agent; brain: Brain; kind: ConversationKind; mandateId: string | null; workstreamId?: string | null; guide?: string; title?: string };
 export type Activity = { busy: null | { label: string; kind: string }; recording: RecState };
 
 const SAVE_PROMPT = "Please save the run now, in the bench format.";
@@ -40,10 +40,10 @@ const STARTERS: Record<Brain, { title: string; tag: string; text: string }[]> = 
   ],
 };
 
-const KIND_LABEL: Record<ConversationKind, string> = { chat: "Case", interview: "Interview", lesson: "Lesson", distil: "Distil", retest: "Re-test", score: "Judgement", eval_run: "Eval run", eval_conversation: "Simulated conversation" };
+const KIND_LABEL: Record<ConversationKind, string> = { chat: "Case", setup: "Mandate setup", interview: "Interview", lesson: "Lesson", distil: "Distil", retest: "Re-test", score: "Judgement", eval_run: "Eval run", eval_conversation: "Simulated conversation" };
 const plainLabel =(s: string) => `${s.charAt(0).toUpperCase()}${s.slice(1)}…`;
 const newDraftConv = (d: Draft): BenchConversation => ({
-  id: "", mandate_id: d.mandateId, agent: d.agent, brain: d.brain, kind: d.kind, title: d.title ?? "", guide: d.guide,
+  id: "", mandate_id: d.mandateId, workstream_id: d.workstreamId ?? null, agent: d.agent, brain: d.brain, kind: d.kind, title: d.title ?? "", guide: d.guide,
   session_id: null, messages: [], cites: {}, sources: [], saved: [], created_at: "", updated_at: "",
 });
 
@@ -197,7 +197,7 @@ export function ChatView({ convId, initialTab = "conversation", draft, mandate, 
         method: "POST", signal: ctrl.signal, headers: { "content-type": "application/json" },
         body: JSON.stringify(id
           ? { conversationId: id, message, retry: opts.retry }
-          : { message, agent: conv.agent, brain: conv.brain, kind: conv.kind, mandateId: conv.mandate_id, guide: conv.guide, title: draft.title }),
+          : { message, agent: conv.agent, brain: conv.brain, kind: conv.kind, mandateId: conv.mandate_id, workstreamId: conv.workstream_id ?? null, guide: conv.guide, title: draft.title }),
       }).catch(() => { throw new BenchError("Cannot reach the bench server. Is `npm run dev` still running?"); });
       if (!res.ok) throw new BenchError((await res.json().catch(() => null))?.error ?? `The app answered ${res.status}.`);
       await follow(res, () => id);

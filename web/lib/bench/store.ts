@@ -90,7 +90,7 @@ export const listConversations = (filter: { mandate_id?: string | null } = {}): 
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
 
 export const summarise = (c: BenchConversation, running = false): ConversationSummary => ({
-  id: c.id, mandate_id: c.mandate_id, agent: c.agent, brain: c.brain, kind: c.kind, title: c.title,
+  id: c.id, mandate_id: c.mandate_id, workstream_id: c.workstream_id ?? null, agent: c.agent, brain: c.brain, kind: c.kind, title: c.title,
   created_at: c.created_at, updated_at: c.updated_at, turns: c.messages.filter((m) => m.role === "client").length,
   ...(running ? { running } : {}),
 });

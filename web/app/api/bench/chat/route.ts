@@ -28,12 +28,19 @@ export async function POST(req: Request): Promise<Response> {
     if (!AGENTS.includes(agent)) return fail("unknown agent");
     const brain = (agent === "interviewer" ? body.brain : agent) as Brain;
     if (!BRAINS.includes(brain)) return fail("unknown brain");
-    const kind: ConversationKind = agent === "interviewer" ? (body.kind === "lesson" ? "lesson" : "interview") : "chat";
+    const kind: ConversationKind = agent === "interviewer" ? (body.kind === "lesson" ? "lesson" : "interview") : body.kind === "setup" ? "setup" : "chat";
     let mandateId: string | null = null;
     if (body.mandateId !== undefined && body.mandateId !== null) {
       if (!isId(body.mandateId) || !getMandate(body.mandateId)) return fail("no such mandate", 404);
       mandateId = body.mandateId;
     }
+    let workstreamId: string | null = null;
+    if (body.workstreamId !== undefined && body.workstreamId !== null) {
+      const ws = mandateId ? getMandate(mandateId)?.workstreams ?? [] : [];
+      if (typeof body.workstreamId !== "string" || !ws.some((w) => w.id === body.workstreamId)) return fail("no such workstream in this mandate", 404);
+      workstreamId = body.workstreamId;
+    }
+    if (kind === "setup" && !mandateId) return fail("a setup belongs to a mandate");
     let guide: string | undefined;
     if (kind === "interview") {
       if (typeof body.guide !== "string" || !interviewGuides().includes(body.guide)) return fail("pick an interview guide");
@@ -42,7 +49,7 @@ export async function POST(req: Request): Promise<Response> {
     const title = typeof body.title === "string" && body.title.trim() ? body.title.trim().slice(0, 120) : titleFrom(message);
     const now = nowIso();
     conv = {
-      id: newId("c"), mandate_id: mandateId, agent, brain, kind, title, ...(guide ? { guide } : {}),
+      id: newId("c"), mandate_id: mandateId, ...(workstreamId ? { workstream_id: workstreamId } : {}), agent, brain, kind, title, ...(guide ? { guide } : {}),
       session_id: null, messages: [], cites: {}, sources: [], saved: [], created_at: now, updated_at: now,
     };
     saveConversation(conv);

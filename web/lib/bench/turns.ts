@@ -10,6 +10,7 @@
 // at most a second of it; a turn cut off by a restart is marked interrupted.
 import { lookupLabel, mapFound } from "./livemap";
 import { filesContext, filesDir, listFiles } from "./mandatefiles";
+import type { Workstream } from "./setup";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -100,7 +101,7 @@ The one exception to "no JSON": from the options stage onward, end the reply wit
 }
 
 /** The client profile the brain reads before the first message of a mandate's conversation. */
-export function mandateContext(m: BenchMandate, opts: { files?: string; earlier?: Rollup | null } = {}): string {
+export function mandateContext(m: BenchMandate, opts: { files?: string; earlier?: Rollup | null; workstream?: Workstream | null } = {}): string {
   const r = opts.earlier;
   const list = (title: string, items: LandedItem[] | undefined, n: number) =>
     items?.length ? `${title}:\n${items.slice(-n).map((i) => `- ${i.text.replace(/\s+/g, " ").slice(0, 300)}`).join("\n")}` : "";
@@ -112,6 +113,18 @@ export function mandateContext(m: BenchMandate, opts: { files?: string; earlier?
     m.markets.length ? `Markets: ${m.markets.join(", ")}` : "",
     m.brief ? `Mandate brief: ${m.brief}` : "",
     m.profile ? `Client profile:\n${m.profile}` : "",
+    m.charter ? [
+      "Mandate charter (approved by the owner from the proposal and contract; stay inside its scope, name anything out of scope as such):",
+      `- Objectives: ${m.charter.objectives}`, `- Scope: ${m.charter.scope}`,
+      m.charter.out_of_scope ? `- Out of scope: ${m.charter.out_of_scope}` : "", m.charter.red_lines ? `- Red lines: ${m.charter.red_lines}` : "",
+      m.charter.deliverables.length ? `- Deliverables: ${m.charter.deliverables.map((d) => `${d.what}${d.due ? ` (due ${d.due})` : ""}`).join("; ")}` : "",
+      m.charter.term ? `- Term: ${m.charter.term}` : "",
+    ].filter(Boolean).join("\n") : "",
+    opts.workstream ? [
+      `THIS CONVERSATION WORKS ONE WORKSTREAM: "${opts.workstream.title}". Goal: ${opts.workstream.goal}`,
+      opts.workstream.deliverables.length ? `Its deliverables: ${opts.workstream.deliverables.map((d) => `${d.what}${d.due ? ` (due ${d.due})` : ""}`).join("; ")}` : "",
+      "Keep to this workstream; when something belongs to another workstream of the mandate, say which one and leave it there.",
+    ].filter(Boolean).join("\n") : "",
     opts.files ?? "",
     settled.length ? `Where the mandate stands (settled in its earlier conversations; build on it, do not redo it):\n${settled.join("\n")}` : "",
     "---",
@@ -223,8 +236,10 @@ export function startTurn(conversationId: string, message: string, opts: { onDon
   const m = conv.mandate_id ? getMandate(conv.mandate_id) : null;
   if (!resume) {
     const prior = conv.messages.length ? transcriptContext(conv) : "";
-    const earlier = m ? rollup(listConversations({ mandate_id: m.id }).filter((x) => x.id !== conv.id)) : null;
-    prompt = [m && isBrainAgent(conv.agent) ? mandateContext(m, { files: filesContext(m.id), earlier }) : "", prior, message].filter(Boolean).join("\n\n");
+    const ws = m?.workstreams?.find((w) => w.id === conv.workstream_id) ?? null;
+    // what is settled: in this workstream's other conversations, or (no workstream) the mandate's general ones
+    const earlier = m ? rollup(listConversations({ mandate_id: m.id }).filter((x) => x.id !== conv.id && x.kind !== "setup" && (x.workstream_id ?? null) === (conv.workstream_id ?? null))) : null;
+    prompt = [m && isBrainAgent(conv.agent) ? mandateContext(m, { files: filesContext(m.id), earlier, workstream: ws }) : "", prior, message].filter(Boolean).join("\n\n");
   } else if (m && isBrainAgent(conv.agent)) {
     // files the owner added since the last reply: say so, so the brain reads them
     const last = conv.messages[conv.messages.length - 1]?.at ?? "";

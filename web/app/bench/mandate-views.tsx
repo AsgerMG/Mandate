@@ -10,6 +10,7 @@ import {
 } from "@/lib/bench/model";
 import { api, when } from "./api";
 import { Markdown } from "./markdown";
+import { SETUP_PROMPT, WORKSTREAM_STATUS, type Charter, type Quote, type SetupProposal, type Workstream } from "@/lib/bench/setup";
 
 type Card = { mandate: BenchMandate; conversations: number; decisions: string[]; steps: string[]; counts: { decisions: number; steps: number; flags: number; watches: number }; last_activity: string };
 
@@ -133,78 +134,305 @@ export function MandateForm({ initial, onSaved, onCancel }: { initial?: BenchMan
   );
 }
 
-export function MandateOverview({ id, onOpenConversation, onNewConversation, onEdit, refreshKey }: {
-  id: string; onOpenConversation: (id: string) => void; onNewConversation: (brain: Brain) => void; onEdit: (m: BenchMandate) => void; refreshKey: number;
+type MandateData = {
+  mandate: BenchMandate; rollup: Rollup; streams: Record<string, Rollup>; conversations: ConversationSummary[];
+  setup: { conversation: string; running: boolean; proposal: SetupProposal | null; error: string | null; summary: string } | null;
+};
+
+export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, onNewConversation, onEdit, refreshKey }: {
+  id: string; ws?: string; onOpenConversation: (id: string) => void; onOpenWorkstream: (ws: string | null) => void;
+  onNewConversation: (brain: Brain, ws?: string) => void; onEdit: (m: BenchMandate) => void; refreshKey: number;
 }) {
-  const [data, setData] = useState<{ mandate: BenchMandate; rollup: Rollup; conversations: ConversationSummary[] } | null>(null);
+  const [data, setData] = useState<MandateData | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const load = useCallback(() => {
-    api<{ mandate: BenchMandate; rollup: Rollup; conversations: ConversationSummary[] }>(`/api/bench/mandates?id=${id}`).then(setData).catch((e) => setErr((e as Error).message));
+    api<MandateData>(`/api/bench/mandates?id=${id}`).then(setData).catch((e) => setErr((e as Error).message));
   }, [id]);
   useEffect(() => { load(); }, [load, refreshKey]);
+  // while the setup is being drafted, look again every few seconds
+  const drafting = !!data?.setup?.running;
+  useEffect(() => { if (!drafting) return; const t = setInterval(load, 4000); return () => clearInterval(t); }, [drafting, load]);
   if (err) return <section className="bench-page"><div className="bench-alert"><p>{err}</p></div></section>;
   if (!data) return <section className="bench-page"><div className="bench-skel h-24" /><div className="bench-skel mt-6 h-64" /></section>;
-  const { mandate: m, rollup: r, conversations } = data;
-  const convTitle = (cid: string) => conversations.find((c) => c.id === cid)?.title ?? "";
+  const { mandate: m, conversations } = data;
+  const streams = m.workstreams ?? [];
+  const current = ws ? streams.find((w) => w.id === ws) : undefined;
+  if (ws && current) return <WorkstreamPage m={m} w={current} data={data} onBack={() => onOpenWorkstream(null)} onOpenConversation={onOpenConversation} onNew={(b) => onNewConversation(b, current.id)} onChanged={load} />;
+
+  const general = conversations.filter((c) => !c.workstream_id || !streams.some((w) => w.id === c.workstream_id));
   const lead = m.brains[0] ?? "wincent";
-  const latest = conversations[0];
-  const asks = r.questions.length ? r.questions : r.question ? [{ text: r.question, conversation: latest?.id ?? "", at: "" }] : [];
-  const settled = r.decisions.length + r.steps.length + r.flags.length;
   return (
     <section className="bench-page bench-mandate">
       <header className="bench-mandate__head">
         <p className="bench-eyebrow">Mandate{m.markets.length > 0 && <> · {m.markets.join(" · ")}</>} <StatusPill status={m.status} /></p>
         <h1 className="bench-page__title">{m.client}</h1>
-        {m.brief && <p className="bench-mandate__brief">{m.brief}</p>}
+        {(m.charter?.objectives || m.brief) && <p className="bench-mandate__brief">{m.charter?.objectives || m.brief}</p>}
         <div className="bench-mandate__actions">
-          {latest ? <button className="bench-btn" onClick={() => onOpenConversation(latest.id)}>Continue with {BRAIN_LABEL[latest.agent]}</button>
-            : <button className="bench-btn" onClick={() => onNewConversation(lead)}>Start with {BRAIN_LABEL[lead]}</button>}
-          {m.brains.map((b) => <button key={b} className="bench-link" onClick={() => onNewConversation(b)}>New conversation with {BRAIN_LABEL[b]}</button>)}
+          {streams.length > 0 && m.brains.map((b) => <button key={b} className="bench-link" onClick={() => onNewConversation(b)}>General conversation with {BRAIN_LABEL[b]}</button>)}
           <button className="bench-link" onClick={() => onEdit(m)}>Edit</button>
         </div>
       </header>
 
-      {asks.length > 0 && (
-        <div className="bench-mandate__asks">
-          <p className="bench-eyebrow">{BRAIN_LABEL[latest?.agent ?? lead]} needs from you</p>
-          <ol>{asks.map((q, i) => <li key={i}><Markdown text={q.text} /></li>)}</ol>
-          {asks[0].conversation && <button className="bench-btn bench-btn--small" onClick={() => onOpenConversation(asks[0].conversation)}>Answer in the conversation</button>}
+      {streams.length === 0 ? <SetupCard m={m} setup={data.setup} onChanged={load} onOpenConversation={onOpenConversation} /> : (
+        <div className="bench-mandate__block">
+          <p className="bench-eyebrow">Workstreams</p>
+          <div className="bench-ws-grid">
+            {streams.map((w) => {
+              const r = data.streams[w.id];
+              const n = conversations.filter((c) => c.workstream_id === w.id).length;
+              const next = w.deliverables.filter((d) => d.due).sort((a, b) => (a.due ?? "").localeCompare(b.due ?? ""))[0];
+              return (
+                <button key={w.id} type="button" className="bench-ws-card" data-status={w.status} onClick={() => onOpenWorkstream(w.id)}>
+                  <span className="mb-chain__kind">{BRAIN_LABEL[w.brain]}{w.status !== "active" ? ` · ${w.status}` : ""}</span>
+                  <span className="bench-ws-card__title">{w.title}</span>
+                  <span className="bench-ws-card__goal">{w.goal.length > 150 ? `${w.goal.slice(0, 149)}…` : w.goal}</span>
+                  <span className="bench-ws-card__foot">
+                    {r?.questions.length ? <b className="bench-ws-card__ask">{r.questions.length} questions for you</b> : null}
+                    <span>{n} {n === 1 ? "conversation" : "conversations"}</span>
+                    {next && <span>next due {next.due}</span>}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      <div className="bench-mandate__block">
-        <p className="bench-eyebrow">Conversations</p>
-        {conversations.length === 0 ? <p className="bench-panel-empty">None yet. Start one: it begins from the profile and the files.</p> : (
+      {general.length > 0 && (
+        <div className="bench-mandate__block">
+          <p className="bench-eyebrow">{streams.length ? "General conversations" : "Conversations"}</p>
           <ul className="bench-mandate__list">
-            {conversations.map((c) => (
-              <li key={c.id}>
+            {general.map((c) => (
+              <li key={c.id} className="bench-mandate__row">
                 <button className="bench-conv-row" onClick={() => onOpenConversation(c.id)}>
                   <span className="bench-brain-dot" data-brain={isBrainAgent(c.agent) ? c.brain : "interviewer"} />
                   <span className="min-w-0 flex-1 truncate">{c.title}</span>
                   {c.running && <span className="bench-live">working</span>}
                   <span className="bench-muted">{when(c.updated_at)}</span>
                 </button>
+                {streams.length > 0 && (
+                  <select aria-label="Move to a workstream" className="bench-mandate__move" value="" onChange={async (e) => {
+                    await api("/api/bench/mandates", { method: "PATCH", json: { id: m.id, moveConversation: c.id, toWorkstream: e.target.value } }); load();
+                  }}>
+                    <option value="">Move to…</option>
+                    {streams.map((w) => <option key={w.id} value={w.id}>{w.title}</option>)}
+                  </select>
+                )}
               </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {streams.length === 0 && general.length === 0 && !data.setup && (
+        <p className="bench-mandate__alt">Or skip the setup: <button className="bench-link" onClick={() => onNewConversation(lead)}>start a conversation with {BRAIN_LABEL[lead]}</button>.</p>
+      )}
+
+      {streams.length > 0 && <FilesPanel mandateId={m.id} />}
+
+      {m.charter && (
+        <details className="bench-mandate__fold">
+          <summary>Charter <span className="bench-muted">from the proposal and the contract</span></summary>
+          <CharterView c={m.charter} />
+        </details>
+      )}
+      <details className="bench-mandate__fold">
+        <summary>Client profile{m.profile ? "" : " · empty"} <span className="bench-muted">what the brains read first</span></summary>
+        {m.profile ? <p className="bench-mandate__profile">{m.profile}</p>
+          : <p className="bench-panel-empty"><button className="bench-link" onClick={() => onEdit(m)}>Add a profile</button>: the brains then skip the questions it answers.</p>}
+      </details>
+    </section>
+  );
+}
+
+function CharterView({ c }: { c: Charter }) {
+  const row = (label: string, v?: string) => (v ? <p className="bench-charter__row"><b>{label}</b> {v}</p> : null);
+  return (
+    <div className="bench-charter">
+      {row("Objectives", c.objectives)}{row("Scope", c.scope)}{row("Out of scope", c.out_of_scope)}{row("Red lines", c.red_lines)}{row("Term", c.term)}
+      {c.deliverables.length > 0 && <div className="bench-charter__row"><b>Deliverables</b><ul>{c.deliverables.map((d, i) => <li key={i}>{d.what}{d.due ? ` · due ${d.due}` : ""}</li>)}</ul></div>}
+    </div>
+  );
+}
+
+function Quotes({ from }: { from: Quote[] }) {
+  if (!from.length) return <p className="bench-quote bench-quote--none">No sentence from the documents given.</p>;
+  return <>{from.map((q, i) => (
+    <p key={i} className="bench-quote" data-found={q.found ? "yes" : "no"}>“{q.quote}” <span>{q.file} · {q.found ? "found in the file" : "NOT found in the files: check it"}</span></p>
+  ))}</>;
+}
+
+/** Step one of a mandate: the proposal and the contract in, a drafted charter and workstreams out, approved by the owner. */
+function SetupCard({ m, setup, onChanged, onOpenConversation }: { m: BenchMandate; setup: MandateData["setup"]; onChanged: () => void; onOpenConversation: (id: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [nFiles, setNFiles] = useState(0);
+  async function draft() {
+    setBusy(true); setErr(null);
+    try {
+      const res = await fetch("/api/bench/chat", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ agent: m.brains[0] ?? "wincent", mandateId: m.id, kind: "setup", title: `Mandate setup: ${m.client}`, message: SETUP_PROMPT }) });
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? `The app answered ${res.status}.`);
+      void res.body?.cancel(); // the turn runs on the server; the page looks again until it is done
+      setTimeout(onChanged, 1500);
+    } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
+  }
+  return (
+    <div className="bench-setup">
+      <p className="bench-eyebrow">Set up this mandate</p>
+      {setup?.proposal && !setup.running ? <SetupReview m={m} setup={setup} onApplied={onChanged} onRedo={() => void draft()} onOpenConversation={onOpenConversation} /> : (
+        <>
+          <ol className="bench-setup__steps">
+            <li><b>Add the proposal and the contract</b> (and anything else that defines the job). They stay on this Mac.</li>
+            <li><b>Draft the setup.</b> {BRAIN_LABEL[m.brains[0] ?? "wincent"]} reads them and proposes the charter, the workstreams and the questions for you, each tied to the sentence it comes from.</li>
+            <li><b>Review and apply.</b> Nothing is set until you approve it.</li>
+          </ol>
+          <FilesPanel mandateId={m.id} onCount={setNFiles} />
+          {setup?.running ? (
+            <p className="bench-note">{BRAIN_LABEL[m.brains[0] ?? "wincent"]} is reading the documents and drafting the setup… <button className="bench-link" onClick={() => onOpenConversation(setup.conversation)}>watch</button></p>
+          ) : (
+            <>
+              {setup?.error && <div className="bench-alert"><p>The last draft could not be read: {setup.error}</p></div>}
+              {setup && !setup.proposal && !setup.error && setup.summary && <div className="bench-alert"><p>The last draft came back without a setup block. <button className="bench-link" onClick={() => onOpenConversation(setup.conversation)}>Open it</button> or draft again.</p></div>}
+              <button className="bench-btn" disabled={busy || nFiles === 0} onClick={() => void draft()}>{busy ? "Starting…" : setup ? "Draft the setup again" : "Draft the setup"}</button>
+              {nFiles === 0 && <span className="bench-muted"> add at least one document first</span>}
+            </>
+          )}
+          {err && <div className="bench-alert"><p>{err}</p></div>}
+        </>
+      )}
+    </div>
+  );
+}
+
+function SetupReview({ m, setup, onApplied, onRedo, onOpenConversation }: { m: BenchMandate; setup: NonNullable<MandateData["setup"]>; onApplied: () => void; onRedo: () => void; onOpenConversation: (id: string) => void }) {
+  const p = setup.proposal!;
+  const [charter, setCharter] = useState<Charter>(p.charter);
+  const [streams, setStreams] = useState(p.workstreams.map((w) => ({ ...w, on: true })));
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const missing = [...p.charter.from, ...p.workstreams.flatMap((w) => w.from)].filter((q) => !q.found).length;
+  async function apply() {
+    setSaving(true); setErr(null);
+    try {
+      await api("/api/bench/mandates", { method: "PATCH", json: {
+        id: m.id, charter, workstreams: streams.filter((w) => w.on).map((w) => { const rest: Partial<typeof w> = { ...w }; delete rest.on; return rest; }),
+        ...(charter.markets.length ? { markets: charter.markets } : {}), ...(charter.objectives && !m.brief ? { brief: charter.objectives.slice(0, 4000) } : {}),
+      } });
+      onApplied();
+    } catch (e) { setErr((e as Error).message); setSaving(false); }
+  }
+  const field = (k: "objectives" | "scope" | "out_of_scope" | "red_lines", label: string) => (
+    <label className="bench-setup__field"><span>{label}</span><textarea rows={2} value={charter[k]} onChange={(e) => setCharter({ ...charter, [k]: e.target.value })} /></label>
+  );
+  return (
+    <div className="bench-setup__review">
+      {setup.summary && <div className="bench-setup__summary"><Markdown text={setup.summary} /></div>}
+      {missing > 0 && <div className="bench-alert"><p>{missing} quoted {missing === 1 ? "sentence was" : "sentences were"} not found in the files: check those items before applying.</p></div>}
+
+      <h3 className="bench-setup__h">Charter</h3>
+      {field("objectives", "Objectives")}{field("scope", "Scope")}{field("out_of_scope", "Out of scope")}{field("red_lines", "Red lines")}
+      {charter.deliverables.length > 0 && <div className="bench-setup__field"><span>Deliverables</span><ul>{charter.deliverables.map((d, i) => <li key={i}>{d.what}{d.due ? ` · due ${d.due}` : ""}</li>)}</ul></div>}
+      <Quotes from={p.charter.from} />
+
+      <h3 className="bench-setup__h">Workstreams <span className="bench-muted">untick what you do not want</span></h3>
+      {streams.map((w, i) => (
+        <div key={i} className="bench-setup__ws" data-off={!w.on || undefined}>
+          <label className="bench-setup__wshead">
+            <input type="checkbox" checked={w.on} onChange={(e) => setStreams(streams.map((x, j) => (j === i ? { ...x, on: e.target.checked } : x)))} />
+            <input className="bench-setup__title" value={w.title} onChange={(e) => setStreams(streams.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} />
+            <select value={w.brain} onChange={(e) => setStreams(streams.map((x, j) => (j === i ? { ...x, brain: e.target.value as Brain } : x)))}>
+              {BRAINS.map((b) => <option key={b} value={b}>{BRAIN_LABEL[b]}</option>)}
+            </select>
+          </label>
+          <textarea rows={2} value={w.goal} onChange={(e) => setStreams(streams.map((x, j) => (j === i ? { ...x, goal: e.target.value } : x)))} />
+          {w.deliverables.length > 0 && <ul className="bench-setup__dl">{w.deliverables.map((d, k) => <li key={k}>{d.what}{d.due ? ` · due ${d.due}` : ""}</li>)}</ul>}
+          <Quotes from={w.from} />
+        </div>
+      ))}
+
+      {p.questions.length > 0 && (
+        <>
+          <h3 className="bench-setup__h">Questions before work starts</h3>
+          <ol className="bench-setup__qs">{p.questions.map((q, i) => <li key={i}>{q}</li>)}</ol>
+          <button className="bench-link" onClick={() => onOpenConversation(setup.conversation)}>Answer them in the setup conversation</button>
+        </>
+      )}
+      {err && <div className="bench-alert"><p>{err}</p></div>}
+      <div className="bench-setup__go">
+        <button className="bench-btn" disabled={saving || !streams.some((w) => w.on)} onClick={() => void apply()}>{saving ? "Applying…" : `Apply: ${streams.filter((w) => w.on).length} workstreams`}</button>
+        <button className="bench-link" onClick={onRedo}>Draft again</button>
+      </div>
+    </div>
+  );
+}
+
+function WorkstreamPage({ m, w, data, onBack, onOpenConversation, onNew, onChanged }: {
+  m: BenchMandate; w: Workstream; data: MandateData; onBack: () => void; onOpenConversation: (id: string) => void; onNew: (b: Brain) => void; onChanged: () => void;
+}) {
+  const convs = data.conversations.filter((c) => c.workstream_id === w.id);
+  const r = data.streams[w.id];
+  const latest = convs[0];
+  const settled = r ? r.decisions.length + r.steps.length + r.flags.length : 0;
+  async function setStatus(status: Workstream["status"]) {
+    await api("/api/bench/mandates", { method: "PATCH", json: { id: m.id, workstreams: (m.workstreams ?? []).map((x) => (x.id === w.id ? { ...x, status } : x)) } });
+    onChanged();
+  }
+  return (
+    <section className="bench-page bench-mandate">
+      <header className="bench-mandate__head">
+        <p className="bench-eyebrow"><button className="bench-link" onClick={onBack}>{m.client}</button> › Workstream · {BRAIN_LABEL[w.brain]}</p>
+        <h1 className="bench-page__title">{w.title}</h1>
+        <p className="bench-mandate__brief">{w.goal}</p>
+        <div className="bench-mandate__actions">
+          {latest ? <button className="bench-btn" onClick={() => onOpenConversation(latest.id)}>Continue with {BRAIN_LABEL[latest.agent]}</button>
+            : <button className="bench-btn" onClick={() => onNew(w.brain)}>Start with {BRAIN_LABEL[w.brain]}</button>}
+          {latest && <button className="bench-link" onClick={() => onNew(w.brain)}>New conversation</button>}
+          <select className="bench-mandate__move" value={w.status} onChange={(e) => void setStatus(e.target.value as Workstream["status"])} aria-label="Status">
+            {WORKSTREAM_STATUS.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </div>
+      </header>
+
+      {r && r.questions.length > 0 && (
+        <div className="bench-mandate__asks">
+          <p className="bench-eyebrow">{BRAIN_LABEL[w.brain]} needs from you</p>
+          <ol>{r.questions.map((q, i) => <li key={i}><Markdown text={q.text} /></li>)}</ol>
+          <button className="bench-btn bench-btn--small" onClick={() => onOpenConversation(r.questions[0].conversation)}>Answer in the conversation</button>
+        </div>
+      )}
+
+      {w.deliverables.length > 0 && (
+        <div className="bench-mandate__block">
+          <p className="bench-eyebrow">Deliverables</p>
+          <ul className="bench-mandate__list">{w.deliverables.map((d, i) => <li key={i} className="bench-ws-dl"><span>{d.what}</span>{d.due && <span className="bench-muted">due {d.due}</span>}</li>)}</ul>
+        </div>
+      )}
+
+      <div className="bench-mandate__block">
+        <p className="bench-eyebrow">Conversations</p>
+        {convs.length === 0 ? <p className="bench-panel-empty">None yet. {BRAIN_LABEL[w.brain]} starts from the charter, this workstream&apos;s goal and the files.</p> : (
+          <ul className="bench-mandate__list">
+            {convs.map((c) => (
+              <li key={c.id}><button className="bench-conv-row" onClick={() => onOpenConversation(c.id)}>
+                <span className="bench-brain-dot" data-brain={c.brain} /><span className="min-w-0 flex-1 truncate">{c.title}</span>
+                {c.running && <span className="bench-live">working</span>}<span className="bench-muted">{when(c.updated_at)}</span>
+              </button></li>
             ))}
           </ul>
         )}
       </div>
 
-      <FilesPanel mandateId={m.id} />
-
-      {settled > 0 && (
+      {r && settled > 0 && (
         <details className="bench-mandate__fold">
           <summary>Where it stands · {r.decisions.length} decided · {r.steps.length} next steps · {r.flags.length} flags</summary>
-          <RollupList title="Decisions" items={r.decisions} convTitle={convTitle} onOpen={onOpenConversation} />
-          <RollupList title="Next steps" items={r.steps} convTitle={convTitle} onOpen={onOpenConversation} />
-          <RollupList title="Flags" items={r.flags} convTitle={convTitle} onOpen={onOpenConversation} />
+          <RollupList title="Decisions" items={r.decisions} convTitle={(id) => convs.find((c) => c.id === id)?.title ?? ""} onOpen={onOpenConversation} />
+          <RollupList title="Next steps" items={r.steps} convTitle={(id) => convs.find((c) => c.id === id)?.title ?? ""} onOpen={onOpenConversation} />
+          <RollupList title="Flags" items={r.flags} convTitle={(id) => convs.find((c) => c.id === id)?.title ?? ""} onOpen={onOpenConversation} />
         </details>
       )}
-
       <details className="bench-mandate__fold">
-        <summary>Client profile{m.profile ? "" : " · empty"} <span className="bench-muted">what the brains read first</span></summary>
-        {m.profile ? <p className="bench-mandate__profile">{m.profile}</p>
-          : <p className="bench-panel-empty"><button className="bench-link" onClick={() => onEdit(m)}>Add a profile</button>: the brains then skip the questions it answers.</p>}
+        <summary>Where this comes from <span className="bench-muted">the proposal and contract</span></summary>
+        <Quotes from={w.from} />
       </details>
     </section>
   );
@@ -234,7 +462,7 @@ const size = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} 
 
 /** The mandate's file room: the client's documents and the owner's notes, read by the brains (owner 7 Dec: "register
  *  them and work on their files"). Drop files anywhere on the card; a note can be pasted (an email, call notes). */
-export function FilesPanel({ mandateId, onChanged }: { mandateId: string; onChanged?: () => void }) {
+export function FilesPanel({ mandateId, onChanged, onCount }: { mandateId: string; onChanged?: () => void; onCount?: (n: number) => void }) {
   const [files, setFiles] = useState<MFile[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -245,6 +473,7 @@ export function FilesPanel({ mandateId, onChanged }: { mandateId: string; onChan
     api<{ files: MFile[] }>(`/api/bench/mandates/files?id=${mandateId}`).then((r) => setFiles(r.files)).catch((e) => setErr((e as Error).message));
   }, [mandateId]);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => { if (files) onCount?.(files.length); }, [files, onCount]);
 
   async function upload(list: FileList | File[]) {
     const arr = [...list];

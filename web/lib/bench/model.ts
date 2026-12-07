@@ -7,6 +7,7 @@
 // BenchConversation is a `mission` (kind chat) or an expert interview, keyed by
 // mandate. Field names follow those tables so the files can later be loaded
 // into mandate-api without a rename table.
+import type { Charter, Workstream } from "./setup";
 import { foldBoard, withoutBoard } from "./board";
 import { parseLanded, type Citation, type Landed } from "./events";
 
@@ -36,11 +37,15 @@ export type BenchMandate = {
   markets: string[];       // mandate_charters.jurisdictions
   status: MandateStatus;   // mandate_charters.status
   profile: string;         // company_profiles, as text the brains read first
+  /** pa_os.md W1: the charter the owner approved at setup (from the proposal and the contract) */
+  charter?: Charter;
+  /** pa_os.md §2 "files": the streams of work under the mandate; conversations sit in one */
+  workstreams?: Workstream[];
   created_at: string;
   updated_at: string;
 };
 
-export type ConversationKind = "chat" | "interview" | "lesson" | "distil" | "retest" | "score" | "eval_run" | "eval_conversation";
+export type ConversationKind = "chat" | "setup" | "interview" | "lesson" | "distil" | "retest" | "score" | "eval_run" | "eval_conversation";
 
 /** A reviewer's comment on one reply: good / off and a free-text note, any
  *  number of them per reply (the owner, then the expert). Each is an item in
@@ -114,6 +119,8 @@ export type BenchMessage = {
 export type BenchConversation = {
   id: string;
   mandate_id: string | null;
+  /** the workstream of the mandate this conversation works (none: the mandate in general) */
+  workstream_id?: string | null;
   agent: Agent;
   /** the brain an interview or lesson is FOR (its playbooks); = agent for a chat */
   brain: Brain;
@@ -141,7 +148,7 @@ export type BenchConversation = {
   updated_at: string;
 };
 
-export type ConversationSummary = Pick<BenchConversation, "id" | "mandate_id" | "agent" | "brain" | "kind" | "title" | "created_at" | "updated_at"> & { turns: number; running?: boolean };
+export type ConversationSummary = Pick<BenchConversation, "id" | "mandate_id" | "workstream_id" | "agent" | "brain" | "kind" | "title" | "created_at" | "updated_at"> & { turns: number; running?: boolean };
 
 export const ID_RE = /^[a-z0-9][a-z0-9-]{5,63}$/;
 export const isId = (s: unknown): s is string => typeof s === "string" && ID_RE.test(s);
