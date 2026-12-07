@@ -173,6 +173,14 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
         </div>
       </header>
 
+      {streams.length > 0 && (data.setup?.proposal?.questions.length ?? 0) > 0 && (
+        <div className="bench-mandate__asks">
+          <p className="bench-eyebrow">{BRAIN_LABEL[lead]} needs from you before work starts</p>
+          <ol>{data.setup!.proposal!.questions.map((q, i) => <li key={i}>{q}</li>)}</ol>
+          <button className="bench-btn bench-btn--small" onClick={() => onOpenConversation(data.setup!.conversation)}>Answer in the setup conversation</button>
+        </div>
+      )}
+
       {streams.length === 0 ? <SetupCard m={m} setup={data.setup} onChanged={load} onOpenConversation={onOpenConversation} /> : (
         <div className="bench-mandate__block">
           <p className="bench-eyebrow">Workstreams</p>
