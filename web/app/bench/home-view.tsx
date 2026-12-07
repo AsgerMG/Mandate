@@ -103,6 +103,25 @@ export function HomeView({ openQ, openIn, openNode, openMarket, mandates = [], o
         <p className="bench-home__lead">The official org charts and registers of Germany, France, Italy, the UK and the EU, read for you: every body, unit and person in post, cited and dated.</p>
       </header>
 
+      <div className="bench-home__mandates">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="bench-eyebrow">Your mandates</p>
+          {onNewMandate && <button type="button" className="bench-btn bench-btn--small" onClick={onNewMandate}>New mandate</button>}
+        </div>
+        {mandates.length === 0 ? <p className="bench-home__text">Register a client you are running: its profile and files, then every case for it in one place, each building on the last.</p> : (
+          <div className="bench-home__units">
+            {mandates.filter((m) => m.status !== "closed").map((m) => (
+              <button key={m.id} type="button" className="bench-home__unit" onClick={() => onOpenMandate?.(m.id)}>
+                <span className="mb-chain__kind">{m.status}{m.markets.length ? ` · ${m.markets.join(" · ")}` : ""}</span>
+                <span className="bench-home__unitname">{m.client}</span>
+                {m.brief && <span className="bench-home__unitremit">{m.brief.length > 140 ? `${m.brief.slice(0, 139)}…` : m.brief}</span>}
+                <span className="bench-home__unitcount">updated {m.updated_at.slice(0, 10)}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div className="bench-home__figs" aria-live="polite">
         <div className="bench-home__fig bench-home__fig--total">
           <span className="bench-home__num">{figs ? fmt(total.people) : "…"}</span>
@@ -196,25 +215,6 @@ export function HomeView({ openQ, openIn, openNode, openMarket, mandates = [], o
           </div>
         ))}
         {!drill && <div className="bench-skel h-40" />}
-      </div>
-
-      <div className="bench-home__mandates">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="bench-eyebrow">Your mandates</p>
-          {onNewMandate && <button type="button" className="bench-btn bench-btn--small" onClick={onNewMandate}>New mandate</button>}
-        </div>
-        {mandates.length === 0 ? <p className="bench-home__text">Register a client you are running: its profile and files, then every case for it in one place, each building on the last.</p> : (
-          <div className="bench-home__units">
-            {mandates.filter((m) => m.status !== "closed").map((m) => (
-              <button key={m.id} type="button" className="bench-home__unit" onClick={() => onOpenMandate?.(m.id)}>
-                <span className="mb-chain__kind">{m.status}{m.markets.length ? ` · ${m.markets.join(" · ")}` : ""}</span>
-                <span className="bench-home__unitname">{m.client}</span>
-                {m.brief && <span className="bench-home__unitremit">{m.brief.length > 140 ? `${m.brief.slice(0, 139)}…` : m.brief}</span>}
-                <span className="bench-home__unitcount">updated {m.updated_at.slice(0, 10)}</span>
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
       <div className="bench-home__cols">

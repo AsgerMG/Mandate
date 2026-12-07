@@ -623,5 +623,5 @@ button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px
 .bench-files__view { margin-top: .8rem; border-top: 1px solid #e6dfd1; padding-top: .6rem; }
 .bench-files__view pre { max-height: 22rem; overflow: auto; white-space: pre-wrap; font-size: 12px; line-height: 1.5; color: #23304a; }
 
-.bench-home__mandates { margin-top: 2rem; padding: 1.2rem 1.4rem; border: 1px solid #e4dccb; border-radius: 14px; background: #fffdf8; }
+.bench-home__mandates { margin: 1.2rem 0 1.6rem; padding: 1.2rem 1.4rem; border: 1px solid #e4dccb; border-radius: 14px; background: #fffdf8; }
 .bench-home__mandates .bench-home__units { margin-top: .8rem; }
