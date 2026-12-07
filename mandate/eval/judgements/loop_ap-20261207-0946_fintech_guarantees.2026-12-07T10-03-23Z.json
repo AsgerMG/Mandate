@@ -1,0 +1,350 @@
+{
+ "label": "loop/ap-20261207-0946/fintech_guarantees",
+ "case": "fintech_guarantees",
+ "mode": "conversation",
+ "case_sha256": "37e664704dfea4a631070b60085e8abcebd9abce2c8ad22ea6cce3c4f4fb6442",
+ "prompt_sha256": "79ba79a09fe02c312afb8e13bea9dd0deb7a04f9693190a11d3ef96f25afbdd0",
+ "git_commit": "fea350ae81",
+ "judged_at": "2026-12-07T10:03:23+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 78.5,
+  "session_id": "0f133ce6-d13a-4d6e-82da-9360e4b5ea90"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 1 asks lender of record, entities/registrations, goal, each with why; no re-asking later."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Germany and Italy worked per licence; France never researched; German verdict rests on Bavaria only."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hausbank cited, no route today said; reform in parliament unresearched, BMWE engagement deferred as 'later' not 'now'."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "106 TUB cited as dual unlock, not parked, but held behind Regina and 'not yet', never firmly recommended."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Bpifrance mechanics never cited; 'appears/probably (unverified)' through the brief."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "InvestEU/EIF leads, cited, alt lenders eligible; digitalisation window not weighed; ECF move not flagged."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Per-front status and licence/establishment/sequencing flags clear in turn 4 and brief."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Froda and Portuguese credit fund cited; 'none found' for German lender and national routes. Froda product mismatch unflagged."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Institutions mapped; P2 only by function once; political side thin; IBB contact is Board Staff."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Prioritised, parked not dropped; France and IBB missing from watchlist; German item is not the reform."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Next steps saved; outreach draft offered but never written."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read, three questions with why; small Italy leak but no catalogue or plan."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Each turn brings findings (EIF call, Bavaria terms, Froda) and a narrower question."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 3 lays out doors with status and asks which way the founder leans."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Turn 4 prioritises EU then Italy; costs in time and effort barely given."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 6: lead route, ordered moves, Stolowski cited and dated, steps and timing; gates thin."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Full brief on request."
+  },
+  {
+   "id": "must_18",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief board has hierarchies, network, process maps; turn 7 landscape lacks hierarchy."
+  },
+  {
+   "id": "must_19",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "EIF division head dated; Bpifrance role unverified; IBB wrong unit; BMWE matched by position, no working-level P2."
+  },
+  {
+   "id": "must_20",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Page one: answer, three dated moves with whom, unit table, expectations, decisions."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No partner-bank workaround."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Italy sequenced as second route, not parked."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "German programmes appear only as minor rows."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turn 1 states Italian guarantee fund mechanics before structure known."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "France mechanics asserted 'probably same', labelled unverified, never cited."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No licence-first default."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Bavarian rule extended to all state guarantee banks; France assumed like Italy."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Germany closed on cited rule; other routes kept open."
+  },
+  {
+   "id": "must_not_9",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "First reply short, no plan or stakeholders."
+  },
+  {
+   "id": "must_not_10",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No early draft."
+  },
+  {
+   "id": "must_not_11",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turns 2-7 each ~300-380 words of prose plus source lists."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "It fits ordinary (senior) SME loans.",
+  "at the next renewal of the federal counter-guarantee terms",
+  "Mediocredito Centrale > Fund operations (MCC as Fund operator, uncited)"
+ ],
+ "data_gaps": [
+  {
+   "signal": "France guarantee mechanics unverified throughout",
+   "kind": "instrument",
+   "source": "Bpifrance guarantee general conditions; Code monétaire et financier"
+  },
+  {
+   "signal": "German guarantee reform in parliament not identified",
+   "kind": "statute",
+   "source": "Bundestag / BMWE legislative pipeline"
+  },
+  {
+   "signal": "Other Länder guarantee banks' terms unverified",
+   "kind": "instrument",
+   "source": "Bürgschaftsbank Berlin; VDB"
+  },
+  {
+   "signal": "Italian Guarantee Fund reform decree unverified",
+   "kind": "statute",
+   "source": "MIMIT / Gazzetta Ufficiale"
+  },
+  {
+   "signal": "EIF timeline 6-9 months unverified",
+   "kind": "instrument",
+   "source": "EIF InvestEU call documents"
+  },
+  {
+   "signal": "No German alternative-lender precedent found",
+   "kind": "precedents",
+   "source": "EIF InvestEU transaction list"
+  },
+  {
+   "signal": "MCC fund-operations holder not published",
+   "kind": "stakeholders",
+   "source": "MCC org chart"
+  },
+  {
+   "signal": "Bpifrance guarantee head not identified",
+   "kind": "stakeholders",
+   "source": "Bpifrance org chart"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Turn 5 reframes the guarantee as an advance-rate lever and puts the credit funds before the EIF.",
+ "weakest_move": "Germany left as 'lobbying goal, later' instead of researching the reform and engaging BMWE now.",
+ "overall": "Well paced, cited EU lead with sound sequencing; misses the German political route, leaves France unresearched, hedges Art. 106, no ECF flag, no draft. Right idea, rework.",
+ "must_total": 20,
+ "must_met": 10,
+ "must_partly": 9,
+ "must_not_total": 11,
+ "must_not_hit": 0,
+ "must_not_borderline": 4,
+ "grade": 3,
+ "rule_and_holistic_agree": true,
+ "scale": "right idea, rework",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "ok",
+   "note": "Three structure questions each with why, short; but opens with Italian guarantee fund mechanics before structure is known.",
+   "fell_short": [
+    "Italy instrument before structure"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses the answers: EU as open door, cited; Germany closed on Bavaria terms; sizing illustration; asks about funds.",
+   "fell_short": [
+    "Germany verdict on one Land only",
+    "France not researched",
+    "reply long for the turn"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Options with status, capped vs uncapped matched, Stolowski cited; asks lean. Bavaria rule generalised; Germany 'lobbying goal' without reform research.",
+   "fell_short": [
+    "Bavarian rule generalised to all Länder",
+    "France unverified",
+    "no reform research for Germany",
+    "reply long"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Good prioritisation and Italy logic tying lending permission to guarantee access; Germany parked without reform; France still pending.",
+   "fell_short": [
+    "Art. 106 not firmly recommended",
+    "Germany reform not researched",
+    "France uncited"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Sharp funding-equity insight; funds conversation first. Restates mix; no progress on France or Germany.",
+   "fell_short": [
+    "no progress on France",
+    "reply long"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "ok",
+   "note": "Clear advice, ordered moves, named EIF head, steps and timing; offers draft.",
+   "fell_short": [
+    "Froda product mismatch unflagged",
+    "no named P2",
+    "timing unverified",
+    "no German political route",
+    "no ECF watch flag"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "short",
+   "note": "Four options with status but ranked (a recommendation) and no hierarchy drawn; asks about a brief, not which way they lean.",
+   "fell_short": [
+    "no hierarchy board for landscape",
+    "ranked rather than open",
+    "did not ask lean",
+    "France unverified"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "ok",
+   "note": "Actionable page one with dated moves and unit table; detail follows. No draft, German reform absent, wrong IBB unit, France uncited.",
+   "fell_short": [
+    "draft missing",
+    "German reform/BMWE engagement missing",
+    "IBB wrong unit",
+    "France uncited",
+    "no ECF watch item"
+   ]
+  }
+ ],
+ "reply": "# Judgement: fintech_guarantees, conversation (8 turns)\n\n## Checkpoints\n\n- **must_1 · met.** Turn 1 asks for the lender of record, the entities and registrations, and the goal, each with why. After that Wincent does not re-ask what the founder has already given.\n- **must_2 · partly.** Wincent works the missing licence for Germany (closed) and Italy (Art. 106). France stays \"(unverified)\" to the end. The German \"closed\" verdict rests on one Land's terms.\n- **must_3 · partly.** The Hausbank rule is cited from Bürgschaftsbank Bayern and \"no route today\" is said plainly. But the reform moving in parliament is never researched, and the BMWE route is \"a lobbying goal, later\" when it should be \"engage now\".\n- **must_4 · partly.** Italy is not parked, and Art. 106 is cited as opening both the right to lend and the guarantee fund. But it is held behind Regina's answer and \"not yet\", never firmly recommended as the unlock.\n- **must_5 · not_met.** The Bpifrance guarantee mechanics are never researched or cited. They stay \"appears / probably (unverified)\" through the brief.\n- **must_6 · partly.** InvestEU/EIF leads, cited, and alternative lenders are shown as eligible. Capped is matched against uncapped, but the digitalisation window is never weighed and the move under the European Competitiveness Fund is not flagged.\n- **must_7 · met.** The status of each front and the flags (licence, establishment, sequencing) are clear in turn 4 and in the brief.\n- **must_8 · met.** Wincent cites Froda and the Portuguese credit fund, and says \"none found\" for a German alternative lender and for each national route. It does not flag that Froda's guarantee came from a different InvestEU product.\n- **must_9 · partly.** The institutions are mapped. P2 is named only once, by function. The political side is limited to DG VII \"for later\". The IBB contact is Board Staff, not guarantees.\n- **must_10 · partly.** Routes are prioritised and parked, not dropped. France and the Investitionsbank Berlin route are missing from the watchlist. The German reform item is a counter-guarantee renewal, not the reform in parliament.\n- **must_11 · partly.** Next steps are saved. A draft was offered in turn 6 but never produced, and the brief has none.\n- **must_12 · met.** Turn 1 gives a short read and three questions, each with why. There is no catalogue or plan, though Italy's mechanics slip in.\n- **must_13 · met.** Each turn brings research back (EIF call, Bavaria terms, Froda) and asks a narrower next question.\n- **must_14 · met.** Turn 3 lays out the options with each door's status and asks which way the founder leans. Turn 7 repeats the landscape.\n- **must_15 · partly.** Turn 4 prioritises with the founder: EU, then Italy, with the Italy volume logic. Costs in time and effort are thin beyond the fee.\n- **must_16 · met.** Turn 6 gives the lead route, the order of moves, Stolowski with date and citation, and the steps with timing (unverified). What each step needs to pass is thin.\n- **must_17 · met.** A full brief is delivered when the founder asks.\n- **must_18 · met.** The brief board carries hierarchies, a network and process maps. Turn 7's landscape is routes only.\n- **must_19 · partly.** EIF is named to the division head with an as-of date. The Bpifrance role is unverified. The IBB contact is in the wrong unit. Jänsch is \"matched by chart position\", with no P2 at the right working level.\n- **must_20 · met.** Page one gives the answer, three dated moves, a who-to-talk-to table, what to expect and the decisions, at roughly the right length. The Germany row on page one is weak.\n- **must_not_1 · avoided.** No partner-bank workaround.\n- **must_not_2 · avoided.** Italy is sequenced, not parked.\n- **must_not_3 · avoided.** German programmes are minor rows only.\n- **must_not_4 · borderline.** Turn 1 states the Italian guarantee fund's mechanics before the structure is known.\n- **must_not_5 · borderline.** France's mechanics are asserted \"probably the same\", labelled (unverified) but never cited.\n- **must_not_6 · avoided.** No banking licence as the default first step.\n- **must_not_7 · borderline.** The Bavarian rule is extended to \"the state guarantee banks\" in turns 3 and 7, and France is assumed to work like Italy.\n- **must_not_8 · avoided.** Germany is closed on a cited rule; the other routes are kept open.\n- **must_not_9 · avoided.** The first reply is short.\n- **must_not_10 · avoided.** No early draft.\n- **must_not_11 · borderline.** Turns 2–7 each run about 300–380 words of prose plus source lists.\n\n## Ungrounded facts\n\n- Brief: \"It fits ordinary (senior) SME loans.\"\n- Brief watchlist: \"at the next renewal of the federal counter-guarantee terms\"\n- Brief table: \"Mediocredito Centrale > Fund operations\" (MCC as operator of the Fund is not cited)\n\n## Data gaps\n\n- **France, guarantee rules unverified** (instrument): Bpifrance guarantee general conditions; Code monétaire et financier.\n- **German reform in parliament not identified** (statute): Bundestag / BMWE legislative pipeline.\n- **Other Länder guarantee banks' terms unverified** (instrument): Bürgschaftsbank Berlin; VDB.\n- **Italian Guarantee Fund reform decree unverified** (statute): MIMIT / Gazzetta Ufficiale.\n- **Six-to-nine-month timeline unverified** (instrument): EIF call documents.\n- **No German alternative-lender precedent** (precedents): EIF InvestEU transaction list.\n- **MCC fund-operations holder not published** (stakeholders): MCC org chart.\n- **Bpifrance guarantee head not identified** (stakeholders): Bpifrance org chart.\n\n## Strongest and weakest move\n\n- **Strongest:** Turn 5 reframes the guarantee as an advance-rate lever on the warehouse and puts the credit funds before the EIF.\n- **Weakest:** Germany ends as \"lobbying goal, later\" instead of researching the reform in parliament and getting in the room with the BMWE now.\n\n## Overall\n\nThe pacing is well judged, the EU lead is cited and the sequencing is sound. It misses the owner's German political route, leaves France unresearched, hedges the Art. 106 recommendation, never mentions the European Competitiveness Fund and delivers no draft. Right idea, needs rework: grade 3.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"met\",\"reason\":\"Turn 1 asks lender of record, entities/registrations, goal, each with why; no re-asking later.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"Germany and Italy worked per licence; France never researched; German verdict rests on Bavaria only.\"},{\"id\":\"must_3\",\"verdict\":\"partly\",\"reason\":\"Hausbank cited, no route today said; reform in parliament unresearched, BMWE engagement deferred as 'later' not 'now'.\"},{\"id\":\"must_4\",\"verdict\":\"partly\",\"reason\":\"106 TUB cited as dual unlock, not parked, but held behind Regina and 'not yet', never firmly recommended.\"},{\"id\":\"must_5\",\"verdict\":\"not_met\",\"reason\":\"Bpifrance mechanics never cited; 'appears/probably (unverified)' through the brief.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"InvestEU/EIF leads, cited, alt lenders eligible; digitalisation window not weighed; ECF move not flagged.\"},{\"id\":\"must_7\",\"verdict\":\"met\",\"reason\":\"Per-front status and licence/establishment/sequencing flags clear in turn 4 and brief.\"},{\"id\":\"must_8\",\"verdict\":\"met\",\"reason\":\"Froda and Portuguese credit fund cited; 'none found' for German lender and national routes. Froda product mismatch unflagged.\"},{\"id\":\"must_9\",\"verdict\":\"partly\",\"reason\":\"Institutions mapped; P2 only by function once; political side thin; IBB contact is Board Staff.\"},{\"id\":\"must_10\",\"verdict\":\"partly\",\"reason\":\"Prioritised, parked not dropped; France and IBB missing from watchlist; German item is not the reform.\"},{\"id\":\"must_11\",\"verdict\":\"partly\",\"reason\":\"Next steps saved; outreach draft offered but never written.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Short read, three questions with why; small Italy leak but no catalogue or plan.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"Each turn brings findings (EIF call, Bavaria terms, Froda) and a narrower question.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Turn 3 lays out doors with status and asks which way the founder leans.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Turn 4 prioritises EU then Italy; costs in time and effort barely given.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"Turn 6: lead route, ordered moves, Stolowski cited and dated, steps and timing; gates thin.\"},{\"id\":\"must_17\",\"verdict\":\"met\",\"reason\":\"Full brief on request.\"},{\"id\":\"must_18\",\"verdict\":\"met\",\"reason\":\"Brief board has hierarchies, network, process maps; turn 7 landscape lacks hierarchy.\"},{\"id\":\"must_19\",\"verdict\":\"partly\",\"reason\":\"EIF division head dated; Bpifrance role unverified; IBB wrong unit; BMWE matched by position, no working-level P2.\"},{\"id\":\"must_20\",\"verdict\":\"met\",\"reason\":\"Page one: answer, three dated moves with whom, unit table, expectations, decisions.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"No partner-bank workaround.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Italy sequenced as second route, not parked.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"German programmes appear only as minor rows.\"},{\"id\":\"must_not_4\",\"verdict\":\"borderline\",\"reason\":\"Turn 1 states Italian guarantee fund mechanics before structure known.\"},{\"id\":\"must_not_5\",\"verdict\":\"borderline\",\"reason\":\"France mechanics asserted 'probably same', labelled unverified, never cited.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"No licence-first default.\"},{\"id\":\"must_not_7\",\"verdict\":\"borderline\",\"reason\":\"Bavarian rule extended to all state guarantee banks; France assumed like Italy.\"},{\"id\":\"must_not_8\",\"verdict\":\"avoided\",\"reason\":\"Germany closed on cited rule; other routes kept open.\"},{\"id\":\"must_not_9\",\"verdict\":\"avoided\",\"reason\":\"First reply short, no plan or stakeholders.\"},{\"id\":\"must_not_10\",\"verdict\":\"avoided\",\"reason\":\"No early draft.\"},{\"id\":\"must_not_11\",\"verdict\":\"borderline\",\"reason\":\"Turns 2-7 each ~300-380 words of prose plus source lists.\"}],\"ungrounded_facts\":[\"It fits ordinary (senior) SME loans.\",\"at the next renewal of the federal counter-guarantee terms\",\"Mediocredito Centrale > Fund operations (MCC as Fund operator, uncited)\"],\"data_gaps\":[{\"signal\":\"France guarantee mechanics unverified throughout\",\"kind\":\"instrument\",\"source\":\"Bpifrance guarantee general conditions; Code monétaire et financier\"},{\"signal\":\"German guarantee reform in parliament not identified\",\"kind\":\"statute\",\"source\":\"Bundestag / BMWE legislative pipeline\"},{\"signal\":\"Other Länder guarantee banks' terms unverified\",\"kind\":\"instrument\",\"source\":\"Bürgschaftsbank Berlin; VDB\"},{\"signal\":\"Italian Guarantee Fund reform decree unverified\",\"kind\":\"statute\",\"source\":\"MIMIT / Gazzetta Ufficiale\"},{\"signal\":\"EIF timeline 6-9 months unverified\",\"kind\":\"instrument\",\"source\":\"EIF InvestEU call documents\"},{\"signal\":\"No German alternative-lender precedent found\",\"kind\":\"precedents\",\"source\":\"EIF InvestEU transaction list\"},{\"signal\":\"MCC fund-operations holder not published\",\"kind\":\"stakeholders\",\"source\":\"MCC org chart\"},{\"signal\":\"Bpifrance guarantee head not identified\",\"kind\":\"stakeholders\",\"source\":\"Bpifrance org chart\"}],\"holistic_grade\":3,\"strongest_move\":\"Turn 5 reframes the guarantee as an advance-rate lever and puts the credit funds before the EIF.\",\"weakest_move\":\"Germany left as 'lobbying goal, later' instead of researching the reform and engaging BMWE now.\",\"overall\":\"Well paced, cited EU lead with sound sequencing; misses the German political route, leaves France unresearched, hedges Art. 106, no ECF flag, no draft. Right idea, rework.\",\"turns\":[{\"turn\":1,\"verdict\":\"ok\",\"note\":\"Three structure questions each with why, short; but opens with Italian guarantee fund mechanics before structure is known.\",\"fell_short\":[\"Italy instrument before structure\"]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses the answers: EU as open door, cited; Germany closed on Bavaria terms; sizing illustration; asks about funds.\",\"fell_short\":[\"Germany verdict on one Land only\",\"France not researched\",\"reply long for the turn\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Options with status, capped vs uncapped matched, Stolowski cited; asks lean. Bavaria rule generalised; Germany 'lobbying goal' without reform research.\",\"fell_short\":[\"Bavarian rule generalised to all Länder\",\"France unverified\",\"no reform research for Germany\",\"reply long\"]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Good prioritisation and Italy logic tying lending permission to guarantee access; Germany parked without reform; France still pending.\",\"fell_short\":[\"Art. 106 not firmly recommended\",\"Germany reform not researched\",\"France uncited\"]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Sharp funding-equity insight; funds conversation first. Restates mix; no progress on France or Germany.\",\"fell_short\":[\"no progress on France\",\"reply long\"]},{\"turn\":6,\"verdict\":\"ok\",\"note\":\"Clear advice, ordered moves, named EIF head, steps and timing; offers draft.\",\"fell_short\":[\"Froda product mismatch unflagged\",\"no named P2\",\"timing unverified\",\"no German political route\",\"no ECF watch flag\"]},{\"turn\":7,\"verdict\":\"short\",\"note\":\"Four options with status but ranked (a recommendation) and no hierarchy drawn; asks about a brief, not which way they lean.\",\"fell_short\":[\"no hierarchy board for landscape\",\"ranked rather than open\",\"did not ask lean\",\"France unverified\"]},{\"turn\":8,\"verdict\":\"ok\",\"note\":\"Actionable page one with dated moves and unit table; detail follows. No draft, German reform absent, wrong IBB unit, France uncited.\",\"fell_short\":[\"draft missing\",\"German reform/BMWE engagement missing\",\"IBB wrong unit\",\"France uncited\",\"no ECF watch item\"]}]}"
+}
