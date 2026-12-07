@@ -28,8 +28,8 @@ const short = (s: string, n = 42) => (s.length > n ? `${s.slice(0, n - 1)}…` :
 /** At a market's top, the bodies that decide come first, then the banks and agencies that deliver. */
 const GOVERNS = new Set(["ministry", "committee", "institution", "parliament", "government"]);
 
-export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
-  cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
+export function HomeView({ openQ, cases, needCount, onOpenCase, onNewCase, onNeeds }: {
+  openQ?: string; cases: Case[]; needCount: number | null; onOpenCase: (id: string) => void; onNewCase: () => void; onNeeds: () => void;
 }) {
   const [figs, setFigs] = useState<Figures[] | null>(null);
   const [market, setMarket] = useState("DE");
@@ -46,6 +46,26 @@ export function HomeView({ cases, needCount, onOpenCase, onNewCase, onNeeds }: {
       .then((d) => { if (live) setDrill(d); }).catch(() => { if (live) setDrill(null); });
     return () => { live = false; };
   }, [market, drillNode]);
+  // Opened from a case's org chain (#/home?q=<unit>): find that unit in whichever market holds it, open it in the map.
+  useEffect(() => {
+    if (!openQ || openQ.trim().length < 2) return;
+    let live = true;
+    const want = openQ.trim().toLowerCase();
+    Promise.all(Object.keys(MARKET_NAME).map((m) => api<{ results?: Result[] }>(`/api/bench/explore?market=${m}&q=${encodeURIComponent(openQ)}`)
+      .then((r) => ({ m, results: r.results ?? [] })).catch(() => ({ m, results: [] as Result[] }))))
+      .then((all) => {
+        if (!live) return;
+        const score = (x: { results: Result[] }) => x.results.length === 0 ? -1
+          : (x.results.some((r) => r.unit.name.toLowerCase() === want) ? 4 : 0) + (x.results[0].people.length ? 2 : 0) + 1;
+        const best = [...all].sort((a, b) => score(b) - score(a))[0];
+        setQ(openQ); setAsked(openQ);
+        if (!best || best.results.length === 0) { setResults([]); return; }
+        const hit = best.results.find((r) => r.unit.name.toLowerCase() === want) ?? best.results[0];
+        setMarket(best.m); setResults(best.results); setDrillNode(hit.unit.key);
+        setTimeout(() => document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+      });
+    return () => { live = false; };
+  }, [openQ]);
   const openInMap = (key: string) => { setDrillNode(key); document.getElementById("home-map")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   useEffect(() => { api<{ markets: Figures[] }>("/api/bench/figures").then((r) => setFigs(r.markets)).catch(() => setFigs([])); }, []);
