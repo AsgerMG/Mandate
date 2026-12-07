@@ -10,7 +10,6 @@ import {
 } from "@/lib/bench/model";
 import { api, when } from "./api";
 import { Markdown } from "./markdown";
-import { Sources } from "./chat-view";
 
 type Card = { mandate: BenchMandate; conversations: number; decisions: string[]; steps: string[]; counts: { decisions: number; steps: number; flags: number; watches: number }; last_activity: string };
 
@@ -147,55 +146,66 @@ export function MandateOverview({ id, onOpenConversation, onNewConversation, onE
   if (!data) return <section className="bench-page"><div className="bench-skel h-24" /><div className="bench-skel mt-6 h-64" /></section>;
   const { mandate: m, rollup: r, conversations } = data;
   const convTitle = (cid: string) => conversations.find((c) => c.id === cid)?.title ?? "";
+  const lead = m.brains[0] ?? "wincent";
+  const latest = conversations[0];
+  const asks = r.questions.length ? r.questions : r.question ? [{ text: r.question, conversation: latest?.id ?? "", at: "" }] : [];
+  const settled = r.decisions.length + r.steps.length + r.flags.length;
   return (
-    <section className="bench-page">
-      <header className="bench-page__head">
-        <div className="min-w-0">
-          <p className="bench-eyebrow">Mandate {m.markets.length > 0 && <>· {m.markets.join(" · ")}</>} · deployed: {m.brains.map((b) => BRAIN_LABEL[b]).join(", ")}</p>
-          <h1 className="bench-page__title flex items-center gap-3">{m.client} <StatusPill status={m.status} /></h1>
-          <p className="bench-page__lede">{m.brief || "No brief yet."}</p>
-        </div>
-        <div className="flex flex-none gap-2">
-          <button className="bench-btn bench-btn--ghost" onClick={() => onEdit(m)}>Edit</button>
-          {m.brains.map((b) => <button key={b} className="bench-btn" onClick={() => onNewConversation(b)}>Ask {BRAIN_LABEL[b]}</button>)}
+    <section className="bench-page bench-mandate">
+      <header className="bench-mandate__head">
+        <p className="bench-eyebrow">Mandate{m.markets.length > 0 && <> · {m.markets.join(" · ")}</>} <StatusPill status={m.status} /></p>
+        <h1 className="bench-page__title">{m.client}</h1>
+        {m.brief && <p className="bench-mandate__brief">{m.brief}</p>}
+        <div className="bench-mandate__actions">
+          {latest ? <button className="bench-btn" onClick={() => onOpenConversation(latest.id)}>Continue with {BRAIN_LABEL[latest.agent]}</button>
+            : <button className="bench-btn" onClick={() => onNewConversation(lead)}>Start with {BRAIN_LABEL[lead]}</button>}
+          {m.brains.map((b) => <button key={b} className="bench-link" onClick={() => onNewConversation(b)}>New conversation with {BRAIN_LABEL[b]}</button>)}
+          <button className="bench-link" onClick={() => onEdit(m)}>Edit</button>
         </div>
       </header>
 
-      <div className="bench-mandate-grid">
-        <div className="min-w-0 space-y-6">
-          <div className="bench-panel-card">
-            <h3 className="bench-eyebrow">Client profile <span className="bench-muted">read by the brains first</span></h3>
-            {m.profile ? <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-[#23304a]">{m.profile}</p>
-              : <p className="bench-panel-empty">No profile yet. <button className="bench-link" onClick={() => onEdit(m)}>Add one</button>: the brains then skip the questions it answers.</p>}
-          </div>
-          <FilesPanel mandateId={m.id} />
-          <div className="bench-panel-card">
-            <h3 className="bench-eyebrow">Conversations <span className="bench-count">{conversations.length}</span></h3>
-            {conversations.length === 0 ? <p className="bench-panel-empty">None yet. Ask Wincent about money or Regina about rules; both start from the profile, the files and what earlier conversations settled.</p> : (
-              <ul className="mt-2 divide-y divide-[#e6dfd1]">
-                {conversations.map((c) => (
-                  <li key={c.id}>
-                    <button className="bench-conv-row" onClick={() => onOpenConversation(c.id)}>
-                      <span className="bench-brain-dot" data-brain={isBrainAgent(c.agent) ? c.brain : "interviewer"} />
-                      <span className="min-w-0 flex-1 truncate">{c.title}</span>
-                      {c.running && <span className="bench-live">working</span>}
-                      <span className="bench-muted">{BRAIN_LABEL[c.agent]} · {c.turns} {c.turns === 1 ? "turn" : "turns"} · {when(c.updated_at)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          {r.question && <div className="bench-question"><p className="bench-eyebrow">Latest open question</p><Markdown text={r.question} /></div>}
+      {asks.length > 0 && (
+        <div className="bench-mandate__asks">
+          <p className="bench-eyebrow">{BRAIN_LABEL[latest?.agent ?? lead]} needs from you</p>
+          <ol>{asks.map((q, i) => <li key={i}><Markdown text={q.text} /></li>)}</ol>
+          {asks[0].conversation && <button className="bench-btn bench-btn--small" onClick={() => onOpenConversation(asks[0].conversation)}>Answer in the conversation</button>}
         </div>
-        <div className="min-w-0 space-y-6">
-          <RollupList title="Decisions" items={r.decisions} convTitle={convTitle} onOpen={onOpenConversation} empty="No decisions yet." />
-          <RollupList title="Next steps" items={r.steps} convTitle={convTitle} onOpen={onOpenConversation} empty="No next steps yet." />
-          <RollupList title="Flags" items={r.flags} convTitle={convTitle} onOpen={onOpenConversation} />
-          <RollupList title="Watches" items={r.watches} convTitle={convTitle} onOpen={onOpenConversation} />
-          <div className="bench-panel-card"><Sources groups={r.sources} cites={{}} who="a brain" /></div>
-        </div>
+      )}
+
+      <div className="bench-mandate__block">
+        <p className="bench-eyebrow">Conversations</p>
+        {conversations.length === 0 ? <p className="bench-panel-empty">None yet. Start one: it begins from the profile and the files.</p> : (
+          <ul className="bench-mandate__list">
+            {conversations.map((c) => (
+              <li key={c.id}>
+                <button className="bench-conv-row" onClick={() => onOpenConversation(c.id)}>
+                  <span className="bench-brain-dot" data-brain={isBrainAgent(c.agent) ? c.brain : "interviewer"} />
+                  <span className="min-w-0 flex-1 truncate">{c.title}</span>
+                  {c.running && <span className="bench-live">working</span>}
+                  <span className="bench-muted">{when(c.updated_at)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+
+      <FilesPanel mandateId={m.id} />
+
+      {settled > 0 && (
+        <details className="bench-mandate__fold">
+          <summary>Where it stands · {r.decisions.length} decided · {r.steps.length} next steps · {r.flags.length} flags</summary>
+          <RollupList title="Decisions" items={r.decisions} convTitle={convTitle} onOpen={onOpenConversation} />
+          <RollupList title="Next steps" items={r.steps} convTitle={convTitle} onOpen={onOpenConversation} />
+          <RollupList title="Flags" items={r.flags} convTitle={convTitle} onOpen={onOpenConversation} />
+        </details>
+      )}
+
+      <details className="bench-mandate__fold">
+        <summary>Client profile{m.profile ? "" : " · empty"} <span className="bench-muted">what the brains read first</span></summary>
+        {m.profile ? <p className="bench-mandate__profile">{m.profile}</p>
+          : <p className="bench-panel-empty"><button className="bench-link" onClick={() => onEdit(m)}>Add a profile</button>: the brains then skip the questions it answers.</p>}
+      </details>
     </section>
   );
 }

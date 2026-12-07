@@ -60,19 +60,23 @@ export function brainToolHint(tool: string, args: Record<string, unknown>): Benc
   return { t: "activity", label, kind };
 }
 
-export type Landed = { decisions: string[]; flags: string[]; steps: string[]; watches: string[]; question: string | null };
+export type Landed = { decisions: string[]; flags: string[]; steps: string[]; watches: string[]; question: string | null;
+  /** the numbered or bulleted questions under a heading that asks them ("Three questions", "What I need from you") */
+  questions: string[] };
 
 // A heading may name its section anywhere ("Your decisions", "Flags and gaps");
 // a bold lead-in inside prose only counts when it STARTS with the word
 // ("**Flag:** ...", "**Next step:** ..."), so "**Germany: no route today.**" is
 // prose, not a decision.
-const SECTIONS: [keyof Omit<Landed, "question">, RegExp][] = [
+// a heading that asks the client something: "Three questions, most decisive first", "What I need from you"
+const QUESTIONS_HEAD = /\bquestions?\b|\bneed (from|to know)\b|\bto answer\b/i;
+const SECTIONS: [keyof Omit<Landed, "question" | "questions">, RegExp][] = [
   ["decisions", /\b(decisions?|decide|recommend(ation)?s?|options?|routes?)\b/i],
   ["watches", /\b(watch(es|list)?|monitor(ing)?|to follow)\b/i],
   ["flags", /\b(flags?|risks?|deal.?breakers?|blockers?|gaps?)\b/i],
   ["steps", /\b(next steps?|actions?|plan|to do)\b/i],
 ];
-const LEAD_INS: [keyof Omit<Landed, "question">, RegExp][] = [
+const LEAD_INS: [keyof Omit<Landed, "question" | "questions">, RegExp][] = [
   ["decisions", /^(decisions?|decide|(my )?recommendation)\b/i],
   ["flags", /^(flags?|risks?|deal.?breakers?|blockers?)\b/i],
   ["steps", /^(next steps?|actions?)\b/i],
@@ -87,7 +91,7 @@ const clean = (s: string) =>
  *  that ends in "?". Anything it cannot place it leaves out: the panel shows
  *  only what the text actually says. */
 export function parseLanded(text: string): Landed {
-  const out: Landed = { decisions: [], flags: [], steps: [], watches: [], question: null };
+  const out: Landed = { decisions: [], flags: [], steps: [], watches: [], question: null, questions: [] };
   let current: keyof Omit<Landed, "question"> | null = null;
   for (const raw of text.split("\n")) {
     const line = raw.trim();
@@ -95,7 +99,7 @@ export function parseLanded(text: string): Landed {
     const heading = line.match(/^(#{1,6}\s+(.*)|\*\*([^*]{2,60})\*\*:?\s*$)/);
     if (heading) {
       const title = heading[2] ?? heading[3] ?? "";
-      current = SECTIONS.find(([, re]) => re.test(title))?.[0] ?? null;
+      current = QUESTIONS_HEAD.test(title) ? "questions" : SECTIONS.find(([, re]) => re.test(title))?.[0] ?? null;
       continue;
     }
     const labelled = line.match(/^(?:[-*]\s+)?\*\*([^*]{2,40}?):?\*\*:?\s*(.+)$/);

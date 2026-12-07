@@ -625,3 +625,20 @@ button.bench-home__fig:hover { border-color: #b9ae94; transform: translateY(-1px
 
 .bench-home__mandates { margin: 1.2rem 0 1.6rem; padding: 1.2rem 1.4rem; border: 1px solid #e4dccb; border-radius: 14px; background: #fffdf8; }
 .bench-home__mandates .bench-home__units { margin-top: .8rem; }
+
+/* one mandate, straight to the point (owner 7 Dec: "clean and straight to the point") */
+.bench-mandate { max-width: 52rem; }
+.bench-mandate__head { margin-bottom: 1.6rem; }
+.bench-mandate__head .bench-eyebrow { display: flex; align-items: center; gap: .5rem; }
+.bench-mandate__brief { margin-top: .5rem; color: #4a5468; font-size: 15px; line-height: 1.55; max-width: 44rem; }
+.bench-mandate__actions { margin-top: 1rem; display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.bench-mandate__asks { margin-bottom: 1.4rem; padding: 1.1rem 1.3rem; border-left: 3px solid #b8862b; background: #fffaf0; border-radius: 0 12px 12px 0; }
+.bench-mandate__asks ol { margin: .6rem 0 .9rem 1.1rem; list-style: decimal; display: grid; gap: .55rem; font-size: 14px; color: #1f2a44; }
+.bench-mandate__block { margin-bottom: 1.4rem; }
+.bench-mandate__list { margin-top: .4rem; border-top: 1px solid #e6dfd1; }
+.bench-mandate__list li { border-bottom: 1px solid #e6dfd1; }
+.bench-mandate .bench-files { margin-bottom: 1.4rem; }
+.bench-mandate__fold { margin-bottom: .9rem; border-top: 1px solid #e6dfd1; padding-top: .7rem; }
+.bench-mandate__fold > summary { cursor: pointer; font-size: 13px; color: #4a5468; }
+.bench-mandate__fold[open] > summary { margin-bottom: .7rem; }
+.bench-mandate__profile { white-space: pre-wrap; font-size: 13px; line-height: 1.6; color: #23304a; }

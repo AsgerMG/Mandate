@@ -13,7 +13,7 @@ describe("benchEnabled", () => {
 describe("parseLanded", () => {
   it("reads sections and bold lead-ins that name what they are", () => {
     const l = parseLanded("## Decisions\n- Pick EU first [c1]\n- Hold Germany\n\n**Flags:**\n- No licence\n\n**Next step:** call the EIF\n\nWhich way?");
-    expect(l).toEqual({ decisions: ["Pick EU first [c1]", "Hold Germany"], flags: ["No licence"], steps: ["call the EIF"], watches: [], question: "Which way?" });
+    expect(l).toEqual({ decisions: ["Pick EU first [c1]", "Hold Germany"], flags: ["No licence"], steps: ["call the EIF"], watches: [], question: "Which way?", questions: [] });
   });
   it("leaves prose with a bold opening alone", () => {
     const l = parseLanded("**Germany: no route today.** The counter-guarantee needs a bank [w3].\n\nHow do you lend today?");
@@ -33,5 +33,13 @@ describe("brainToolHint", () => {
   it("names the country in plain words", () => {
     expect(brainToolHint("match_status", { country: "IT" }).label).toBe("checking Italy's status rules");
     expect(brainToolHint("unknown_tool", {}).label).toBe("checking the record");
+  });
+});
+
+describe("parseLanded questions", () => {
+  it("reads the numbered questions under a heading that asks them", () => {
+    const l = parseLanded("**First read.** Paris edtech.\n\n**Three questions, most decisive first**\n1. **What will the money pay for?** This decides grants vs loans.\n2. **Are you raising now?** Size and close.\n\n**Safe now:** do not start R&D before filing.");
+    expect(l.questions).toHaveLength(2);
+    expect(l.questions[0]).toMatch(/^What will the money pay for\?/);
   });
 });

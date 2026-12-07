@@ -202,6 +202,8 @@ export type LandedItem = { text: string; conversation: string; at: string };
 export type Rollup = {
   decisions: LandedItem[]; flags: LandedItem[]; steps: LandedItem[]; watches: LandedItem[];
   question: string | null;
+  /** what the brain asked the client in its latest reply that asked anything (open until answered) */
+  questions: LandedItem[];
   sources: { label: string; url?: string; ids: string[] }[];
   last_activity: string | null;
 };
@@ -209,7 +211,7 @@ export type Rollup = {
 /** Everything the replies of these conversations settled, newest last,
  *  deduplicated by text (a decision repeated in a later reply counts once). */
 export function rollup(convs: BenchConversation[]): Rollup {
-  const out: Rollup = { decisions: [], flags: [], steps: [], watches: [], question: null, sources: [], last_activity: null };
+  const out: Rollup = { decisions: [], flags: [], steps: [], watches: [], question: null, questions: [], sources: [], last_activity: null };
   const seen = new Set<string>();
   const sorted = [...convs].sort((a, b) => a.created_at.localeCompare(b.created_at));
   for (const c of sorted) {
@@ -226,6 +228,7 @@ export function rollup(convs: BenchConversation[]): Rollup {
         }
       }
       if (l.question) out.question = l.question;
+      if (l.questions.length) out.questions = l.questions.map((text) => ({ text, conversation: c.id, at: m.at }));
     }
   }
   out.sources = groupSources(Object.assign({}, ...sorted.map((c) => c.cites)), sorted.flatMap((c) => c.sources));
