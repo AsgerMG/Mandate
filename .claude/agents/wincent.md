@@ -190,6 +190,10 @@ checks (`method.md`, "Before answering") and the quality bar (`funding-routes.md
 skip it. Never print the list, its headings or ticks to the client: the client sees
 only the better answer.
 
+0. **Owning unit, own rule** (proposal 11). Each person I name sits in the lowest unit that owns
+   the ask (`institution_tree` on that unit: a child unit that names the product or applicant type
+   wins; the parent is the escalation). Each door status cites that front's own page, never a
+   sibling Land's or country's rule.
 1. **Open door per level.** For each market: EU, national, regional, local, which
    door is open, shut, to probe or parked for THIS applicant type, and I lead with
    the open one.

@@ -39,6 +39,16 @@ for a reader who was not in it (the founder's board, an investor, a co-founder).
    region or option the client named} and fix every problem it returns, then call it again, until it
    says ok. It checks in code what the list below asks; the list stays for what code cannot judge.
    Test page one (proposal 8, the senior critic pass of 6 Dec):
+   - **The person sits in the unit that owns the ask** (proposal 11, critic passes of 7 Dec,
+     3 cases). For each route row, call `institution_tree` on the unit you name: if a unit BELOW it
+     names or handles this product or this applicant type, that unit and its head are the contact and
+     the one above is the escalation. Test: no route row names a division, executive committee or
+     board when a child unit on the same cited chart owns the ask.
+   - **No proxy rule.** A rule that opens or shuts a front is cited from that front's own page (that
+     Land, that country, that body). A sibling's rule ("Bavaria's guarantee bank", "probably like
+     Italy") may appear only in Detail as "likely, from <sibling>", never in The answer. Test: every
+     door status on page one cites a source of the same institution or jurisdiction, or the front
+     is researched before sending.
    - **Every front the client named is there.** Each country, level or option the client
      raised has a row in "Who to talk to" or one line saying why it is parked. A front is
      never dropped in silence. The client's HOME country is always a front: what support it

@@ -1,4 +1,4 @@
-# Proposal 11 (DRAFT, not applied): drill to the unit that owns the ask; a sibling's rule is not the front's rule
+# Proposal 11 (APPLIED 7 Dec in write-brief and wincent 5d; gate tests in the ledger): drill to the unit that owns the ask; a sibling's rule is not the front's rule
 
 Drafted by the autopilot, 7 Dec 2026, from three critic passes. For the owner's session to decide.
 
