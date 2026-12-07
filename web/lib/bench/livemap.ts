@@ -25,7 +25,9 @@ type Tree = { nodes?: { key: string; parent: string | null; name: string; kind: 
 type People = { institution?: string; name?: string; people?: { holder: string | null; role: string; unit: string; unit_key: string }[] };
 
 /** What a finished lookup found, cut to what the tree should show. */
-const words = (s: string) => new Set(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2));
+// words that name a level, not a subject: they fit every unit
+const GENERIC = new Set(["referat", "unit", "abteilung", "unterabteilung", "division", "department", "direction", "directorate", "direzione", "ufficio", "sous", "head", "of", "the", "and", "de", "des", "du", "la", "le", "et", "und", "der", "die", "fur", "di", "del", "della", "e"]);
+const words = (s: string) => new Set(s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !GENERIC.has(w)));
 
 export function mapFound(tool: string, out: unknown, args: Record<string, unknown> = {}): Pick<MapEvent, "nodes" | "people"> {
   if (!out || typeof out !== "object") return {};
