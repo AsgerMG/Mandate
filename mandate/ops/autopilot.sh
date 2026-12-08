@@ -10,6 +10,9 @@ WT="$HOME/Mandate/.claude/worktrees/autopilot"
 LOGDIR="$HOME/Mandate-backups/autopilot"
 LOCK="$LOGDIR/.lock"
 mkdir -p "$LOGDIR"
+# a case run takes 20-40 min and runs as a background shell: wait for it (7-8 Dec: the default 10-minute ceiling
+# killed both night windows mid-run)
+export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0
 export PATH="/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/3.11/bin:$PATH"
 # a second window never starts while one runs (a stale lock older than 4 hours is cleared)
 if [ -d "$LOCK" ] && [ -z "$(find "$LOCK" -maxdepth 0 -mmin +240 2>/dev/null)" ]; then
