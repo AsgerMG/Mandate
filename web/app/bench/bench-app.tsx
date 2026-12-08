@@ -70,7 +70,7 @@ export function BenchApp() {
   const [nonce, setNonce] = useState(0);
   const [aliases, setAliases] = useState<Record<string, string>>({});
   const [recent, setRecent] = useState<ConversationSummary[]>([]);
-  const [mandates, setMandates] = useState<(BenchMandate & { ready?: number })[]>([]);
+  const [mandates, setMandates] = useState<(BenchMandate & { ready?: number; working?: { done: number; total: number; active: boolean } | null })[]>([]);
   const [activity, setActivity] = useState<Activity>({ busy: null, recording: "idle" });
   const [refreshKey, setRefreshKey] = useState(0);
   const [offline, setOffline] = useState<string | null>(null);
@@ -89,7 +89,7 @@ export function BenchApp() {
 
   const loadLists = useCallback(() => {
     api<{ conversations: ConversationSummary[] }>("/api/bench/conversations").then((r) => { setRecent(r.conversations); setOffline(null); }).catch((e) => setOffline((e as Error).message));
-    if (MANDATES_ENABLED) api<{ mandates: { mandate: BenchMandate; ready?: number }[] }>("/api/bench/mandates").then((r) => setMandates(r.mandates.map((m) => ({ ...m.mandate, ready: m.ready })))).catch(() => {});
+    if (MANDATES_ENABLED) api<{ mandates: { mandate: BenchMandate; ready?: number; working?: { done: number; total: number; active: boolean } | null }[] }>("/api/bench/mandates").then((r) => setMandates(r.mandates.map((m) => ({ ...m.mandate, ready: m.ready, working: m.working })))).catch(() => {});
     api<{ items: { status: string }[] }>("/api/bench/feedback").then((r) => setOpenFeedback(r.items.filter((i) => i.status === "open").length)).catch(() => {});
   }, []);
   const refresh = useCallback(() => { loadLists(); setRefreshKey((k) => k + 1); }, [loadLists]);

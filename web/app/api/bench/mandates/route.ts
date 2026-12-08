@@ -27,6 +27,13 @@ function actionsOf(m: BenchMandate, convs: ReturnType<typeof listConversations>)
   }
   return out;
 }
+/** The unattended work on a mandate: groundwork done of total, and whether something runs or waits now. */
+function workingOf(m: BenchMandate): { done: number; total: number; active: boolean } | null {
+  const ids = [...(m.workstreams ?? []).map((w) => w.groundwork).filter((x): x is string => !!x), ...(m.synthesis ? [m.synthesis] : [])];
+  if (!ids.length) return null;
+  const st = ids.map((i) => queueState(i).state);
+  return { done: st.filter((s) => s === "done").length, total: ids.length, active: st.some((s) => s === "running" || s === "queued") };
+}
 const openActions = (list: ActionView[]) => list.filter((a) => !a.state || a.state.status === "ready").length;
 
 
@@ -75,7 +82,7 @@ export async function GET(req: Request): Promise<Response> {
       const convs = all.filter((c) => c.mandate_id === m.id);
       const r = rollup(convs);
       return {
-        mandate: m, conversations: convs.length, ready: openActions(actionsOf(m, convs).filter((a) => !m.synthesis || a.conversation === m.synthesis)),
+        mandate: m, conversations: convs.length, working: workingOf(m), ready: openActions(actionsOf(m, convs).filter((a) => !m.synthesis || a.conversation === m.synthesis)),
         decisions: r.decisions.slice(-3).map((d) => d.text), steps: r.steps.slice(-3).map((d) => d.text),
         counts: { decisions: r.decisions.length, steps: r.steps.length, flags: r.flags.length, watches: r.watches.length },
         last_activity: r.last_activity && r.last_activity > m.updated_at ? r.last_activity : m.updated_at,
