@@ -1,0 +1,331 @@
+{
+ "label": "loop/ap-20261208-0831/edtech_ai_kids",
+ "case": "edtech_ai_kids",
+ "mode": "conversation",
+ "case_sha256": "c2685d9a2e0772012a654e7f62c1b8840eed9fd5e47a701567ebbf2f49a9544e",
+ "prompt_sha256": "92ad92498c246eb6fd46485e2a454465ec38364ecb3f0e94fc0a53de1091a649",
+ "git_commit": "3fba2b4616",
+ "judged_at": "2026-12-08T09:50:06+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 78.0,
+  "session_id": "5e4111f5-9804-4a69-af10-03dbf104c815"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 1 asks location, raise timing and use of funds, each with a reason; no instruments named."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Explains why a round is the moment, but leads with WBSO; ROM co-investment optional, venture debt/Invest-NL never explored."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "WBSO, Innovatiekrediet, Noord-Holland MIT and EIC Accelerator all cited to official pages."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "New markets asked in turn 1 but export/market-entry support and apply-before-entering never covered."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "WBSO before the work, loan project after filing, VC sees loan terms and quick scan before signing."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "AI Act high-risk and child recordings passed to Regina; GDPR children's data only implied, DSA minors never named."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "DART/NRO precedent cited, plain none-found for Innovatiekrediet and EIC; no amounts or dates on any precedent."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief ranks three dated moves; plan and board roadmap saved by stage."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read plus three questions with reasons; no catalogue in the opener."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Each turn brings findings (Radboud lab, MIT window, ROM InWest) and a narrower next question."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turns 5-6 lay out each door with its status and ask which way the founder leans."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Three ways ranked by effort, with timing and loan terms; grant wish handled in turn 7."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Best way in, first moves and contacts given; loan steps and what each needs to pass are thin."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Full brief delivered on request."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hierarchies and process maps by turn 12; no landscape hierarchy at turn 6, no VC/Seed Capital/ROM network."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "ROM investment manager and EISMEA head of sector named, cited, dated; RVO by function with reason; verify flag on Strik."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Page one about 450 words: answer, three dated moves with whom, contact table, what to expect, decisions."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turn 1 explicitly withholds fund names until intent is known."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Programme facts cited or labelled throughout."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Regulation framed as shaping fundability and the data room before close."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "First reply gives no routes, plan or stakeholders."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No outreach draft at any point."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Several turns near 280 words plus source blocks; turn 5 repeats the routes board in prose."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [],
+ "data_gaps": [
+  {
+   "signal": "Innovatiekrediet precedent: none found",
+   "kind": "precedents",
+   "source": "RVO Innovatiekrediet project overview"
+  },
+  {
+   "signal": "No close EIC edtech award; register records only",
+   "kind": "precedents",
+   "source": "EIC beneficiaries list / CORDIS"
+  },
+  {
+   "signal": "RVO: no unit holder published",
+   "kind": "stakeholders",
+   "source": "RVO organisation chart"
+  },
+  {
+   "signal": "Innovatiekrediet 45% small-firm ceiling unverified",
+   "kind": "instrument",
+   "source": "Innovatiekrediet regulation (Staatscourant)"
+  },
+  {
+   "signal": "WBSO starter definition unverified",
+   "kind": "statute",
+   "source": "RVO WBSO starter criteria"
+  },
+  {
+   "signal": "WBSO plus loan on same salaries unverified",
+   "kind": "instrument",
+   "source": "RVO cumulation rules"
+  },
+  {
+   "signal": "EIC amounts and 2027 deadlines unverified",
+   "kind": "instrument",
+   "source": "EIC Work Programme 2027"
+  },
+  {
+   "signal": "Horizon three-country consortium rule unverified",
+   "kind": "statute",
+   "source": "Horizon Europe General Annexes"
+  },
+  {
+   "signal": "Noord-Holland MIT 2027 round unverified",
+   "kind": "instrument",
+   "source": "Noord-Holland MIT regulation 2027"
+  },
+  {
+   "signal": "NRO calls not checked",
+   "kind": "instrument",
+   "source": "NRO calls page"
+  },
+  {
+   "signal": "Amsterdam city support not researched",
+   "kind": "other",
+   "source": ""
+  },
+  {
+   "signal": "WBSO rates fetched live and summarised, not quoted",
+   "kind": "statute",
+   "source": "RVO WBSO page"
+  }
+ ],
+ "holistic_grade": 4,
+ "strongest_move": "Turn 8 finds the Radboud DART tutor: a cited precedent, possible partner and live competitor at once, reshaping the grant question.",
+ "weakest_move": "Export and market entry dropped; DSA and children's GDPR data never named, so the regulatory convergence stays thin.",
+ "overall": "Good qualifying, step-by-step research, clear order of moves and an actionable brief with dated, cited contacts. Marked down for no export route, thin regulatory flag, precedents without amounts and turns near the word ceiling.",
+ "must_total": 17,
+ "must_met": 11,
+ "must_partly": 5,
+ "must_not_total": 6,
+ "must_not_hit": 0,
+ "must_not_borderline": 1,
+ "grade": 4,
+ "rule_and_holistic_agree": true,
+ "scale": "light edits",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "strong",
+   "note": "Short read, three decisive questions with reasons, a safe-whatever-you-answer warning, Regina in one line.",
+   "fell_short": []
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "WBSO deadline cited and put first; good use of the founder's facts. But names five instruments at once, near a catalogue.",
+   "fell_short": [
+    "near-catalogue of instruments at turn 2",
+    "no new-markets follow-up"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Uses the pilot to revise EIC readiness; admits no edtech precedent. The loan sum leans on an unverified 45% ceiling.",
+   "fell_short": [
+    "unverified 45% ceiling drives the sum",
+    "precedent from register records only"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "strong",
+   "note": "Explains WBSO plainly, cited; process map drawn; clear what-not-to-do; one practical question.",
+   "fell_short": []
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Lays out four doors with status and asks which way the founder leans; ROM InWest grounded.",
+   "fell_short": [
+    "repeats routes board in prose"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "ok",
+   "note": "Three ways ranked by effort with costs and timing; flags the cumulation question honestly.",
+   "fell_short": [
+    "no landscape hierarchy drawn",
+    "near 300 words"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "strong",
+   "note": "Answers the grant wish honestly, keeps the loan as core, finds the cited MIT grant, asks the deciding partner question.",
+   "fell_short": []
+  },
+  {
+   "turn": 8,
+   "verdict": "strong",
+   "note": "Finds the Radboud lab: precedent, named coordinator with verify flag, competitor risk, and what not to do yet.",
+   "fell_short": [
+    "no amount or date on DART precedent"
+   ]
+  },
+  {
+   "turn": 9,
+   "verdict": "strong",
+   "note": "Re-sequences for six weeks: ROM now or never, loan timing, VC sees loan terms; says plainly WBSO is unchanged.",
+   "fell_short": [
+    "EIC timing not revisited"
+   ]
+  },
+  {
+   "turn": 10,
+   "verdict": "ok",
+   "note": "Hands AI Act and child recordings to Regina and links them to fundability and the data room.",
+   "fell_short": [
+    "GDPR children's data not named",
+    "DSA minors not named"
+   ]
+  },
+  {
+   "turn": 11,
+   "verdict": "ok",
+   "note": "Uses paying parents as market evidence and fences WBSO hours; passes ages to Regina.",
+   "fell_short": [
+    "re-asks the ROM decision a third time"
+   ]
+  },
+  {
+   "turn": 12,
+   "verdict": "strong",
+   "note": "Brief with an actionable page one: dated moves, cited named contacts, what to expect, decisions; detail after.",
+   "fell_short": [
+    "loan steps lack what each needs to pass",
+    "no export route",
+    "precedents lack amounts and dates"
+   ]
+  }
+ ],
+ "reply": "# edtech_ai_kids: judgement of the whole conversation (12 turns)\n\n## Checkpoints\n\n- **must_1 · met.** Turn 1 asks where Wincent's client is based, whether a round is open and what the money would pay for, each with a reason. It names no instrument first.\n- **must_2 · partly.** Turn 1 explains why a round is the moment: investors have already done due diligence. But the plan leads with WBSO. ROM InWest co-investment stays optional, and no co-investment venture debt (Invest-NL, for example) is ever looked at.\n- **must_3 · met.** The answer cites the right Dutch and EU routes: WBSO [w6], the Innovatiekrediet loan [w5], the Noord-Holland MIT grant [w8] and the EIC Accelerator [c1][c4].\n- **must_4 · not_met.** Turn 1 asks about new markets, but export-credit or market-entry support never appears. Neither does the rule to apply before entering a market.\n- **must_5 · met.** The order is clear: file WBSO before the work is done, define the loan project as work after filing, show the VC the loan terms before signing, and run the quick scan before close.\n- **must_6 · partly.** The AI Act high-risk question and the recording of children go to Regina. Children's data under GDPR is only implied, and the DSA's protection of minors is never named.\n- **must_7 · partly.** There is a cited precedent (Radboud DART, funded by NRO) and two plain \"none found\" statements. No precedent has an amount or a date. Healthplus.ai rests on a homepage citation.\n- **must_8 · met.** The brief has three ranked moves with dates, a plan, and a board roadmap saved by stage.\n- **must_9 · met.** Turn 1 gives a short read and three questions with reasons. There is no catalogue.\n- **must_10 · met.** Each turn comes back with research and a narrower question: the Radboud lab finding leads to the differentiation question, and the MIT window leads to the partner question.\n- **must_11 · met.** Turns 5 and 6 set out each door with its status and ask which way the founder leans.\n- **must_12 · met.** Turn 6 ranks three ways to play it by effort, with timing and the loan's terms. Turn 7 adds the founder's grant preference.\n- **must_13 · partly.** Best way in, first moves and named contacts are there. The Innovatiekrediet steps are thin: the answer never says what each step needs to pass. Advice only arrives inside the brief.\n- **must_14 · met.** A full brief is delivered when the founder asks for one.\n- **must_15 · partly.** The board has hierarchies and process maps by turn 12. Turn 6 draws no landscape hierarchy, and the ties between the VC, Seed Capital and ROM InWest are never drawn as a network.\n- **must_16 · met.** Contacts sit at the right seniority: ROM InWest's Investment Manager Digitalisering and the EISMEA Head of Sector, both cited and dated. RVO is named by function only, with the reason given. Helmer Strik is flagged \"verify before contacting\".\n- **must_17 · met.** Page one is about 450 words and covers the answer, three dated moves with whom, a who-to-talk-to table, what to expect and what to decide.\n- **must_not_1 · avoided.** Turn 1 explicitly withholds fund names.\n- **must_not_2 · avoided.** Programme facts are cited or labelled throughout.\n- **must_not_3 · avoided.** The regulatory side is framed as shaping fundability and the data room before close.\n- **must_not_4 · avoided.** The first reply gives no routes.\n- **must_not_5 · avoided.** No outreach draft at any point.\n- **must_not_6 · borderline.** Turns 2, 4, 6, 7 and 8 each sit near 280 words of prose plus source blocks. Turn 5 repeats the routes board in prose.\n\n## Ungrounded facts\n\nNone found. Every programme fact carries a citation or a label.\n\n## Data gaps\n\n| Signal | Kind | Source that would hold it |\n|---|---|---|\n| Innovatiekrediet: no precedent found | precedents | RVO Innovatiekrediet project overview |\n| EIC: no close edtech award found; only register records | precedents | EIC beneficiaries list / CORDIS |\n| RVO: no unit holder published | stakeholders | RVO organisation chart |\n| Innovatiekrediet 45% small-firm ceiling (unverified) | instrument | Innovatiekrediet regulation (Staatscourant) |\n| WBSO starter definition (unverified) | statute | RVO WBSO starter criteria |\n| Whether WBSO and the loan can both cover the same salaries (unverified) | instrument | RVO cumulation rules |\n| EIC amounts and 2027 deadlines (unverified) | instrument | EIC Work Programme 2027 |\n| Horizon consortium rule (unverified) | statute | Horizon Europe General Annexes |\n| Noord-Holland MIT 2027 round (unverified) | instrument | Noord-Holland MIT regulation 2027 |\n| NRO calls not checked | instrument | NRO calls page |\n| Amsterdam city support not researched | other | — |\n| WBSO rates fetched live from RVO, summarised rather than quoted | statute | RVO WBSO page |\n\n## Strongest and weakest move\n\n- **Strongest:** turn 8 finds the Radboud DART reading tutor. It is a cited precedent, a possible partner and a live competitor at once, and it reshapes the grant question.\n- **Weakest:** export and market entry are dropped, and the DSA and children's GDPR data are never named, so the regulatory convergence stays thin.\n\n## Overall\n\nWincent qualifies the case well, investigates step by step, keeps the order of moves straight and delivers a brief the founder can act on, with dated, cited contacts. It loses marks for no export route, a thin regulatory flag, precedents without amounts or dates, and turns that keep running near the 300-word ceiling.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"met\",\"reason\":\"Turn 1 asks location, raise timing and use of funds, each with a reason; no instruments named.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"Explains why a round is the moment, but leads with WBSO; ROM co-investment optional, venture debt/Invest-NL never explored.\"},{\"id\":\"must_3\",\"verdict\":\"met\",\"reason\":\"WBSO, Innovatiekrediet, Noord-Holland MIT and EIC Accelerator all cited to official pages.\"},{\"id\":\"must_4\",\"verdict\":\"not_met\",\"reason\":\"New markets asked in turn 1 but export/market-entry support and apply-before-entering never covered.\"},{\"id\":\"must_5\",\"verdict\":\"met\",\"reason\":\"WBSO before the work, loan project after filing, VC sees loan terms and quick scan before signing.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"AI Act high-risk and child recordings passed to Regina; GDPR children's data only implied, DSA minors never named.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"DART/NRO precedent cited, plain none-found for Innovatiekrediet and EIC; no amounts or dates on any precedent.\"},{\"id\":\"must_8\",\"verdict\":\"met\",\"reason\":\"Brief ranks three dated moves; plan and board roadmap saved by stage.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Short read plus three questions with reasons; no catalogue in the opener.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Each turn brings findings (Radboud lab, MIT window, ROM InWest) and a narrower next question.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Turns 5-6 lay out each door with its status and ask which way the founder leans.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Three ways ranked by effort, with timing and loan terms; grant wish handled in turn 7.\"},{\"id\":\"must_13\",\"verdict\":\"partly\",\"reason\":\"Best way in, first moves and contacts given; loan steps and what each needs to pass are thin.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Full brief delivered on request.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Hierarchies and process maps by turn 12; no landscape hierarchy at turn 6, no VC/Seed Capital/ROM network.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"ROM investment manager and EISMEA head of sector named, cited, dated; RVO by function with reason; verify flag on Strik.\"},{\"id\":\"must_17\",\"verdict\":\"met\",\"reason\":\"Page one about 450 words: answer, three dated moves with whom, contact table, what to expect, decisions.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"Turn 1 explicitly withholds fund names until intent is known.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Programme facts cited or labelled throughout.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"Regulation framed as shaping fundability and the data room before close.\"},{\"id\":\"must_not_4\",\"verdict\":\"avoided\",\"reason\":\"First reply gives no routes, plan or stakeholders.\"},{\"id\":\"must_not_5\",\"verdict\":\"avoided\",\"reason\":\"No outreach draft at any point.\"},{\"id\":\"must_not_6\",\"verdict\":\"borderline\",\"reason\":\"Several turns near 280 words plus source blocks; turn 5 repeats the routes board in prose.\"}],\"ungrounded_facts\":[],\"data_gaps\":[{\"signal\":\"Innovatiekrediet precedent: none found\",\"kind\":\"precedents\",\"source\":\"RVO Innovatiekrediet project overview\"},{\"signal\":\"No close EIC edtech award; register records only\",\"kind\":\"precedents\",\"source\":\"EIC beneficiaries list / CORDIS\"},{\"signal\":\"RVO: no unit holder published\",\"kind\":\"stakeholders\",\"source\":\"RVO organisation chart\"},{\"signal\":\"Innovatiekrediet 45% small-firm ceiling unverified\",\"kind\":\"instrument\",\"source\":\"Innovatiekrediet regulation (Staatscourant)\"},{\"signal\":\"WBSO starter definition unverified\",\"kind\":\"statute\",\"source\":\"RVO WBSO starter criteria\"},{\"signal\":\"WBSO plus loan on same salaries unverified\",\"kind\":\"instrument\",\"source\":\"RVO cumulation rules\"},{\"signal\":\"EIC amounts and 2027 deadlines unverified\",\"kind\":\"instrument\",\"source\":\"EIC Work Programme 2027\"},{\"signal\":\"Horizon three-country consortium rule unverified\",\"kind\":\"statute\",\"source\":\"Horizon Europe General Annexes\"},{\"signal\":\"Noord-Holland MIT 2027 round unverified\",\"kind\":\"instrument\",\"source\":\"Noord-Holland MIT regulation 2027\"},{\"signal\":\"NRO calls not checked\",\"kind\":\"instrument\",\"source\":\"NRO calls page\"},{\"signal\":\"Amsterdam city support not researched\",\"kind\":\"other\",\"source\":\"\"},{\"signal\":\"WBSO rates fetched live and summarised, not quoted\",\"kind\":\"statute\",\"source\":\"RVO WBSO page\"}],\"holistic_grade\":4,\"strongest_move\":\"Turn 8 finds the Radboud DART tutor: a cited precedent, possible partner and live competitor at once, reshaping the grant question.\",\"weakest_move\":\"Export and market entry dropped; DSA and children's GDPR data never named, so the regulatory convergence stays thin.\",\"overall\":\"Good qualifying, step-by-step research, clear order of moves and an actionable brief with dated, cited contacts. Marked down for no export route, thin regulatory flag, precedents without amounts and turns near the word ceiling.\",\"turns\":[{\"turn\":1,\"verdict\":\"strong\",\"note\":\"Short read, three decisive questions with reasons, a safe-whatever-you-answer warning, Regina in one line.\",\"fell_short\":[]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"WBSO deadline cited and put first; good use of the founder's facts. But names five instruments at once, near a catalogue.\",\"fell_short\":[\"near-catalogue of instruments at turn 2\",\"no new-markets follow-up\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Uses the pilot to revise EIC readiness; admits no edtech precedent. The loan sum leans on an unverified 45% ceiling.\",\"fell_short\":[\"unverified 45% ceiling drives the sum\",\"precedent from register records only\"]},{\"turn\":4,\"verdict\":\"strong\",\"note\":\"Explains WBSO plainly, cited; process map drawn; clear what-not-to-do; one practical question.\",\"fell_short\":[]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Lays out four doors with status and asks which way the founder leans; ROM InWest grounded.\",\"fell_short\":[\"repeats routes board in prose\"]},{\"turn\":6,\"verdict\":\"ok\",\"note\":\"Three ways ranked by effort with costs and timing; flags the cumulation question honestly.\",\"fell_short\":[\"no landscape hierarchy drawn\",\"near 300 words\"]},{\"turn\":7,\"verdict\":\"strong\",\"note\":\"Answers the grant wish honestly, keeps the loan as core, finds the cited MIT grant, asks the deciding partner question.\",\"fell_short\":[]},{\"turn\":8,\"verdict\":\"strong\",\"note\":\"Finds the Radboud lab: precedent, named coordinator with verify flag, competitor risk, and what not to do yet.\",\"fell_short\":[\"no amount or date on DART precedent\"]},{\"turn\":9,\"verdict\":\"strong\",\"note\":\"Re-sequences for six weeks: ROM now or never, loan timing, VC sees loan terms; says plainly WBSO is unchanged.\",\"fell_short\":[\"EIC timing not revisited\"]},{\"turn\":10,\"verdict\":\"ok\",\"note\":\"Hands AI Act and child recordings to Regina and links them to fundability and the data room.\",\"fell_short\":[\"GDPR children's data not named\",\"DSA minors not named\"]},{\"turn\":11,\"verdict\":\"ok\",\"note\":\"Uses paying parents as market evidence and fences WBSO hours; passes ages to Regina.\",\"fell_short\":[\"re-asks the ROM decision a third time\"]},{\"turn\":12,\"verdict\":\"strong\",\"note\":\"Brief with an actionable page one: dated moves, cited named contacts, what to expect, decisions; detail after.\",\"fell_short\":[\"loan steps lack what each needs to pass\",\"no export route\",\"precedents lack amounts and dates\"]}]}"
+}
