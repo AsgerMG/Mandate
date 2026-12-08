@@ -183,20 +183,27 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
         </div>
       </header>
 
-      {streams.length > 0 && (data.setup?.proposal?.questions.length ?? 0) > 0 && (
-        <div className="bench-mandate__asks">
-          <p className="bench-eyebrow">{BRAIN_LABEL[lead]} needs from you before work starts</p>
-          <ol>{data.setup!.proposal!.questions.map((q, i) => <li key={i}>{q}</li>)}</ol>
-          <button className="bench-btn bench-btn--small" onClick={() => onOpenConversation(data.setup!.conversation)}>Answer in the setup conversation</button>
-        </div>
-      )}
-
       {data.synthesis && (data.synthesis.state === "queued" || data.synthesis.state === "running") && (
         <p className="bench-note">{data.synthesis.state === "running" ? "Wincent is turning the workstreams' groundwork into this week's list…" : "When the groundwork is done, Wincent turns it into one list for this week."}</p>
       )}
       {data.this_week.length > 0
         ? <ReadyForYou title="This week" mandateId={m.id} actions={data.this_week} onChanged={load} onOpenConversation={onOpenConversation} />
         : <ReadyForYou mandateId={m.id} actions={data.actions} streamTitle={streamTitle} onChanged={load} onOpenConversation={onOpenConversation} />}
+      {streams.length > 0 && (data.setup?.proposal?.questions.length ?? 0) > 0 && (data.this_week.length > 0 ? (
+        // once this week's list exists, the founder brief carries these: kept, folded
+        <details className="bench-mandate__fold">
+          <summary>The setup&apos;s open questions · {data.setup!.proposal!.questions.length} <span className="bench-muted">now asked in the founder brief</span></summary>
+          <ol className="bench-setup__qs">{data.setup!.proposal!.questions.map((q, i) => <li key={i}>{q}</li>)}</ol>
+          <button className="bench-link" onClick={() => onOpenConversation(data.setup!.conversation)}>Answer in the setup conversation</button>
+        </details>
+      ) : (
+        <div className="bench-mandate__asks">
+          <p className="bench-eyebrow">{BRAIN_LABEL[lead]} needs from you before work starts</p>
+          <ol>{data.setup!.proposal!.questions.map((q, i) => <li key={i}>{q}</li>)}</ol>
+          <button className="bench-btn bench-btn--small" onClick={() => onOpenConversation(data.setup!.conversation)}>Answer in the setup conversation</button>
+        </div>
+      ))}
+
       {noGroundwork.length > 0 && (
         <div className="bench-mandate__asks">
           <p className="bench-eyebrow">Groundwork not started</p>
