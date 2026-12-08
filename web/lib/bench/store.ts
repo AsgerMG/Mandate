@@ -227,14 +227,36 @@ export const exists = existsSync;
 /** The knowledge map held up against the graph-core tables (mandate/eval/knowledge_coverage.py,
  *  read-only): the bench's Knowledge page. */
 /** The one list of open loops (mandate/plans/open_loops.yaml), checked, as JSON. */
-export function openLoopsPy(): { ok: true; out: string } | { ok: false; error: string } {
+// Both checks below run Python and block the server while they do; the page polls "Needs you" while a turn runs,
+// so they are cached (8 Dec: every bench request took 8-15 s while the groundwork queue ran).
+type PyOut = { ok: true; out: string } | { ok: false; error: string };
+const PYC = globalThis as unknown as { __benchPyCache?: Map<string, { at: number; key: string; v: PyOut }> };
+const pyCache = (PYC.__benchPyCache ??= new Map());
+function cached(name: string, key: string, ttlMs: number, run: () => PyOut): PyOut {
+  const hit = pyCache.get(name);
+  if (hit && hit.key === key && Date.now() - hit.at < ttlMs) return hit.v;
+  const v = run();
+  if (v.ok) pyCache.set(name, { at: Date.now(), key, v });
+  return v;
+}
+const pyKey = (rel: string) => { try { return String(statSync(path.join(codeRoot(), rel)).mtimeMs); } catch { return "none"; } };
+
+export function openLoopsPy(): PyOut {
+  // the ledger changes only when its file does
+  return cached("open_loops", pyKey("mandate/plans/open_loops.yaml"), 3600_000, openLoopsRun);
+}
+function openLoopsRun(): PyOut {
   const r = spawnSync(process.env.MANDATE_PYTHON ?? "python3", ["-m", "mandate.eval.open_loops", "--json"],
     { cwd: codeRoot(), env: { ...process.env, PYTHONPATH: codeRoot() }, encoding: "utf8", timeout: 30_000, maxBuffer: 5_000_000 });
   if (r.status === 0) return { ok: true, out: r.stdout };
   return { ok: false, error: (r.stderr || r.error?.message || `exit ${r.status}`).trim().split("\n").slice(-2).join(" ") };
 }
 
-export function knowledgeCoveragePy(): { ok: true; out: string } | { ok: false; error: string } {
+export function knowledgeCoveragePy(): PyOut {
+  // the coverage reads the production database: ten minutes is fresh enough for a count on a page
+  return cached("knowledge_coverage", pyKey("mandate/brains/wincent/knowledge_map.yaml"), 600_000, knowledgeCoverageRun);
+}
+function knowledgeCoverageRun(): PyOut {
   const r = spawnSync(process.env.MANDATE_PYTHON ?? "python3", ["-m", "mandate.eval.knowledge_coverage", "--json"],
     { cwd: codeRoot(), env: { ...process.env, PYTHONPATH: codeRoot() }, encoding: "utf8", timeout: 60_000, maxBuffer: 20_000_000 });
   if (r.status === 0) return { ok: true, out: r.stdout };

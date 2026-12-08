@@ -100,9 +100,10 @@ export function BenchApp() {
   // a turn left running elsewhere: keep its "working" mark current
   useEffect(() => {
     if (!recent.some((c) => c.running)) return;
-    const t = setInterval(refresh, 8000);
+    // the lists only: "Needs you" and the open page refresh on their own events, not on this tick
+    const t = setInterval(loadLists, 15000);
     return () => clearInterval(t);
-  }, [recent, refresh]);
+  }, [recent, loadLists]);
 
   const setBrain = (b: Brain) => {
     localStorage.setItem("bench.brain", b);
