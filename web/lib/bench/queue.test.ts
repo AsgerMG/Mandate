@@ -6,10 +6,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("./turns", () => ({ isRunning: () => false, startTurn: vi.fn(), TurnBusy: class extends Error {} }));
 vi.mock("./store", async () => {
   const fs = await import("node:fs");
-  return { dataRoot: () => process.env.MANDATE_BENCH_DATA!, nowIso: () => new Date().toISOString(), getConversation: () => ({ id: "c" }),
+  return { dataRoot: () => process.env.MANDATE_BENCH_DATA!, nowIso: () => new Date().toISOString(), getConversation: () => ({ id: "c" }), updateConversation: () => null,
     atomicWrite: (f: string, c: string) => fs.writeFileSync(f, c) };
 });
-import { pump, readQueue } from "./queue";
+import { isLimit, pump, readQueue, retryDelay } from "./queue";
 import { startTurn } from "./turns";
 
 beforeEach(() => { process.env.MANDATE_BENCH_DATA = mkdtempSync(path.join(os.tmpdir(), "queue-")); vi.mocked(startTurn).mockClear(); });
@@ -26,5 +26,11 @@ describe("queue", () => {
     pump();
     expect(startTurn).toHaveBeenCalledTimes(1);
     expect(readQueue()[0].pid).toBe(process.pid);
+  });
+  it("reads the reset time of a usage-limit error", () => {
+    const now = new Date(2026, 11, 7, 16, 0);
+    expect(isLimit("You've hit your 5-hour limit · resets 7:40pm (Europe/Paris)")).toBe(true);
+    expect(retryDelay("You've hit your 5-hour limit · resets 7:40pm", now)).toBe((3 * 60 + 42) * 60_000);
+    expect(retryDelay("You've hit your limit", now)).toBe(30 * 60_000);
   });
 });

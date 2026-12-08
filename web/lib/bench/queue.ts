@@ -4,12 +4,14 @@
 // mandate read). Server only.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { atomicWrite, dataRoot, getConversation, nowIso } from "./store";
+import { atomicWrite, dataRoot, getConversation, nowIso, updateConversation } from "./store";
 import { isRunning, startTurn, TurnBusy } from "./turns";
 
 export type QueueItem = { conversation: string; message: string; added_at: string; started_at?: string; done_at?: string; error?: string;
   /** the process running it: only that process can tell whether its turn is still alive */
-  pid?: number };
+  pid?: number;
+  /** stopped by the plan's usage limit: run again after this time */
+  retry_after?: string; tries?: number };
 
 const alive = (pid?: number) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch { return false; } };
 
@@ -40,7 +42,13 @@ export function pump(): void {
     // started, its process gone, never finished: the server restarted mid-turn; run it again
     active.started_at = undefined; active.pid = undefined;
   }
-  const next = q.find((x) => !x.started_at && !x.done_at && getConversation(x.conversation));
+  const now = Date.now();
+  const next = q.find((x) => !x.started_at && !x.done_at && (!x.retry_after || Date.parse(x.retry_after) <= now) && getConversation(x.conversation));
+  if (!next) {
+    // only items waiting for the usage limit to reset: look again when the first one is due
+    const wait = q.filter((x) => !x.done_at && x.retry_after).map((x) => Date.parse(x.retry_after!)).sort((a, b) => a - b)[0];
+    if (wait) later(wait - now);
+  }
   if (!next) { write(q); return; }
   next.started_at = nowIso();
   next.pid = process.pid;
@@ -50,6 +58,12 @@ export function pump(): void {
       onDone: (error) => {
         const now = readQueue();
         const it = now.find((x) => x.conversation === next.conversation && !x.done_at);
+        if (it && error && isLimit(error) && (it.tries ?? 0) < 6) {
+          // the plan's usage limit (7 Dec: three groundwork runs failed on it and were never retried): wait, retry
+          it.started_at = undefined; it.pid = undefined; it.tries = (it.tries ?? 0) + 1;
+          it.retry_after = new Date(Date.now() + retryDelay(error)).toISOString();
+          write(now); dropFailed(it.conversation, it.message); pump(); return;
+        }
         if (it) { it.done_at = nowIso(); if (error) it.error = error; write(now); }
         pump();
       },
@@ -61,6 +75,43 @@ export function pump(): void {
   }
 }
 
+export const isLimit = (e: string) => /hit your .{0,20}limit|usage limit|rate.?limit|limit .{0,10}resets/i.test(e);
+
+/** How long to wait: until the stated reset ("resets 7:40pm"), else 30 minutes; never less than 5 minutes. */
+export function retryDelay(error: string, now = new Date()): number {
+  const m = error.match(/resets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+  if (m) {
+    let h = Number(m[1]) % 12; if ((m[3] ?? "").toLowerCase() === "pm") h += 12; if (!m[3] && Number(m[1]) === 12) h = 12;
+    const at = new Date(now); at.setHours(h, Number(m[2] ?? 0), 0, 0);
+    if (at.getTime() <= now.getTime()) at.setDate(at.getDate() + 1);
+    return Math.max(5 * 60_000, at.getTime() - now.getTime() + 2 * 60_000);
+  }
+  return 30 * 60_000;
+}
+
+/** Take the failed exchange off the conversation before it runs again (same message, an agent reply that failed). */
+function dropFailed(conversation: string, message: string): void {
+  updateConversation(conversation, (c) => {
+    const [q, a] = c.messages.slice(-2);
+    if (q?.role === "client" && q.text === message && a?.role === "agent" && (a.error || a.interrupted)) c.messages.splice(-2, 2);
+  });
+}
+
+const G = globalThis as unknown as { __benchQueueTimer?: ReturnType<typeof setTimeout> };
+function later(ms: number): void {
+  if (G.__benchQueueTimer) clearTimeout(G.__benchQueueTimer);
+  G.__benchQueueTimer = setTimeout(() => { G.__benchQueueTimer = undefined; pump(); }, Math.max(1000, Math.min(ms, 6 * 3600_000)));
+}
+
+/** Put failed items back in the queue (a usage-limit failure from before retries existed). */
+export function requeueFailed(match: (it: QueueItem) => boolean): number {
+  const q = readQueue();
+  let n = 0;
+  for (const it of q) if (it.done_at && it.error && match(it)) { it.done_at = undefined; it.error = undefined; it.started_at = undefined; it.pid = undefined; n++; dropFailed(it.conversation, it.message); }
+  write(q);
+  return n;
+}
+
 /** Where a conversation stands in the queue: queued (with its place), running, done, or not queued. */
 export function queueState(conversation: string): { state: "queued" | "running" | "done" | "none"; place?: number; error?: string } {
   const q = readQueue();
@@ -68,5 +119,6 @@ export function queueState(conversation: string): { state: "queued" | "running" 
   if (!it) return { state: "none" };
   if (it.done_at) return { state: "done", ...(it.error ? { error: it.error } : {}) };
   if (it.started_at) return { state: "running" };
+  if (it.retry_after) return { state: "queued", place: 0, error: `waiting for the plan's usage limit to reset (${it.retry_after.slice(11, 16)} UTC)` };
   return { state: "queued", place: q.filter((x) => !x.started_at && !x.done_at).findIndex((x) => x === it) + 1 };
 }

@@ -6,7 +6,8 @@ import { fail, guard, json, readJson } from "@/lib/bench/guard";
 import { isId, type BenchConversation } from "@/lib/bench/model";
 import { getMandate, newId, nowIso, saveConversation, saveMandate } from "@/lib/bench/store";
 import { groundworkPrompt } from "@/lib/bench/actions";
-import { enqueue, queueState } from "@/lib/bench/queue";
+import { enqueue, isLimit, pump, queueState, requeueFailed } from "@/lib/bench/queue";
+import { listConversations } from "@/lib/bench/store";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,13 @@ export async function POST(req: Request): Promise<Response> {
   if (!body || !isId(body.id)) return fail("bad id");
   const m = getMandate(body.id);
   if (!m) return fail("no such mandate", 404);
+  // put this mandate's runs that the plan's usage limit stopped back in the queue (run here, in the server)
+  if (body.retryFailed === true) {
+    const mine = new Set(listConversations({ mandate_id: m.id }).map((c) => c.id));
+    const n = requeueFailed((it) => mine.has(it.conversation) && isLimit(it.error ?? ""));
+    pump();
+    return json({ requeued: n });
+  }
   const only = typeof body.workstream === "string" ? body.workstream : null;
   const streams = (m.workstreams ?? []).filter((w) => w.status === "active" && (only ? w.id === only : !w.groundwork || queueState(w.groundwork).state === "none"));
   if (!streams.length) return json({ queued: [] });
