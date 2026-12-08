@@ -140,6 +140,8 @@ type MandateData = {
   mandate: BenchMandate; rollup: Rollup; streams: Record<string, Rollup>; conversations: ConversationSummary[];
   setup: { conversation: string; running: boolean; proposal: SetupProposal | null; error: string | null; summary: string } | null;
   actions: ActionView[];
+  this_week: ActionView[];
+  synthesis: { conversation: string; state: "queued" | "running" | "done" | "none"; place?: number; error?: string } | null;
   groundwork: Record<string, { conversation: string; state: "queued" | "running" | "done" | "none"; place?: number; error?: string }>;
 };
 
@@ -155,7 +157,7 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
   useEffect(() => { load(); }, [load, refreshKey]);
   // while the setup is being drafted, look again every few seconds
   const drafting = !!data?.setup?.running;
-  const working = Object.values(data?.groundwork ?? {}).some((g) => g.state === "queued" || g.state === "running");
+  const working = [...Object.values(data?.groundwork ?? {}), ...(data?.synthesis ? [data.synthesis] : [])].some((g) => g.state === "queued" || g.state === "running");
   useEffect(() => { if (!drafting && !working) return; const t = setInterval(load, drafting ? 4000 : 15000); return () => clearInterval(t); }, [drafting, working, load]);
   if (err) return <section className="bench-page"><div className="bench-alert"><p>{err}</p></div></section>;
   if (!data) return <section className="bench-page"><div className="bench-skel h-24" /><div className="bench-skel mt-6 h-64" /></section>;
@@ -164,7 +166,7 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
   const current = ws ? streams.find((w) => w.id === ws) : undefined;
   if (ws && current) return <WorkstreamPage m={m} w={current} data={data} onBack={() => onOpenWorkstream(null)} onOpenConversation={onOpenConversation} onNew={(b) => onNewConversation(b, current.id)} onChanged={load} />;
 
-  const general = conversations.filter((c) => !c.workstream_id || !streams.some((w) => w.id === c.workstream_id));
+  const general = conversations.filter((c) => c.id !== m.synthesis && (!c.workstream_id || !streams.some((w) => w.id === c.workstream_id)));
   const lead = m.brains[0] ?? "wincent";
   const streamTitle = (sid: string | null) => streams.find((w) => w.id === sid)?.title ?? "General";
   const noGroundwork = streams.filter((w) => w.status === "active" && !data.groundwork[w.id]);
@@ -189,7 +191,12 @@ export function MandateOverview({ id, ws, onOpenConversation, onOpenWorkstream, 
         </div>
       )}
 
-      <ReadyForYou mandateId={m.id} actions={data.actions} streamTitle={streamTitle} onChanged={load} onOpenConversation={onOpenConversation} />
+      {data.synthesis && (data.synthesis.state === "queued" || data.synthesis.state === "running") && (
+        <p className="bench-note">{data.synthesis.state === "running" ? "Wincent is turning the workstreams' groundwork into this week's list…" : "When the groundwork is done, Wincent turns it into one list for this week."}</p>
+      )}
+      {data.this_week.length > 0
+        ? <ReadyForYou title="This week" mandateId={m.id} actions={data.this_week} onChanged={load} onOpenConversation={onOpenConversation} />
+        : <ReadyForYou mandateId={m.id} actions={data.actions} streamTitle={streamTitle} onChanged={load} onOpenConversation={onOpenConversation} />}
       {noGroundwork.length > 0 && (
         <div className="bench-mandate__asks">
           <p className="bench-eyebrow">Groundwork not started</p>

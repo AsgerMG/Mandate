@@ -12,8 +12,12 @@ const isMailbox = (s?: string) => !!s && /^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i
 export function ReadyForYou({ mandateId, actions, streamTitle, onChanged, onOpenConversation, title = "Ready for you" }: {
   mandateId: string; actions: ActionView[]; streamTitle?: (id: string | null) => string; onChanged: () => void; onOpenConversation: (id: string) => void; title?: string;
 }) {
-  const open = actions.filter((a) => !a.state || a.state.status === "ready");
-  const handled = actions.filter((a) => a.state && a.state.status !== "ready");
+  // a hand-off between the brains is the platform's to do, not the owner's (8 Dec)
+  const internal = (a: ActionView) => /^(mandate|internal)$/i.test(a.to.institution ?? "") || /^(regina|wincent)\b/i.test(a.to.name ?? "") || /^internal$/i.test(a.to.channel ?? "");
+  const mine = actions.filter((a) => !internal(a));
+  const theirs = actions.filter(internal);
+  const open = mine.filter((a) => !a.state || a.state.status === "ready");
+  const handled = mine.filter((a) => a.state && a.state.status !== "ready");
   if (!actions.length) return null;
   return (
     <div className="bench-ready">
@@ -22,6 +26,12 @@ export function ReadyForYou({ mandateId, actions, streamTitle, onChanged, onOpen
       <ul className="bench-ready__list">
         {open.map((a) => <ActionCard key={a.key} a={a} mandateId={mandateId} stream={streamTitle?.(a.workstream)} onChanged={onChanged} onOpenConversation={onOpenConversation} />)}
       </ul>
+      {theirs.length > 0 && (
+        <details className="bench-mandate__fold">
+          <summary>Handled by the platform · {theirs.length} hand-offs between Wincent and Regina</summary>
+          <ul className="bench-ready__list">{theirs.map((a) => <li key={a.key} className="bench-ready__item"><p className="bench-ready__title">{a.title}</p><p className="bench-ready__why">{a.why}</p></li>)}</ul>
+        </details>
+      )}
       {handled.length > 0 && (
         <details className="bench-mandate__fold">
           <summary>Handled · {handled.filter((a) => a.state?.status === "sent").length} sent · {handled.filter((a) => a.state?.status === "later").length} later · {handled.filter((a) => a.state?.status === "dropped").length} dropped</summary>

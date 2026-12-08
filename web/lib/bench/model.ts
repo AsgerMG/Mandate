@@ -44,6 +44,8 @@ export type BenchMandate = {
   workstreams?: Workstream[];
   /** the owner's handling of each drafted action (lib/bench/actions.ts), by action key */
   actions_state?: Record<string, ActionState>;
+  /** the latest "This week" conversation: all workstreams' groundwork as one list for the owner */
+  synthesis?: string;
   created_at: string;
   updated_at: string;
 };

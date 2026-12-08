@@ -6,12 +6,15 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { atomicWrite, dataRoot, getConversation, nowIso, updateConversation } from "./store";
 import { isRunning, startTurn, TurnBusy } from "./turns";
+import { synthesisPrompt } from "./synthesis";
 
 export type QueueItem = { conversation: string; message: string; added_at: string; started_at?: string; done_at?: string; error?: string;
   /** the process running it: only that process can tell whether its turn is still alive */
   pid?: number;
   /** stopped by the plan's usage limit: run again after this time */
-  retry_after?: string; tries?: number };
+  retry_after?: string; tries?: number;
+  /** build the message when the item starts (it reads work finished after it was queued) */
+  build?: { kind: "synthesis"; mandate: string } };
 
 const alive = (pid?: number) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch { return false; } };
 
@@ -22,10 +25,10 @@ export function readQueue(): QueueItem[] {
 }
 const write = (q: QueueItem[]) => atomicWrite(file(), JSON.stringify(q, null, 2));
 
-export function enqueue(conversation: string, message: string): void {
+export function enqueue(conversation: string, message: string, build?: QueueItem["build"]): void {
   const q = readQueue();
   if (q.some((x) => x.conversation === conversation && !x.done_at)) return;
-  q.push({ conversation, message, added_at: nowIso() });
+  q.push({ conversation, message, added_at: nowIso(), ...(build ? { build } : {}) });
   write(q);
   pump();
 }
@@ -52,6 +55,7 @@ export function pump(): void {
   if (!next) { write(q); return; }
   next.started_at = nowIso();
   next.pid = process.pid;
+  if (next.build?.kind === "synthesis") next.message = synthesisPrompt(next.build.mandate);
   write(q);
   try {
     startTurn(next.conversation, next.message, {

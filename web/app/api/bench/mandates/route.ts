@@ -61,7 +61,12 @@ export async function GET(req: Request): Promise<Response> {
     const byStream = Object.fromEntries((m.workstreams ?? []).map((w) => [w.id, rollup(work.filter((c) => c.workstream_id === w.id))]));
     pump(); // a restarted server resumes the groundwork queue
     const groundwork = Object.fromEntries((m.workstreams ?? []).filter((w) => w.groundwork).map((w) => [w.id, { conversation: w.groundwork!, ...queueState(w.groundwork!) }]));
-    return json({ mandate: m, rollup: rollup(work), streams: byStream, setup: setupOf(id, convs), actions: actionsOf(m, work), groundwork,
+    const all = actionsOf(m, work);
+    // the mandate's list is the "This week" synthesis when there is one; each workstream keeps its own on its page
+    const thisWeek = m.synthesis ? all.filter((a) => a.conversation === m.synthesis) : [];
+    const synthesis = m.synthesis ? { conversation: m.synthesis, ...queueState(m.synthesis) } : null;
+    return json({ mandate: m, rollup: rollup(work.filter((c) => c.id !== m.synthesis)), streams: byStream, setup: setupOf(id, convs),
+      actions: all.filter((a) => a.conversation !== m.synthesis), this_week: thisWeek, synthesis, groundwork,
       conversations: work.map((c) => summarise(c, isRunning(c.id))) });
   }
   const all = listConversations();
@@ -70,7 +75,7 @@ export async function GET(req: Request): Promise<Response> {
       const convs = all.filter((c) => c.mandate_id === m.id);
       const r = rollup(convs);
       return {
-        mandate: m, conversations: convs.length, ready: openActions(actionsOf(m, convs)),
+        mandate: m, conversations: convs.length, ready: openActions(actionsOf(m, convs).filter((a) => !m.synthesis || a.conversation === m.synthesis)),
         decisions: r.decisions.slice(-3).map((d) => d.text), steps: r.steps.slice(-3).map((d) => d.text),
         counts: { decisions: r.decisions.length, steps: r.steps.length, flags: r.flags.length, watches: r.watches.length },
         last_activity: r.last_activity && r.last_activity > m.updated_at ? r.last_activity : m.updated_at,
