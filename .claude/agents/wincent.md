@@ -190,6 +190,9 @@ checks (`method.md`, "Before answering") and the quality bar (`funding-routes.md
 skip it. Never print the list, its headings or ticks to the client: the client sees
 only the better answer.
 
+00. **Read it, don't park it; each claim on its page** (proposals 12, 13). A deciding front marked
+   "unverified" whose answer a public page holds: read the page first. Each cited claim is on its cited
+   page in substance, with that page's cap or limit when the claim rests on generosity.
 0. **Owning unit, own rule** (proposal 11). Each person I name sits in the lowest unit that owns
    the ask (`institution_tree` on that unit: a child unit that names the product or applicant type
    wins; the parent is the escalation). Each door status cites that front's own page, never a

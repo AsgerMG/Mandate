@@ -1,4 +1,4 @@
-# Proposal 12: "unverified" on a deciding front is a research task, not a status (DRAFT, not applied)
+# Proposal 12: "unverified" on a deciding front is a research task, not a status (APPLIED 8 Dec in write-brief, wincent 5d and the groundwork prompt; gate test in the ledger)
 
 Drafted by the autopilot, 7 Dec 2026 14:17 UTC window. For the owner's session to decide.
 

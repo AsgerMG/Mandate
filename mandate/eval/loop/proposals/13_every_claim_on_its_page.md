@@ -1,4 +1,4 @@
-# Proposal 13: a cited claim must be on its cited page, claim by claim (DRAFT, not applied)
+# Proposal 13: a cited claim must be on its cited page, claim by claim (APPLIED 8 Dec in write-brief, wincent 5d and the groundwork prompt; gate test in the ledger)
 
 Drafted by the autopilot, 8 Dec 2026 08:31 UTC window. For the owner's session to decide.
 

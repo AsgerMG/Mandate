@@ -44,6 +44,16 @@ for a reader who was not in it (the founder's board, an investor, a co-founder).
      names or handles this product or this applicant type, that unit and its head are the contact and
      the one above is the escalation. Test: no route row names a division, executive committee or
      board when a child unit on the same cited chart owns the ask.
+   - **"Unverified" on a deciding front is a task, not a status** (proposal 12, critic passes 7-8 Dec, 3
+     cases). A door that would change the answer is parked only with a cited reason (the rule on its own
+     page, or a client fact). When the deciding fact is on a public page you can reach (an intermediary list,
+     a product sheet, a Land's guarantee bank, a cumulation rule), read it before sending. "Unverified" stays
+     only for what no public page holds (a bank's appetite, a decision time), and then names who answers it.
+   - **Every claim on its own page** (proposal 13, 3 cases). A citation vouches for the exact claim it is
+     attached to, not the topic: each feature written with a page's mark is on that page in substance ("may
+     ask for remission" is not "forgivable"); a feature from another page carries that page's mark; one from
+     memory is labelled judgement. When the claim rests on the product's generosity, the page's binding limit
+     (cap, ceiling, total-loss limit, intensity) goes in with it.
    - **No proxy rule.** A rule that opens or shuts a front is cited from that front's own page (that
      Land, that country, that body). A sibling's rule ("Bavaria's guarantee bank", "probably like
      Italy") may appear only in Detail as "likely, from <sibling>", never in The answer. Test: every
