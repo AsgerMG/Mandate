@@ -74,6 +74,12 @@ loops:
     brain: wincent
     state: parked
     trigger: "After tonight's uk_scaleup arc11 shows the gate works: add it to the bench turn with a visible 'checking before sending' step, not a fake user message (UI design first)."
+  - id: live_mandates
+    title: "Live client mandates on the bench (owner 7 Dec: Cenotian, Bending Words): setup from proposal and contract, workstreams, unattended groundwork by Wincent and Regina, one 'This week' list the owner operationalises"
+    brain: wincent
+    state: in_progress
+    done_when: "Both mandates set up from their signed proposal and contract (not the provisional briefs), their This-week lists reviewed by me before the owner sees them, and the owner works from the page without asking me where things are."
+    next: "8 Dec: Bending Words groundwork (5 workstreams) and This week (8 actions) ready and checked; Cenotian setup from a provisional brief applied, groundwork running. Waiting on the owner: the founder brief sent (Bending Words), the real proposals and contracts for both."
   - id: gate_owning_unit
     title: "check_brief gate tests for proposals 11-13 (owning unit; same-institution citation; a deciding 'unverified' whose answer a public page holds; each cited claim on its page with its cap): owning unit (no route row stops at a division or board when a child unit on the cited chart owns the ask) and same-institution citation for each door status"
     brain: wincent
