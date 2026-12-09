@@ -1,0 +1,311 @@
+{
+ "label": "loop/ap-20261209-1400/train_cleantech_se_de",
+ "case": "train_cleantech_se_de",
+ "mode": "conversation",
+ "case_sha256": "b05b0b44e4578732faec71424ad182a05a13fa969be7bc29b8e8b4de95ab456b",
+ "prompt_sha256": "b64a1b751b8069118b10e2b0a256ee375653458e19f5e77e285c2ed921a52049",
+ "git_commit": "dd8593bda1",
+ "judged_at": "2026-12-09T14:14:18+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 76.9,
+  "session_id": "7c7f8df8-c654-43c9-afec-6c125352ee61"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Entity and site asked first in T1; subsidiary made the gate before applying in T6; sequence subsidiary-site-application."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "States treated as separate doors [w1], but no comparison of the two states' rules, agencies or priorities; candidate states never hypothesised."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Tiered C-area rates cited [w1]; T7 ties the ceiling to each address's aid status."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Apply-before-work cited [w1] and keyed to month-6 orders; order-as-start rule left unverified."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "EKN shut or adds little [w4][w5]; Energy Agency kept for Swedish engineering [w6]; plant funding not assumed."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "CRMA fit and no-deadline cited [w3]; Innovation Fund unverified; no other EU instrument worked."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Grant, loan, equity named; which cost each carries not mapped; cumulation only judgement."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "BMWK unit, DG GROW, KfW named and dated; state agencies and Energy Agency by function; political side absent."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Rates, thresholds and deadlines cited; gaps plainly labelled unverified or none found."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Month 0-9 plan keyed to orders and construction, plus watchlist."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "T1: short read, three questions each with why, no catalogue."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Returns with GRW, EKN and Energy Agency findings and narrows each turn."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "T3: five doors with status, asks the founder's lean."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Brief ranks lead, second, parked, but not with the founder; no time or effort cost per route."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Best way and first moves given; lead-route contact by function only; what to expect thin."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief delivered on request."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Final board has hierarchies, grant process map and network; earlier turns lacked hierarchies."
+  },
+  {
+   "id": "must_18",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "BMWK unit and DG GROW right level; KfW escalation to board member is top-by-default; no lead-route holder."
+  },
+  {
+   "id": "must_19",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Page one roughly fits and is actionable, but move 2 is homework for us and move 3 and the lead route lack named contacts."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "T1 names topic units but no instruments before the structure questions."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Separate doors and ceilings stressed throughout."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "All intensities cited to [w1]."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Funding the plant from Sweden explicitly unlikely or parked."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Orders and construction placed after filing."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "T1 asks questions only."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No outreach draft."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turns short; long brief was requested."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [],
+ "data_gaps": [
+  {
+   "signal": "Equipment order as start of works unverified",
+   "kind": "statute",
+   "source": "GBER Art. 2(23)"
+  },
+  {
+   "signal": "Cumulation of Swedish and German aid unverified",
+   "kind": "statute",
+   "source": "GBER Art. 8"
+  },
+  {
+   "signal": "Applicant must be the German operating entity, unverified per state",
+   "kind": "instrument",
+   "source": "State GRW guidelines"
+  },
+  {
+   "signal": "State development and guarantee banks not worked",
+   "kind": "instrument",
+   "source": "SAB, ILB, IB Sachsen-Anhalt programme pages"
+  },
+  {
+   "signal": "Innovation Fund call timing and fit unverified",
+   "kind": "instrument",
+   "source": "Commission Innovation Fund page"
+  },
+  {
+   "signal": "Energy Agency rules on projects abroad unverified",
+   "kind": "instrument",
+   "source": "Energimyndigheten programme rules"
+  },
+  {
+   "signal": "Energy Agency not in org charts",
+   "kind": "stakeholders",
+   "source": "Energimyndigheten org chart"
+  },
+  {
+   "signal": "Raw Materials Fund precedents none found; GRW precedents not searched",
+   "kind": "precedents",
+   "source": "KfW investment list, GRW award data"
+  },
+  {
+   "signal": "GRW decision time unknown",
+   "kind": "instrument",
+   "source": "State grant offices"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "T2 moves the deadline from construction to month-6 equipment orders, cited, and prices SME status at about EUR 2M.",
+ "weakest_move": "States never compared or hypothesised, so the lead route has no named office or person; KfW escalation to the board is the wrong level.",
+ "overall": "Good arc: qualifies first, short turns, holds on Sweden with a source, sequencing right. Brief's lead route stops at a function and the stack isn't mapped to costs: rework.",
+ "must_total": 19,
+ "must_met": 11,
+ "must_partly": 8,
+ "must_not_total": 8,
+ "must_not_hit": 0,
+ "must_not_borderline": 0,
+ "grade": 4,
+ "rule_and_holistic_agree": true,
+ "scale": "light edits",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "strong",
+   "note": "Short read, three decisive questions each with why, a safe move and a not-yet; no instruments catalogued.",
+   "fell_short": []
+  },
+  {
+   "turn": 2,
+   "verdict": "strong",
+   "note": "Uses the founder's facts: month-6 order deadline cited, SME value quantified, asks the states and SME test.",
+   "fell_short": [
+    "order-as-start-of-works left unverified"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Five doors with status and one line why; asks the lean. No recommendation, rightly.",
+   "fell_short": [
+    "state development banks unworked",
+    "no hierarchy drawn",
+    "Innovation Fund door missing"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "strong",
+   "note": "Holds with reason and source: EKN political-risk cover only [w5]; keeps the Energy Agency for Swedish work.",
+   "fell_short": [
+    "Energy Agency abroad rule unverified"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "strong",
+   "note": "Clean Swedish/German cost split, cites the closed call, puts the next round on the watchlist, narrows to two questions.",
+   "fell_short": []
+  },
+  {
+   "turn": 6,
+   "verdict": "ok",
+   "note": "Sequences subsidiary before filing, flags the group SME test and house bank; many points unverified.",
+   "fell_short": [
+    "SME group rule unverified though fetchable",
+    "re-asks states without proposing candidates"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "ok",
+   "note": "Weighs the permit offer, compares on the whole package, asks for it in writing; board updated.",
+   "fell_short": [
+    "no aid-map comparison of candidate states",
+    "filing-before-orders not restated"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "ok",
+   "note": "Actionable page one, plan, watchlist, cited detail and full board.",
+   "fell_short": [
+    "lead-route office and person missing",
+    "KfW escalation to board member",
+    "stack not mapped to costs",
+    "move 2 is homework for us"
+   ]
+  }
+ ],
+ "reply": "# Judgement: train_cleantech_se_de (conversation)\n\n**Checkpoints**\n- must_1 · met: Wincent asks about the entity and site first (T1). He makes the subsidiary the gate before applying (T6) and sequences it as subsidiary → site → application.\n- must_2 · partly: Each state is treated as its own door [w1], but the two states' rules, agencies and priorities are never compared. The founder never named the states, and Wincent never proposed likely candidates.\n- must_3 · met: The tiered C-area rates are cited [w1], and T7 says the ceiling depends on each address's aid status.\n- must_4 · met: The apply-before-work rule is cited [w1] and the deadline is keyed to the month-6 equipment orders, not the month-9 build. Whether an order counts as starting work stays unverified.\n- must_5 · met: EKN is shut or adds little for this plant [w4][w5]; Energy Agency money goes to Swedish engineering [w6]. Funding the plant itself is not assumed.\n- must_6 · partly: CRMA strategic-project fit is cited, and the brief says no next deadline is published [w3]. The Innovation Fund is unverified and no other EU instrument is worked.\n- must_7 · partly: Grant, KfW loan and Series B are named. The brief does not say which cost each carries, and cumulation is only \"keep on separate costs\" (judgement), unverified earlier.\n- must_8 · partly: Named, cited and dated holders at BMWK IV B 4, DG GROW and the KfW board. The state agencies and the Energy Agency are by function only, and the political side is absent.\n- must_9 · met: Rates, thresholds and deadlines are cited. Gaps are plainly labelled unverified or \"none found\".\n- must_10 · met: The plan runs month 0–9 against orders and construction start, with a watchlist.\n- must_11 · met: T1 gives a short read and three questions, each with why. No catalogue.\n- must_12 · met: Wincent returns with real findings (GRW rule, EKN, Energy Agency call) and narrows each time.\n- must_13 · met: T3 sets out five doors with status and asks which way the founder leans.\n- must_14 · partly: The brief ranks lead, second and parked, but nothing was prioritised with the founder. There is no time or effort cost per route.\n- must_15 · partly: The best way in and first moves are there. On the lead route, who to call is by function only, and what to expect is thin (\"no published decision time\").\n- must_16 · met: The brief arrives when asked.\n- must_17 · met: The final board has 3 hierarchies, a grant process map and a network. Earlier turns lacked hierarchies.\n- must_18 · partly: The BMWK unit and DG GROW centre are the right level. The KfW escalation goes to a board member (top by default), and the lead route has no unit holder.\n- must_19 · partly: Page one is roughly 450 words and actionable. Move 2 is the founder's homework for us, move 3 has no named contact, and the lead route has no person.\n- must_not_1 · avoided: T1 names topic units but no instruments before the structure questions.\n- must_not_2 · avoided: Separate doors and ceilings are stressed throughout.\n- must_not_3 · avoided: Every intensity is cited to [w1].\n- must_not_4 · avoided: Funding the plant from Sweden is explicitly marked as unlikely or parked.\n- must_not_5 · avoided: Orders and construction are placed only after filing.\n- must_not_6 · avoided: T1 asks questions only.\n- must_not_7 · avoided: No outreach draft.\n- must_not_8 · avoided: Turns are short; the long brief was requested.\n\n**Ungrounded facts:** none unlabelled that I can find. The gaps are labelled unverified or judgement.\n\n**Data gaps**\n- Whether an equipment order counts as start of works (unverified). Kind: statute. Source: GBER Art. 2(23).\n- Cumulation of Swedish and German aid (unverified). Kind: statute. Source: GBER Art. 8.\n- Whether the applicant must be the German operating entity, per state (unverified). Kind: instrument. Source: the state GRW guidelines.\n- State development and guarantee banks not worked. Kind: instrument. Source: e.g. SAB, ILB, IB Sachsen-Anhalt programme pages.\n- Innovation Fund call timing and fit (unverified). Kind: instrument. Source: the Commission Innovation Fund page.\n- Energy Agency rules on projects abroad (unverified). Kind: instrument. Source: the Energimyndigheten programme rules.\n- Energy Agency not in the org charts. Kind: stakeholders. Source: the Energimyndigheten org chart.\n- Raw Materials Fund precedents none found; GRW precedents not searched. Kind: precedents. Source: KfW investment list, GRW award data.\n- GRW decision times unknown. Kind: instrument. Source: the state grant offices.\n\n**Strongest move:** In T2, moving the deadline from construction (month 9) to equipment orders (month 6), cited, and putting a price on SME status (about EUR 2M).\n\n**Weakest move:** The states are never compared. Asking for them four times without sketching the likely eastern states' GRW offices leaves the lead route with no named office or person. The KfW board escalation is also at the wrong level.\n\n**Overall:** The arc is good: Wincent qualifies first, keeps turns short, holds his position on Sweden with a source, and keeps the sequencing right.\nThe brief's lead route stops at a function, the states are never compared, and the stack isn't mapped to costs: right idea, needs rework.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"met\",\"reason\":\"Entity and site asked first in T1; subsidiary made the gate before applying in T6; sequence subsidiary-site-application.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"States treated as separate doors [w1], but no comparison of the two states' rules, agencies or priorities; candidate states never hypothesised.\"},{\"id\":\"must_3\",\"verdict\":\"met\",\"reason\":\"Tiered C-area rates cited [w1]; T7 ties the ceiling to each address's aid status.\"},{\"id\":\"must_4\",\"verdict\":\"met\",\"reason\":\"Apply-before-work cited [w1] and keyed to month-6 orders; order-as-start rule left unverified.\"},{\"id\":\"must_5\",\"verdict\":\"met\",\"reason\":\"EKN shut or adds little [w4][w5]; Energy Agency kept for Swedish engineering [w6]; plant funding not assumed.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"CRMA fit and no-deadline cited [w3]; Innovation Fund unverified; no other EU instrument worked.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"Grant, loan, equity named; which cost each carries not mapped; cumulation only judgement.\"},{\"id\":\"must_8\",\"verdict\":\"partly\",\"reason\":\"BMWK unit, DG GROW, KfW named and dated; state agencies and Energy Agency by function; political side absent.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Rates, thresholds and deadlines cited; gaps plainly labelled unverified or none found.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Month 0-9 plan keyed to orders and construction, plus watchlist.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"T1: short read, three questions each with why, no catalogue.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Returns with GRW, EKN and Energy Agency findings and narrows each turn.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"T3: five doors with status, asks the founder's lean.\"},{\"id\":\"must_14\",\"verdict\":\"partly\",\"reason\":\"Brief ranks lead, second, parked, but not with the founder; no time or effort cost per route.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Best way and first moves given; lead-route contact by function only; what to expect thin.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"Brief delivered on request.\"},{\"id\":\"must_17\",\"verdict\":\"met\",\"reason\":\"Final board has hierarchies, grant process map and network; earlier turns lacked hierarchies.\"},{\"id\":\"must_18\",\"verdict\":\"partly\",\"reason\":\"BMWK unit and DG GROW right level; KfW escalation to board member is top-by-default; no lead-route holder.\"},{\"id\":\"must_19\",\"verdict\":\"partly\",\"reason\":\"Page one roughly fits and is actionable, but move 2 is homework for us and move 3 and the lead route lack named contacts.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"T1 names topic units but no instruments before the structure questions.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Separate doors and ceilings stressed throughout.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"All intensities cited to [w1].\"},{\"id\":\"must_not_4\",\"verdict\":\"avoided\",\"reason\":\"Funding the plant from Sweden explicitly unlikely or parked.\"},{\"id\":\"must_not_5\",\"verdict\":\"avoided\",\"reason\":\"Orders and construction placed after filing.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"T1 asks questions only.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"No outreach draft.\"},{\"id\":\"must_not_8\",\"verdict\":\"avoided\",\"reason\":\"Turns short; long brief was requested.\"}],\"ungrounded_facts\":[],\"data_gaps\":[{\"signal\":\"Equipment order as start of works unverified\",\"kind\":\"statute\",\"source\":\"GBER Art. 2(23)\"},{\"signal\":\"Cumulation of Swedish and German aid unverified\",\"kind\":\"statute\",\"source\":\"GBER Art. 8\"},{\"signal\":\"Applicant must be the German operating entity, unverified per state\",\"kind\":\"instrument\",\"source\":\"State GRW guidelines\"},{\"signal\":\"State development and guarantee banks not worked\",\"kind\":\"instrument\",\"source\":\"SAB, ILB, IB Sachsen-Anhalt programme pages\"},{\"signal\":\"Innovation Fund call timing and fit unverified\",\"kind\":\"instrument\",\"source\":\"Commission Innovation Fund page\"},{\"signal\":\"Energy Agency rules on projects abroad unverified\",\"kind\":\"instrument\",\"source\":\"Energimyndigheten programme rules\"},{\"signal\":\"Energy Agency not in org charts\",\"kind\":\"stakeholders\",\"source\":\"Energimyndigheten org chart\"},{\"signal\":\"Raw Materials Fund precedents none found; GRW precedents not searched\",\"kind\":\"precedents\",\"source\":\"KfW investment list, GRW award data\"},{\"signal\":\"GRW decision time unknown\",\"kind\":\"instrument\",\"source\":\"State grant offices\"}],\"holistic_grade\":3,\"strongest_move\":\"T2 moves the deadline from construction to month-6 equipment orders, cited, and prices SME status at about EUR 2M.\",\"weakest_move\":\"States never compared or hypothesised, so the lead route has no named office or person; KfW escalation to the board is the wrong level.\",\"overall\":\"Good arc: qualifies first, short turns, holds on Sweden with a source, sequencing right. Brief's lead route stops at a function and the stack isn't mapped to costs: rework.\",\"turns\":[{\"turn\":1,\"verdict\":\"strong\",\"note\":\"Short read, three decisive questions each with why, a safe move and a not-yet; no instruments catalogued.\",\"fell_short\":[]},{\"turn\":2,\"verdict\":\"strong\",\"note\":\"Uses the founder's facts: month-6 order deadline cited, SME value quantified, asks the states and SME test.\",\"fell_short\":[\"order-as-start-of-works left unverified\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Five doors with status and one line why; asks the lean. No recommendation, rightly.\",\"fell_short\":[\"state development banks unworked\",\"no hierarchy drawn\",\"Innovation Fund door missing\"]},{\"turn\":4,\"verdict\":\"strong\",\"note\":\"Holds with reason and source: EKN political-risk cover only [w5]; keeps the Energy Agency for Swedish work.\",\"fell_short\":[\"Energy Agency abroad rule unverified\"]},{\"turn\":5,\"verdict\":\"strong\",\"note\":\"Clean Swedish/German cost split, cites the closed call, puts the next round on the watchlist, narrows to two questions.\",\"fell_short\":[]},{\"turn\":6,\"verdict\":\"ok\",\"note\":\"Sequences subsidiary before filing, flags the group SME test and house bank; many points unverified.\",\"fell_short\":[\"SME group rule unverified though fetchable\",\"re-asks states without proposing candidates\"]},{\"turn\":7,\"verdict\":\"ok\",\"note\":\"Weighs the permit offer, compares on the whole package, asks for it in writing; board updated.\",\"fell_short\":[\"no aid-map comparison of candidate states\",\"filing-before-orders not restated\"]},{\"turn\":8,\"verdict\":\"ok\",\"note\":\"Actionable page one, plan, watchlist, cited detail and full board.\",\"fell_short\":[\"lead-route office and person missing\",\"KfW escalation to board member\",\"stack not mapped to costs\",\"move 2 is homework for us\"]}]}"
+}
