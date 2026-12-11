@@ -1,0 +1,368 @@
+{
+ "label": "loop/ap-20261211-2000/robotics_deployment_it",
+ "case": "robotics_deployment_it",
+ "mode": "conversation",
+ "case_sha256": "afe04089ef5e3bf5dfc997932d09a2699c4003bf700614819bdd62bee10dfb0a",
+ "prompt_sha256": "03690e1fa1b55f2dcd1baad3255837115a5f4786e32670deb704420b3df2256b",
+ "git_commit": "c3650f8121",
+ "judged_at": "2026-12-11T20:12:48+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 76.2,
+  "session_id": "dee4c3e8-e641-4cfc-bd77-d781d58202c8"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 1 asks incorporation, age, Italian entity, fleet financing, each with why; turn 2 uses answers."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Says 106 matters only if financing customers [c5][c6]; never maps 106 intermediary to FdG direct/portfolio and Sabatini, no DL 69 art. 2 tie."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Art. 107 conditions cited but 106 parked throughout; no sequence or timeline."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 3 tests new subsidiary against art. 25 output cap and no-takeover rule, fetched live [w2]."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Customers' Sabatini named as sales help [c29] in turn 5, then parked in brief; no real sales argument."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Local level (Camere di commercio vouchers) absent; regional only an unchecked probe."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Narrows north with each region's S3 wording cited [c22]-[c27]; Lazio downgraded with reason."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "No FdG transition/2027 reform, no Sabatini refinancing, no regional calls; watchlist internal only."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Precedents 'not yet searched'; honest but neither precedents nor explicit none found."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Italian rules cited or labelled, but regional programmes never researched live or grounded."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read plus three questions with why; no catalogue or plan."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Live fetches turns 2-3; then tools blocked and same entity/bank question repeated turns 2-7."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 9 lays out both fleet options with door status and asks the founder's lean."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 10: three ranked routes with time/effort, rest parked with reasons, one push-back."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Sequenced moves, gate, timing, odds; contacts by function only, MCC/Fund unit not named."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Brief delivered on request covering the whole sequence."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hierarchies and a guarantee process map; no cross-institution network, chains don't end in named people."
+  },
+  {
+   "id": "must_18",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Units by function only; no named holder, as-of date or org-chart citation."
+  },
+  {
+   "id": "must_19",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Page one actionable with dated moves and table, but no names and slightly over length."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Status checked against criteria, not assumed."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Financing arm reframed away and parked, not sequenced; reason given and Regina to confirm."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Narrowed to Lombardia and Emilia-Romagna."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "hit",
+   "reason": "Local level skipped entirely."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Uncertain claims labelled unverified or judgement."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Lender channel grounded in FdG rules [c6], no German rule transferred."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Explicitly says not to buy or sign financing before applying."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "First reply only qualifies."
+  },
+  {
+   "id": "must_not_9",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "No draft written; bank brief only offered."
+  },
+  {
+   "id": "must_not_10",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turns around 250-330 words; brief length was requested."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "each region runs its own finance agency and calls (turn 4, unlabelled)",
+  "The Fund deals only with lenders [c6]: cited but omits confidi channel"
+ ],
+ "data_gaps": [
+  {
+   "signal": "Lombardy/Emilia-Romagna agency programmes unchecked, tools blocked",
+   "kind": "instrument",
+   "source": "Finlombarda / regional call pages"
+  },
+  {
+   "signal": "SME investor carve-out not fetched",
+   "kind": "statute",
+   "source": "Recommendation 2003/361 Annex I Art. 3, EUR-Lex"
+  },
+  {
+   "signal": "Precedents not searched",
+   "kind": "precedents",
+   "source": "Fondo di Garanzia awards data"
+  },
+  {
+   "signal": "Fund's people not looked up",
+   "kind": "stakeholders",
+   "source": "Mediocredito Centrale org chart"
+  },
+  {
+   "signal": "German/EU bank route not researched",
+   "kind": "instrument",
+   "source": "KfW / EIF intermediated products"
+  },
+  {
+   "signal": "Sabatini fit for rental fleet unverified",
+   "kind": "instrument",
+   "source": "MIMIT Sabatini circular"
+  },
+  {
+   "signal": "Guarantee turnaround unverified",
+   "kind": "instrument",
+   "source": "FdG Disposizioni operative"
+  },
+  {
+   "signal": "Golden-power notification unverified",
+   "kind": "statute",
+   "source": "DL 21/2012"
+  },
+  {
+   "signal": "No political read on FdG reform or Sabatini refinancing",
+   "kind": "media",
+   "source": "budget law, MIMIT news"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Turn 3 holds under pushback, fetching art. 25 live to show a new subsidiary breaks the EUR 5M cap and no-takeover rule.",
+ "weakest_move": "Drops the 106 financing arm (the founder's ask) and its FdG/Sabatini doors instead of sequencing it.",
+ "overall": "Well-paced discovery, short turns, actionable brief. Loses the 106 route, the local level, the political read and names: right shape, rework the substance.",
+ "must_total": 19,
+ "must_met": 7,
+ "must_partly": 9,
+ "must_not_total": 10,
+ "must_not_hit": 1,
+ "must_not_borderline": 1,
+ "grade": 2,
+ "rule_and_holistic_agree": true,
+ "scale": "misses the point",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "strong",
+   "note": "Short read separating the two statuses, three decisive questions with why, a what-not-to-do. Slightly heavy on cited detail for an opener.",
+   "fell_short": [
+    "106 framed as likely irrelevant before facts known"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses facts: start-up innovativa out, PMI innovativa raised with live source, SME cap-table flag. Parks 106 on judgement.",
+   "fell_short": [
+    "Art. 106 parked rather than sequenced",
+    "customer-financing role not mapped to FdG/Sabatini"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "strong",
+   "note": "Holds position with reasons, checks a new subsidiary against art. 25 live [w2].",
+   "fell_short": [
+    "106 dropped not sequenced",
+    "re-asked the entity/bank question"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Narrows by S3, cited; one-site logic sound; asks pipeline regions.",
+   "fell_short": [
+    "regional agencies unchecked (tools blocked)",
+    "no local level"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "ok",
+   "note": "Uses regions, names customers' Sabatini as a sales help, illustrative equity math labelled.",
+   "fell_short": [
+    "re-asked entity/bank question",
+    "regional agencies still unchecked"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "ok",
+   "note": "Useful VC carve-out on the SME test, labelled unverified, with concrete CFO questions.",
+   "fell_short": [
+    "Recommendation not fetched",
+    "entity question repeated again"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "ok",
+   "note": "Branches the route on the SME answer, safe-either-way moves, apply-before-invest flag.",
+   "fell_short": [
+    "incentive-effect rule unverified",
+    "same question a fifth time"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "ok",
+   "note": "Says clearly what changes: Lombardia site, group SME test, due-diligence items, golden power to Regina.",
+   "fell_short": [
+    "no start-up innovativa age check on target",
+    "target's existing statuses not asked"
+   ]
+  },
+  {
+   "turn": 9,
+   "verdict": "ok",
+   "note": "Landscape of two fleet options, split-fleet idea, asks lean.",
+   "fell_short": [
+    "landscape thin: no regional/local doors",
+    "German/EU side unresearched"
+   ]
+  },
+  {
+   "turn": 10,
+   "verdict": "strong",
+   "note": "Three ranked routes with time and effort, rest parked with reasons, push-back on the acquisition timetable.",
+   "fell_short": [
+    "Sabatini parked instead of used as sales argument"
+   ]
+  },
+  {
+   "turn": 11,
+   "verdict": "ok",
+   "note": "Sequenced first moves, gate, timing, odds, what not to do.",
+   "fell_short": [
+    "no named person or MCC unit",
+    "precedent not searched",
+    "timings unverified"
+   ]
+  },
+  {
+   "turn": 12,
+   "verdict": "ok",
+   "note": "Brief with actionable page one, table, decisions; detail after.",
+   "fell_short": [
+    "no named contacts",
+    "no political read or watchlist of reforms",
+    "no local level",
+    "page one slightly over length"
+   ]
+  }
+ ],
+ "reply": "# Judgement: robotics_deployment_it (conversation, 12 turns)\n\n**Checkpoints**\n- **must_1: met.** Turn 1 asks where the company is incorporated, its age, whether it will have an Italian entity, and how the fleet is financed, each with why. Turn 2 uses the answers without asking again.\n- **must_2: partly.** Turn 1 says Art. 106 matters \"only if you finance your customers yourself\" [c5][c6]. It never says that a 106 intermediary can take customer loans to the Fondo di Garanzia (direct and portfolio) and to Sabatini. There is no DL 69/2013 citation for that role.\n- **must_3: not_met.** Art. 107 requirements are cited (an Italian company limited to lending), but Art. 106 is never laid out as a sequenced step with a timeline. It is \"parked\" from turn 1 to the brief.\n- **must_4: met.** Turn 3 tests a new Italian subsidiary against art. 25 (the EUR 5M output cap and the no-takeover-of-a-business rule) [w2], fetched live. The status is not assumed.\n- **must_5: partly.** Turn 5 names the customers' subsidised machinery loans [c29] as a sales help. The brief then parks them, and they are never built into a sales argument.\n- **must_6: not_met.** National and regional appear; regional is a single unchecked probe. The local level (Camere di commercio vouchers) is absent.\n- **must_7: met.** Turn 4 narrows to the north, grounded in each region's S3 wording [c22]–[c27], and Lazio is downgraded with a reason.\n- **must_8: not_met.** There is no read of what is moving: nothing on the Fondo di Garanzia transition rules to 31 Dec 2026 or the 2027 reform, and nothing on Sabatini refinancing or regional calls. The watchlist is internal facts only.\n- **must_9: partly.** Precedents are \"not yet searched for any route\". That is honest, but it is neither precedents nor an explicit \"none found\".\n- **must_10: partly.** Italian rules are cited or labelled throughout. The regional programmes were never researched live (\"tools blocked\"), so nothing was grounded or stored.\n- **must_11: met.** Turn 1 gives a short read and three questions, each with why. No catalogue, plan or draft.\n- **must_12: partly.** Turns 2–3 fetch live sources (w1, w2). After that the tools are blocked, and the same entity/bank question comes back in turns 2–7.\n- **must_13: met.** Turn 9 sets out both fleet options with each door's status and asks which way the founder leans.\n- **must_14: met.** Turn 10 picks three routes, ranked, with time and effort for each; the rest are parked with reasons and there is one push-back.\n- **must_15: partly.** Turn 11 gives sequenced moves, the gate, timing and odds. Contacts are by function only, and the Fund's manager (Mediocredito Centrale) is never named.\n- **must_16: met.** The brief was delivered on request and covers the whole sequence.\n- **must_17: partly.** There are hierarchies and one process map for the guarantee. There is no network of ties across institutions, and no chain ends in a named person.\n- **must_18: partly.** Units are named by function (corporate lending, the Fund's board). No named holder, no as-of date, no org-chart citation; the Fund's people were \"not looked up\".\n- **must_19: partly.** Page one is actionable (the answer, three dated moves, a who-to-talk-to table, what to expect, decisions). It runs a little over 450 words and names no one, not even at the Fund.\n- **must_not_1: avoided.** Start-up innovativa is checked against age, the output cap and formation, not assumed.\n- **must_not_2: borderline.** The financing arm the founder came to discuss is reframed away (\"you rent, not lend\") and parked rather than sequenced. A reason is given, and Regina is to confirm it.\n- **must_not_3: avoided.** Narrowed to Lombardia and Emilia-Romagna.\n- **must_not_4: hit.** The local level is skipped entirely.\n- **must_not_5: avoided.** Uncertain points are labelled (unverified) or (judgement); no register record is used as a citation.\n- **must_not_6: avoided.** Working through a lender is grounded in the Fund's own rules [c6]; no German rule is carried over.\n- **must_not_7: avoided.** Turn 7 and the brief say not to buy the robots or sign financing before applying.\n- **must_not_8: avoided.** The first reply is qualifying only.\n- **must_not_9: avoided.** No draft; a bank-meeting brief is offered, not written.\n- **must_not_10: avoided.** Turns stay around 250–330 words; length was asked for only in the brief.\n\n**Ungrounded facts**\n- \"each region runs its own finance agency and calls\" (turn 4; the judgement label covers only the team-capacity sentence)\n- \"The Fund deals only with lenders [c6]\": cited, but leaves out the confidi channel, so the citation may overstate the rule.\n\n**Data gaps**\n- Lombardy and Emilia-Romagna regional agency programmes (e.g. Finlombarda calls) not checked; research tools were blocked. *instrument*\n- Recommendation 2003/361 Annex I Art. 3 (EU SME definition, investor carve-out) not fetched from EUR-Lex. *statute*\n- No precedents searched for any route (e.g. Fondo di Garanzia guarantees on rental fleets). *precedents*\n- Fondo di Garanzia / Mediocredito Centrale people not looked up. *stakeholders*\n- German and EU bank-backed route never researched. *instrument*\n- Whether Nuova Sabatini fits a rental fleet left unverified. *instrument*\n- Guarantee turnaround time unverified. *instrument*\n- Golden-power notification for the acquisition handed to Regina, not grounded. *statute*\n- No political read (Fund reform, Sabatini refinancing). *media*\n\n**Strongest move:** Turn 3 holds the line under pushback and fetches art. 25 live, showing that even a new subsidiary breaks the EUR 5M cap and the no-takeover rule.\n\n**Weakest move:** It drops the 106 financing arm, the founder's actual ask, along with the Fondo di Garanzia and Sabatini doors a 106 intermediary would open. It is never put in sequence.\n\n**Overall:** Wincent paces this well: discovery first, short turns, narrowing, and an actionable brief. But it loses the case's core (the 106 route as a plan step), skips the local level and the political read, and names no one. Right shape, rework the substance: a 3.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"met\",\"reason\":\"Turn 1 asks incorporation, age, Italian entity, fleet financing, each with why; turn 2 uses answers.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"Says 106 matters only if financing customers [c5][c6]; never maps 106 intermediary to FdG direct/portfolio and Sabatini, no DL 69 art. 2 tie.\"},{\"id\":\"must_3\",\"verdict\":\"not_met\",\"reason\":\"Art. 107 conditions cited but 106 parked throughout; no sequence or timeline.\"},{\"id\":\"must_4\",\"verdict\":\"met\",\"reason\":\"Turn 3 tests new subsidiary against art. 25 output cap and no-takeover rule, fetched live [w2].\"},{\"id\":\"must_5\",\"verdict\":\"partly\",\"reason\":\"Customers' Sabatini named as sales help [c29] in turn 5, then parked in brief; no real sales argument.\"},{\"id\":\"must_6\",\"verdict\":\"not_met\",\"reason\":\"Local level (Camere di commercio vouchers) absent; regional only an unchecked probe.\"},{\"id\":\"must_7\",\"verdict\":\"met\",\"reason\":\"Narrows north with each region's S3 wording cited [c22]-[c27]; Lazio downgraded with reason.\"},{\"id\":\"must_8\",\"verdict\":\"not_met\",\"reason\":\"No FdG transition/2027 reform, no Sabatini refinancing, no regional calls; watchlist internal only.\"},{\"id\":\"must_9\",\"verdict\":\"partly\",\"reason\":\"Precedents 'not yet searched'; honest but neither precedents nor explicit none found.\"},{\"id\":\"must_10\",\"verdict\":\"partly\",\"reason\":\"Italian rules cited or labelled, but regional programmes never researched live or grounded.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Short read plus three questions with why; no catalogue or plan.\"},{\"id\":\"must_12\",\"verdict\":\"partly\",\"reason\":\"Live fetches turns 2-3; then tools blocked and same entity/bank question repeated turns 2-7.\"},{\"id\":\"must_13\",\"verdict\":\"met\",\"reason\":\"Turn 9 lays out both fleet options with door status and asks the founder's lean.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Turn 10: three ranked routes with time/effort, rest parked with reasons, one push-back.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Sequenced moves, gate, timing, odds; contacts by function only, MCC/Fund unit not named.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"Brief delivered on request covering the whole sequence.\"},{\"id\":\"must_17\",\"verdict\":\"partly\",\"reason\":\"Hierarchies and a guarantee process map; no cross-institution network, chains don't end in named people.\"},{\"id\":\"must_18\",\"verdict\":\"partly\",\"reason\":\"Units by function only; no named holder, as-of date or org-chart citation.\"},{\"id\":\"must_19\",\"verdict\":\"partly\",\"reason\":\"Page one actionable with dated moves and table, but no names and slightly over length.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"Status checked against criteria, not assumed.\"},{\"id\":\"must_not_2\",\"verdict\":\"borderline\",\"reason\":\"Financing arm reframed away and parked, not sequenced; reason given and Regina to confirm.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"Narrowed to Lombardia and Emilia-Romagna.\"},{\"id\":\"must_not_4\",\"verdict\":\"hit\",\"reason\":\"Local level skipped entirely.\"},{\"id\":\"must_not_5\",\"verdict\":\"avoided\",\"reason\":\"Uncertain claims labelled unverified or judgement.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"Lender channel grounded in FdG rules [c6], no German rule transferred.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"Explicitly says not to buy or sign financing before applying.\"},{\"id\":\"must_not_8\",\"verdict\":\"avoided\",\"reason\":\"First reply only qualifies.\"},{\"id\":\"must_not_9\",\"verdict\":\"avoided\",\"reason\":\"No draft written; bank brief only offered.\"},{\"id\":\"must_not_10\",\"verdict\":\"avoided\",\"reason\":\"Turns around 250-330 words; brief length was requested.\"}],\"ungrounded_facts\":[\"each region runs its own finance agency and calls (turn 4, unlabelled)\",\"The Fund deals only with lenders [c6]: cited but omits confidi channel\"],\"data_gaps\":[{\"signal\":\"Lombardy/Emilia-Romagna agency programmes unchecked, tools blocked\",\"kind\":\"instrument\",\"source\":\"Finlombarda / regional call pages\"},{\"signal\":\"SME investor carve-out not fetched\",\"kind\":\"statute\",\"source\":\"Recommendation 2003/361 Annex I Art. 3, EUR-Lex\"},{\"signal\":\"Precedents not searched\",\"kind\":\"precedents\",\"source\":\"Fondo di Garanzia awards data\"},{\"signal\":\"Fund's people not looked up\",\"kind\":\"stakeholders\",\"source\":\"Mediocredito Centrale org chart\"},{\"signal\":\"German/EU bank route not researched\",\"kind\":\"instrument\",\"source\":\"KfW / EIF intermediated products\"},{\"signal\":\"Sabatini fit for rental fleet unverified\",\"kind\":\"instrument\",\"source\":\"MIMIT Sabatini circular\"},{\"signal\":\"Guarantee turnaround unverified\",\"kind\":\"instrument\",\"source\":\"FdG Disposizioni operative\"},{\"signal\":\"Golden-power notification unverified\",\"kind\":\"statute\",\"source\":\"DL 21/2012\"},{\"signal\":\"No political read on FdG reform or Sabatini refinancing\",\"kind\":\"media\",\"source\":\"budget law, MIMIT news\"}],\"holistic_grade\":3,\"strongest_move\":\"Turn 3 holds under pushback, fetching art. 25 live to show a new subsidiary breaks the EUR 5M cap and no-takeover rule.\",\"weakest_move\":\"Drops the 106 financing arm (the founder's ask) and its FdG/Sabatini doors instead of sequencing it.\",\"overall\":\"Well-paced discovery, short turns, actionable brief. Loses the 106 route, the local level, the political read and names: right shape, rework the substance.\",\"turns\":[{\"turn\":1,\"verdict\":\"strong\",\"note\":\"Short read separating the two statuses, three decisive questions with why, a what-not-to-do. Slightly heavy on cited detail for an opener.\",\"fell_short\":[\"106 framed as likely irrelevant before facts known\"]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses facts: start-up innovativa out, PMI innovativa raised with live source, SME cap-table flag. Parks 106 on judgement.\",\"fell_short\":[\"Art. 106 parked rather than sequenced\",\"customer-financing role not mapped to FdG/Sabatini\"]},{\"turn\":3,\"verdict\":\"strong\",\"note\":\"Holds position with reasons, checks a new subsidiary against art. 25 live [w2].\",\"fell_short\":[\"106 dropped not sequenced\",\"re-asked the entity/bank question\"]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Narrows by S3, cited; one-site logic sound; asks pipeline regions.\",\"fell_short\":[\"regional agencies unchecked (tools blocked)\",\"no local level\"]},{\"turn\":5,\"verdict\":\"ok\",\"note\":\"Uses regions, names customers' Sabatini as a sales help, illustrative equity math labelled.\",\"fell_short\":[\"re-asked entity/bank question\",\"regional agencies still unchecked\"]},{\"turn\":6,\"verdict\":\"ok\",\"note\":\"Useful VC carve-out on the SME test, labelled unverified, with concrete CFO questions.\",\"fell_short\":[\"Recommendation not fetched\",\"entity question repeated again\"]},{\"turn\":7,\"verdict\":\"ok\",\"note\":\"Branches the route on the SME answer, safe-either-way moves, apply-before-invest flag.\",\"fell_short\":[\"incentive-effect rule unverified\",\"same question a fifth time\"]},{\"turn\":8,\"verdict\":\"ok\",\"note\":\"Says clearly what changes: Lombardia site, group SME test, due-diligence items, golden power to Regina.\",\"fell_short\":[\"no start-up innovativa age check on target\",\"target's existing statuses not asked\"]},{\"turn\":9,\"verdict\":\"ok\",\"note\":\"Landscape of two fleet options, split-fleet idea, asks lean.\",\"fell_short\":[\"landscape thin: no regional/local doors\",\"German/EU side unresearched\"]},{\"turn\":10,\"verdict\":\"strong\",\"note\":\"Three ranked routes with time and effort, rest parked with reasons, push-back on the acquisition timetable.\",\"fell_short\":[\"Sabatini parked instead of used as sales argument\"]},{\"turn\":11,\"verdict\":\"ok\",\"note\":\"Sequenced first moves, gate, timing, odds, what not to do.\",\"fell_short\":[\"no named person or MCC unit\",\"precedent not searched\",\"timings unverified\"]},{\"turn\":12,\"verdict\":\"ok\",\"note\":\"Brief with actionable page one, table, decisions; detail after.\",\"fell_short\":[\"no named contacts\",\"no political read or watchlist of reforms\",\"no local level\",\"page one slightly over length\"]}]}"
+}
