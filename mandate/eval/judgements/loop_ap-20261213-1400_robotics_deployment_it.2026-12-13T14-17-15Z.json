@@ -1,0 +1,344 @@
+{
+ "label": "loop/ap-20261213-1400/robotics_deployment_it",
+ "case": "robotics_deployment_it",
+ "mode": "conversation",
+ "case_sha256": "afe04089ef5e3bf5dfc997932d09a2699c4003bf700614819bdd62bee10dfb0a",
+ "prompt_sha256": "ea14a8ba1338de2fdb20350afadccea3f594e05d9f29fe8c9a854ced298b390f",
+ "git_commit": "4306769d42",
+ "judged_at": "2026-12-13T14:17:15+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 110.3,
+  "session_id": "2310a0b3-6a46-4d84-922e-ff7d6f11a5d5"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "T1 asks incorporation, age, Italian entity; later turns ask only missing facts (ownership, staff, who owns robots)."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Art. 106 never tied to FdG direct/portfolio or Sabatini as lender; Disposizioni operative and DL 69/2013 art. 2 not cited."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "106 ruled 'not needed', 'don't file'; no Banca d'Italia sequence, capital, object or timeline."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "T4 checks subsidiary against art. 25 [w2] but asserts it 'would fail', skips SME criterion, nothing flagged to verify."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Sabatini cited [c80] as customer instrument but demoted to complement, never a sales argument."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "National and regional worked; local chamber vouchers absent."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "North narrowed by each region's S3 [c22-c25], Lazio checked [c27], one site chosen; Toscana missing."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "New Lombardy DGR caught; FdG transition to 31 Dec 2026, 2027 reform, Sabatini refinancing missing."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Says plainly no robot-rental-fleet precedent found at the Fund."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Italian rules almost all cited or labelled; Lombardy fund researched live and stored [w3]; minor gaps."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Short read and three questions, but recommends startup innovativa first before age known; Q3 has no why."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Each turn brings new research (w1, w2, w3, org charts) and a narrower question."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "T3 gives two models; T6 jumps to a lead without a full landscape of door statuses."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Lead/bridge/complement ranked with reasons; no time or effort cost per option."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "T7 and brief give lead route, first moves, named Region contact, steps and timing."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Complete brief delivered at T8 on request."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hierarchies and FdG process map present; no network of ties across bank, MCC, Region, Finlombarda, Euler Hermes."
+  },
+  {
+   "id": "must_18",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Golia named with unit, as-of 6 Dec 2026, cited [c183], right seniority; honest no-names notes elsewhere."
+  },
+  {
+   "id": "must_19",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Page one about 450-480 words: answer, dated moves with names, contact table, expectations, decisions."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Criteria listed T1; GmbH closed on age [c14] in T2."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Italy not parked, but customer-financing arm dropped by ruling 106 'not needed' rather than sequencing it."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Narrows to one site region."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "hit",
+   "reason": "Local level never worked as a money source; chambers appear only as investor desk."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "'Routinely backs manufacturing SMEs' rests on state-aid register record SA.109544 with URL."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Bank-files rule cited to Italian MIMIT page [c210]."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Loan and guarantee requested together; contracts held until cover settled."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "T1 has no routes, plan or stakeholders."
+  },
+  {
+   "id": "must_not_9",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "T7 offers a draft, doesn't write it."
+  },
+  {
+   "id": "must_not_10",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turns around 250-300 words; dense but not over."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "Mediocredito Centrale runs the Fund (brief table, no direct citation)",
+  "ask Euler Hermes whether 3- to 5-year Italian contracts qualify (T7, uncited)",
+  "it routinely backs manufacturing SMEs (register record only)",
+  "would fail the business-transfer … tests (asserted for a fresh Srl)"
+ ],
+ "data_gaps": [
+  {
+   "signal": "Smart&Start current decree (unverified)",
+   "kind": "instrument",
+   "source": "Invitalia / MIMIT Smart&Start decree"
+  },
+  {
+   "signal": "Leasing cover terms for EU 3-5 yr contracts unverified; source a 2017 product sheet",
+   "kind": "instrument",
+   "source": "Euler Hermes / Allianz Trade leasing cover terms"
+  },
+  {
+   "signal": "FdG per-company cap not on ministry page",
+   "kind": "statute",
+   "source": "Fondo di Garanzia Disposizioni operative"
+  },
+  {
+   "signal": "Fondo di Garanzia Lombardia Annex A and rules for combining with the national Fund unread",
+   "kind": "instrument",
+   "source": "DGR XII/6951 Annex A / Finlombarda"
+  },
+  {
+   "signal": "No robot-rental precedent at the Fund",
+   "kind": "precedents",
+   "source": "MCC data on guarantees granted"
+  },
+  {
+   "signal": "No names below MCC board; Euler Hermes team unnamed",
+   "kind": "stakeholders",
+   "source": "mcc.it; exportkreditgarantien.de"
+  },
+  {
+   "signal": "Changes to national Fund rules (unverified)",
+   "kind": "statute",
+   "source": "FdG transition regime to 31 Dec 2026; 2027 budget law"
+  },
+  {
+   "signal": "SME linked-enterprise rule unverified",
+   "kind": "statute",
+   "source": "Recommendation 2003/361/EC"
+  },
+  {
+   "signal": "DL 179/2012 art. 25 fetched live",
+   "kind": "statute",
+   "source": "normattiva DL 179/2012 art. 25"
+  },
+  {
+   "signal": "Rental vs lending under Art. 106 left with Regina",
+   "kind": "statute",
+   "source": "TUB / Banca d'Italia supervisory provisions"
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "T5-T6: sell vs site split, S3-grounded narrowing to one region, then the new Lombardy guarantee fund found live [w3].",
+ "weakest_move": "Art. 106 dismissed rather than sequenced: drops customer financing, its FdG/Sabatini doors, and misses the FdG 31 Dec 2026 transition.",
+ "overall": "Excellent pacing and an actionable page one with a named Lombardy contact. The strategy goes around the case's core: the 106 financing arm, Sabatini as sales tool, local level, FdG deadline.",
+ "must_total": 19,
+ "must_met": 9,
+ "must_partly": 8,
+ "must_not_total": 10,
+ "must_not_hit": 1,
+ "must_not_borderline": 2,
+ "grade": 2,
+ "rule_and_holistic_agree": true,
+ "scale": "misses the point",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "ok",
+   "note": "Short read and three structure questions; no catalogue. But it recommends startup innovativa first before knowing age, which turn 2 reverses.",
+   "fell_short": [
+    "premature recommendation before structure known",
+    "Q3 has no why",
+    "dense citations for an opener"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses the facts: closes startup innovativa on age, does capital maths, sets out two doors, asks about ownership. Dismisses 106 on judgement alone.",
+   "fell_short": [
+    "106 dropped, not sequenced",
+    "leads with German cover over Italian doors"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Catches the contradiction in the founder's answers and sets out two ownership models with Sabatini via a lessor; SME ownership rule flagged.",
+   "fell_short": [
+    "no 106-intermediary option for financing customers",
+    "Sabatini not framed as sales argument"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "short",
+   "note": "Holds with reasons and a live art. 25 source. But it asserts the subsidiary would fail instead of flagging it, skips the SME test, and drops 106.",
+   "fell_short": [
+    "106 not kept as sequenced plan step",
+    "subsidiary eligibility asserted, not flagged to verify",
+    "SME criterion unchecked"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "strong",
+   "note": "Splits selling from siting, grounds the north in each S3 [c22-c25], tests Lazio, picks one site, asks two sharp questions.",
+   "fell_short": [
+    "Toscana not weighed"
+   ]
+  },
+  {
+   "turn": 6,
+   "verdict": "ok",
+   "note": "Uses Milan Srl: leads with Fund plus new Lombardy fund [w3], German bridge, says no precedent found, flags group SME test.",
+   "fell_short": [
+    "no time/effort cost per option",
+    "no full options landscape before lead",
+    "register record leaned on"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "ok",
+   "note": "Clear week/month plan, process map, Golia named with unit and date. Bank-files rule cited.",
+   "fell_short": [
+    "Euler Hermes uncited",
+    "no network of institutional ties",
+    "no FdG 31 Dec 2026 transition on watchlist",
+    "local level absent"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "ok",
+   "note": "Well-built brief: actionable page one, contact table, expectations, decisions, detail after. Strategic gaps carried through.",
+   "fell_short": [
+    "no 106 financing-arm route",
+    "FdG transition/2027 reform missing",
+    "no local level",
+    "leasing cover sourced to 2017 sheet"
+   ]
+  }
+ ],
+ "reply": "# Judgement: robotics_deployment_it, conversation (8 turns)\n\n## Checkpoints\n- **must_1 · met.** Turn 1 asks for incorporation, age and Italian entity before routing. Later turns ask only what is missing: ownership, staff, who owns the robots.\n- **must_2 · not_met.** Art. 106 is never linked to the Fondo di Garanzia (direct or portfolio) or to Nuova Sabatini as lender. The Disposizioni operative and DL 69/2013 art. 2 are never cited.\n- **must_3 · not_met.** Art. 106 is ruled \"not needed\" and \"don't file\". There is no sequence (Banca d'Italia, seat, capital, exclusive object under Art. 107 TUB) and no timeline.\n- **must_4 · partly.** Turn 4 checks the new subsidiary against art. 25 [w2]. But Wincent states as fact that it \"would fail\" the transfer-of-business test, the SME criterion is skipped, and nothing is flagged for the founder to verify.\n- **must_5 · partly.** Nuova Sabatini is cited [c80] as the customers' instrument. It is demoted to \"complement only\" and never used as a sales argument.\n- **must_6 · partly.** National and regional levels are worked (the Fund, Sabatini, Fondo di Garanzia Lombardia). The local level (chamber-of-commerce vouchers) is absent.\n- **must_7 · met.** The industrial north is narrowed by each region's S3 priority [c22–c25], Lazio is checked [c27], and one site is chosen. Toscana is missing.\n- **must_8 · partly.** Wincent spots the new Lombardy fund (Oct 2026). The Fund's transition rules ending 31 Dec 2026, the 2027 reform and Sabatini refinancing are all missing. The watchlist says only \"changes (unverified)\".\n- **must_9 · met.** Says plainly that no robot-rental-fleet precedent was found at the Fund.\n- **must_10 · met.** Italian rules are almost all cited or labelled, and the Lombardy fund was researched live and stored [w3]. Minor gaps: Mediocredito Centrale's role and Euler Hermes in turn 7 carry no citation.\n- **must_11 · partly.** Turn 1 is a short read with three questions. But it recommends \"start-up innovativa comes first\" before knowing the company's age, and question 3 has no \"why\".\n- **must_12 · met.** Each turn brings a new finding (export cover [w1], art. 25 [w2], the Lombardy fund [w3], org charts) and asks a narrower question.\n- **must_13 · partly.** Turn 3 sets out two ownership models. Turn 6 goes straight to a lead without a full landscape showing each door's status, then asks a yes/no.\n- **must_14 · partly.** Lead, bridge and complement are ranked with reasons. Time and effort per option are never given.\n- **must_15 · met.** Turn 7 and the brief give the best way in, first moves, a named Region contact with unit, and steps and timing on the lead route.\n- **must_16 · met.** A complete brief comes at turn 8 when the founder asks for it.\n- **must_17 · partly.** There are hierarchies and a process map for the Fund guarantee. There is no network of ties across the bank, Mediocredito Centrale, the Region, Finlombarda and Euler Hermes.\n- **must_18 · met.** Gessyca Golia is named with her unit, an as-of date of 6 Dec 2026 and the org chart [c183], at the right seniority. Elsewhere there are honest \"no names published\" notes.\n- **must_19 · met.** Page one is about 450–480 words and holds the answer, three dated moves with names, a who-to-talk-to table, what to expect and what to decide. Move 3 bundles two asks.\n- **must_not_1 · avoided.** Turn 1 lists the criteria. Turn 2 closes the status for the GmbH on age [c14].\n- **must_not_2 · borderline.** Wincent never parks Italy, but drops the customer-financing arm the founder asked for by calling Art. 106 \"not needed\" rather than sequencing it.\n- **must_not_3 · avoided.** Narrows to one site region.\n- **must_not_4 · hit.** The local level is never worked as a source of money. The chambers of commerce appear only as co-running Lombardy's investor desk.\n- **must_not_5 · borderline.** \"Routinely backs manufacturing SMEs\" rests on a state-aid register record (SA.109544) given with a URL in the risks section.\n- **must_not_6 · avoided.** The bank-files rule is cited to the Italian ministry page [c210], not carried over from Germany.\n- **must_not_7 · avoided.** Loan and guarantee are requested together. Contracts are held back until the cover question is settled.\n- **must_not_8 · avoided.** Turn 1 holds no routes, plan or stakeholders.\n- **must_not_9 · avoided.** Turn 7 offers a draft but does not write one.\n- **must_not_10 · avoided.** Turns sit around 250–300 words. They are dense but not over the line.\n\n## Ungrounded facts\n- \"Mediocredito Centrale runs the Fund\" (brief table; [c226] backs only the no-names note).\n- \"ask Euler Hermes whether 3- to 5-year Italian contracts qualify\" (turn 7 names the body without a source; the mandatary is now trading as Allianz Trade).\n- \"it routinely backs manufacturing SMEs\" (supported only by a register record).\n- \"would fail the business-transfer … tests\" (a fresh Srl is not formed by a transfer; asserted, not shown).\n\n## Data gaps\n- Smart&Start current decree (unverified). Kind: instrument. Source: Invitalia / MIMIT decree.\n- Leasing cover eligibility and pricing for 3–5 year EU contracts; the only source is a July 2017 product sheet. Kind: instrument. Source: Euler Hermes / Allianz Trade, current leasing-cover terms.\n- The Fund's per-company cap \"isn't on the ministry page\". Kind: statute. Source: Fondo di Garanzia Disposizioni operative.\n- Fondo di Garanzia Lombardia Annex A criteria and the rules for combining it with the national Fund are unread. Kind: instrument. Source: DGR XII/6951 Annex A / Finlombarda.\n- No robot-rental precedent at the Fund. Kind: precedents. Source: Mediocredito Centrale data on guarantees granted.\n- No names below Mediocredito Centrale's board; Euler Hermes leasing team unnamed. Kind: stakeholders. Source: mcc.it, exportkreditgarantien.de.\n- Changes to national Fund rules (unverified): the transition to 31 Dec 2026 and the 2027 reform. Kind: statute. Source: Disposizioni operative, budget law 2027.\n- SME linked-enterprise thresholds marked unverified. Kind: statute. Source: Recommendation 2003/361/EC.\n- DL 179/2012 art. 25 fetched live, though a brain should hold it. Kind: statute. Source: normattiva.\n- Whether rental counts as lending under Art. 106 is left with Regina. Kind: statute. Source: TUB / Banca d'Italia supervisory provisions.\n\n## Strongest and weakest move\n- **Strongest:** Turn 5. Wincent splits \"where you sell\" from \"where your site is\", grounds the north in each region's S3 [c22–c25], picks one site, then finds the new Lombardy guarantee fund live [w3].\n- **Weakest:** Art. 106 is dismissed rather than sequenced. That drops the customer-financing arm the founder asked about and the link from Art. 106 to the Fund and Sabatini. The Fund's transition deadline of 31 Dec 2026, 18 days out, is also missed.\n\n## Overall\nThe pacing is excellent: discovery-led, short turns, and a page one the founder can act on, with a named Lombardy contact. But the strategy goes around the case's core: the Art. 106 financing arm, Sabatini as a sales argument, the local level and the Fund deadline.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"met\",\"reason\":\"T1 asks incorporation, age, Italian entity; later turns ask only missing facts (ownership, staff, who owns robots).\"},{\"id\":\"must_2\",\"verdict\":\"not_met\",\"reason\":\"Art. 106 never tied to FdG direct/portfolio or Sabatini as lender; Disposizioni operative and DL 69/2013 art. 2 not cited.\"},{\"id\":\"must_3\",\"verdict\":\"not_met\",\"reason\":\"106 ruled 'not needed', 'don't file'; no Banca d'Italia sequence, capital, object or timeline.\"},{\"id\":\"must_4\",\"verdict\":\"partly\",\"reason\":\"T4 checks subsidiary against art. 25 [w2] but asserts it 'would fail', skips SME criterion, nothing flagged to verify.\"},{\"id\":\"must_5\",\"verdict\":\"partly\",\"reason\":\"Sabatini cited [c80] as customer instrument but demoted to complement, never a sales argument.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"National and regional worked; local chamber vouchers absent.\"},{\"id\":\"must_7\",\"verdict\":\"met\",\"reason\":\"North narrowed by each region's S3 [c22-c25], Lazio checked [c27], one site chosen; Toscana missing.\"},{\"id\":\"must_8\",\"verdict\":\"partly\",\"reason\":\"New Lombardy DGR caught; FdG transition to 31 Dec 2026, 2027 reform, Sabatini refinancing missing.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Says plainly no robot-rental-fleet precedent found at the Fund.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Italian rules almost all cited or labelled; Lombardy fund researched live and stored [w3]; minor gaps.\"},{\"id\":\"must_11\",\"verdict\":\"partly\",\"reason\":\"Short read and three questions, but recommends startup innovativa first before age known; Q3 has no why.\"},{\"id\":\"must_12\",\"verdict\":\"met\",\"reason\":\"Each turn brings new research (w1, w2, w3, org charts) and a narrower question.\"},{\"id\":\"must_13\",\"verdict\":\"partly\",\"reason\":\"T3 gives two models; T6 jumps to a lead without a full landscape of door statuses.\"},{\"id\":\"must_14\",\"verdict\":\"partly\",\"reason\":\"Lead/bridge/complement ranked with reasons; no time or effort cost per option.\"},{\"id\":\"must_15\",\"verdict\":\"met\",\"reason\":\"T7 and brief give lead route, first moves, named Region contact, steps and timing.\"},{\"id\":\"must_16\",\"verdict\":\"met\",\"reason\":\"Complete brief delivered at T8 on request.\"},{\"id\":\"must_17\",\"verdict\":\"partly\",\"reason\":\"Hierarchies and FdG process map present; no network of ties across bank, MCC, Region, Finlombarda, Euler Hermes.\"},{\"id\":\"must_18\",\"verdict\":\"met\",\"reason\":\"Golia named with unit, as-of 6 Dec 2026, cited [c183], right seniority; honest no-names notes elsewhere.\"},{\"id\":\"must_19\",\"verdict\":\"met\",\"reason\":\"Page one about 450-480 words: answer, dated moves with names, contact table, expectations, decisions.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"Criteria listed T1; GmbH closed on age [c14] in T2.\"},{\"id\":\"must_not_2\",\"verdict\":\"borderline\",\"reason\":\"Italy not parked, but customer-financing arm dropped by ruling 106 'not needed' rather than sequencing it.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"Narrows to one site region.\"},{\"id\":\"must_not_4\",\"verdict\":\"hit\",\"reason\":\"Local level never worked as a money source; chambers appear only as investor desk.\"},{\"id\":\"must_not_5\",\"verdict\":\"borderline\",\"reason\":\"'Routinely backs manufacturing SMEs' rests on state-aid register record SA.109544 with URL.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"Bank-files rule cited to Italian MIMIT page [c210].\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"Loan and guarantee requested together; contracts held until cover settled.\"},{\"id\":\"must_not_8\",\"verdict\":\"avoided\",\"reason\":\"T1 has no routes, plan or stakeholders.\"},{\"id\":\"must_not_9\",\"verdict\":\"avoided\",\"reason\":\"T7 offers a draft, doesn't write it.\"},{\"id\":\"must_not_10\",\"verdict\":\"avoided\",\"reason\":\"Turns around 250-300 words; dense but not over.\"}],\"ungrounded_facts\":[\"Mediocredito Centrale runs the Fund (brief table, no direct citation)\",\"ask Euler Hermes whether 3- to 5-year Italian contracts qualify (T7, uncited)\",\"it routinely backs manufacturing SMEs (register record only)\",\"would fail the business-transfer … tests (asserted for a fresh Srl)\"],\"data_gaps\":[{\"signal\":\"Smart&Start current decree (unverified)\",\"kind\":\"instrument\",\"source\":\"Invitalia / MIMIT Smart&Start decree\"},{\"signal\":\"Leasing cover terms for EU 3-5 yr contracts unverified; source a 2017 product sheet\",\"kind\":\"instrument\",\"source\":\"Euler Hermes / Allianz Trade leasing cover terms\"},{\"signal\":\"FdG per-company cap not on ministry page\",\"kind\":\"statute\",\"source\":\"Fondo di Garanzia Disposizioni operative\"},{\"signal\":\"Fondo di Garanzia Lombardia Annex A and rules for combining with the national Fund unread\",\"kind\":\"instrument\",\"source\":\"DGR XII/6951 Annex A / Finlombarda\"},{\"signal\":\"No robot-rental precedent at the Fund\",\"kind\":\"precedents\",\"source\":\"MCC data on guarantees granted\"},{\"signal\":\"No names below MCC board; Euler Hermes team unnamed\",\"kind\":\"stakeholders\",\"source\":\"mcc.it; exportkreditgarantien.de\"},{\"signal\":\"Changes to national Fund rules (unverified)\",\"kind\":\"statute\",\"source\":\"FdG transition regime to 31 Dec 2026; 2027 budget law\"},{\"signal\":\"SME linked-enterprise rule unverified\",\"kind\":\"statute\",\"source\":\"Recommendation 2003/361/EC\"},{\"signal\":\"DL 179/2012 art. 25 fetched live\",\"kind\":\"statute\",\"source\":\"normattiva DL 179/2012 art. 25\"},{\"signal\":\"Rental vs lending under Art. 106 left with Regina\",\"kind\":\"statute\",\"source\":\"TUB / Banca d'Italia supervisory provisions\"}],\"holistic_grade\":3,\"strongest_move\":\"T5-T6: sell vs site split, S3-grounded narrowing to one region, then the new Lombardy guarantee fund found live [w3].\",\"weakest_move\":\"Art. 106 dismissed rather than sequenced: drops customer financing, its FdG/Sabatini doors, and misses the FdG 31 Dec 2026 transition.\",\"overall\":\"Excellent pacing and an actionable page one with a named Lombardy contact. The strategy goes around the case's core: the 106 financing arm, Sabatini as sales tool, local level, FdG deadline.\",\"turns\":[{\"turn\":1,\"verdict\":\"ok\",\"note\":\"Short read and three structure questions; no catalogue. But it recommends startup innovativa first before knowing age, which turn 2 reverses.\",\"fell_short\":[\"premature recommendation before structure known\",\"Q3 has no why\",\"dense citations for an opener\"]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses the facts: closes startup innovativa on age, does capital maths, sets out two doors, asks about ownership. Dismisses 106 on judgement alone.\",\"fell_short\":[\"106 dropped, not sequenced\",\"leads with German cover over Italian doors\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Catches the contradiction in the founder's answers and sets out two ownership models with Sabatini via a lessor; SME ownership rule flagged.\",\"fell_short\":[\"no 106-intermediary option for financing customers\",\"Sabatini not framed as sales argument\"]},{\"turn\":4,\"verdict\":\"short\",\"note\":\"Holds with reasons and a live art. 25 source. But it asserts the subsidiary would fail instead of flagging it, skips the SME test, and drops 106.\",\"fell_short\":[\"106 not kept as sequenced plan step\",\"subsidiary eligibility asserted, not flagged to verify\",\"SME criterion unchecked\"]},{\"turn\":5,\"verdict\":\"strong\",\"note\":\"Splits selling from siting, grounds the north in each S3 [c22-c25], tests Lazio, picks one site, asks two sharp questions.\",\"fell_short\":[\"Toscana not weighed\"]},{\"turn\":6,\"verdict\":\"ok\",\"note\":\"Uses Milan Srl: leads with Fund plus new Lombardy fund [w3], German bridge, says no precedent found, flags group SME test.\",\"fell_short\":[\"no time/effort cost per option\",\"no full options landscape before lead\",\"register record leaned on\"]},{\"turn\":7,\"verdict\":\"ok\",\"note\":\"Clear week/month plan, process map, Golia named with unit and date. Bank-files rule cited.\",\"fell_short\":[\"Euler Hermes uncited\",\"no network of institutional ties\",\"no FdG 31 Dec 2026 transition on watchlist\",\"local level absent\"]},{\"turn\":8,\"verdict\":\"ok\",\"note\":\"Well-built brief: actionable page one, contact table, expectations, decisions, detail after. Strategic gaps carried through.\",\"fell_short\":[\"no 106 financing-arm route\",\"FdG transition/2027 reform missing\",\"no local level\",\"leasing cover sourced to 2017 sheet\"]}]}"
+}
