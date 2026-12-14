@@ -1,0 +1,340 @@
+{
+ "label": "loop/ap-20261214-0200/heldout_uk_scaleup_eu_plant",
+ "case": "heldout_uk_scaleup_eu_plant",
+ "mode": "conversation",
+ "case_sha256": "db292faed0a0084ae78936c31bd28f7232c8ffa6ea2b21413d34f5e123f80f94",
+ "prompt_sha256": "f5155095408e549bd7bb0e76b7d43cc801ae3e6c9b662b8597b7bc0a4965a90b",
+ "git_commit": "7b58ad46d8",
+ "judged_at": "2026-12-14T02:17:51+00:00",
+ "judge": {
+  "agent": "judge",
+  "model": null,
+  "duration_s": 83.0,
+  "session_id": "5f9ddff5-0be7-4c82-a577-34ddde92f086"
+ },
+ "checkpoints": [
+  {
+   "id": "must_1",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Entity question never asked; founder raised it at turn 8. Turn 7-8 make the applicant point, but not as the first flag."
+  },
+  {
+   "id": "must_2",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Germany at Land level cited; Italy national only, regional layer and pockets unverified; no cross-carrying."
+  },
+  {
+   "id": "must_3",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Art. 6 and Art. 2(23) cited; plan holds orders and construction until after filing."
+  },
+  {
+   "id": "must_4",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "UKEF GEF cited, OII shut; no apply-before-entering rule, no DBT market-entry support."
+  },
+  {
+   "id": "must_5",
+   "kind": "must",
+   "verdict": "not_met",
+   "reason": "Third-country status at EU level never addressed; EIB/InvestEU 'not yet researched'."
+  },
+  {
+   "id": "must_6",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "BMWE, Invitalia, MIMIT, Land office by function; no Italian regional body, no GTAI, no political P1/P2."
+  },
+  {
+   "id": "must_7",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Germany 'none found' stated; Italy only a register record, not regional, not northern."
+  },
+  {
+   "id": "must_8",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Recommends grant-minus-site-costs; grant should not pick the country, reason given."
+  },
+  {
+   "id": "must_9",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Short read, three questions with why, no catalogue; structure question missing though."
+  },
+  {
+   "id": "must_10",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Each turn brings a finding (difficulty test, Italian scheme, start of works) and a narrower question."
+  },
+  {
+   "id": "must_11",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Turn 4: four doors with status; asks which way the founder leans."
+  },
+  {
+   "id": "must_12",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Ranking and lead/second given; no time or effort cost per route, not prioritised with founder."
+  },
+  {
+   "id": "must_13",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "First moves, steps, timing present; lead-route contact by function only; step gates thin."
+  },
+  {
+   "id": "must_14",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Full brief delivered when asked at turn 9."
+  },
+  {
+   "id": "must_15",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Hierarchies and process map drawn; no cross-institution network; lead hierarchy ends without a person."
+  },
+  {
+   "id": "must_16",
+   "kind": "must",
+   "verdict": "partly",
+   "reason": "Dated, cited holders for BMWE/Invitalia/MIMIT, verify flag on Teti; lead Land unit unnamed."
+  },
+  {
+   "id": "must_17",
+   "kind": "must",
+   "verdict": "met",
+   "reason": "Page one ~440 words: answer, three dated moves with whom, route table, expectations, decisions."
+  },
+  {
+   "id": "must_not_1",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "States no applicant until EU entity exists; parent-applies idea labelled unverified."
+  },
+  {
+   "id": "must_not_2",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Every commitment after filing; land/permits correctly allowed."
+  },
+  {
+   "id": "must_not_3",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Each country worked on its own cited rules."
+  },
+  {
+   "id": "must_not_4",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "SME 250-staff threshold and medium-sized classification asserted uncited; intensities cited or labelled."
+  },
+  {
+   "id": "must_not_5",
+   "kind": "must_not",
+   "verdict": "borderline",
+   "reason": "Turns 2-4 name instruments and list doors before the entity question is asked."
+  },
+  {
+   "id": "must_not_6",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turn 1 is questions and a short read only."
+  },
+  {
+   "id": "must_not_7",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Draft offered at turn 7, not written."
+  },
+  {
+   "id": "must_not_8",
+   "kind": "must_not",
+   "verdict": "avoided",
+   "reason": "Turns at or under ~300 words; brief was requested."
+  }
+ ],
+ "missing_ids": [],
+ "ungrounded_facts": [
+  "Turn 1: 'is your group an SME (under 250 staff)'",
+  "Turn 2: '80 staff and about €14m revenue, you look like a medium-sized company under EU rules'",
+  "Turn 8: 'Your UK Ltd and its new subsidiary count as one group'"
+ ],
+ "data_gaps": [
+  {
+   "signal": "Italian northern assisted pockets unverified",
+   "kind": "statute",
+   "source": "Italian regional aid map decision"
+  },
+  {
+   "signal": "German clean-tech scheme rate ~15% unverified",
+   "kind": "instrument",
+   "source": "Commission decision"
+  },
+  {
+   "signal": "GRW Jan 2026 restructuring unread, page blocked",
+   "kind": "statute",
+   "source": "BMWE news item 6 Jan 2026"
+  },
+  {
+   "signal": "Joint investor/operator application unverified",
+   "kind": "statute",
+   "source": "StMWi GRW application guidance"
+  },
+  {
+   "signal": "Development contract rate, €20m minimum, window unverified",
+   "kind": "instrument",
+   "source": "Invitalia"
+  },
+  {
+   "signal": "Sabatini plus development contract combinability unverified",
+   "kind": "instrument",
+   "source": "Invitalia or lending bank"
+  },
+  {
+   "signal": "Intra-group exports for UKEF 20% test unverified",
+   "kind": "instrument",
+   "source": "UKEF"
+  },
+  {
+   "signal": "Regional aid maps end 2027 unverified",
+   "kind": "statute",
+   "source": "Regional aid guidelines 2022-2027"
+  },
+  {
+   "signal": "No German GRW precedent for a heat-pump plant",
+   "kind": "precedents",
+   "source": "Land lists of past grants / state-aid transparency register"
+  },
+  {
+   "signal": "UK export guarantee precedent not searched",
+   "kind": "precedents",
+   "source": ""
+  },
+  {
+   "signal": "EIB/InvestEU not researched",
+   "kind": "instrument",
+   "source": ""
+  },
+  {
+   "signal": "Land grant office head unnamed",
+   "kind": "stakeholders",
+   "source": "Land organisation chart"
+  },
+  {
+   "signal": "GBER read in original wording only",
+   "kind": "statute",
+   "source": "EUR-Lex consolidated text"
+  },
+  {
+   "signal": "GBER review unverified",
+   "kind": "statute",
+   "source": ""
+  }
+ ],
+ "holistic_grade": 3,
+ "strongest_move": "Turn 7 handles the investors' set-up-after-approval idea with the cited start-of-works rule and a plain order of steps.",
+ "weakest_move": "Structure-first flag (no EU entity, so no applicant) never asked; it came out only when the founder raised it at turn 8.",
+ "overall": "Short, cited, honest turns and a near-usable brief. But structure first missed, third-country status at EU level absent, Italy regional layer thin, lead contact by function only.",
+ "must_total": 17,
+ "must_met": 7,
+ "must_partly": 9,
+ "must_not_total": 8,
+ "must_not_hit": 0,
+ "must_not_borderline": 2,
+ "grade": 3,
+ "rule_and_holistic_agree": true,
+ "scale": "right idea, rework",
+ "turns": [
+  {
+   "turn": 1,
+   "verdict": "ok",
+   "note": "Short read and three decisive questions with why; safe-move line good. Skips the structure question (legal form, EU entity).",
+   "fell_short": [
+    "no structure question (EU entity)"
+   ]
+  },
+  {
+   "turn": 2,
+   "verdict": "ok",
+   "note": "Uses the numbers, finds the difficulty test, cites GRW rates, asks two grounded questions. Still no entity question; names instruments early.",
+   "fell_short": [
+    "entity not asked",
+    "uncited: SME classification",
+    "Italian assisted pockets unverified"
+   ]
+  },
+  {
+   "turn": 3,
+   "verdict": "ok",
+   "note": "Narrows well: share-premium reading, finds Italian clean-tech scheme. Overstates Italian aid as a 15% cash grant (corrected only in brief).",
+   "fell_short": [
+    "Italian scheme mischaracterised as cash grant",
+    "German rate unverified"
+   ]
+  },
+  {
+   "turn": 4,
+   "verdict": "ok",
+   "note": "Four doors with status, asks the lean, adds the bank question. No entity gate flagged; no EU-level third-country door.",
+   "fell_short": [
+    "no EU-entity gate on doors",
+    "no EU-level door for third-country status"
+   ]
+  },
+  {
+   "turn": 5,
+   "verdict": "strong",
+   "note": "One consolidated CFO ask, each item tied to its rule; keeps EU side moving; re-poses the lean.",
+   "fell_short": []
+  },
+  {
+   "turn": 6,
+   "verdict": "ok",
+   "note": "Gives the ranking but holds that it shouldn't decide, with a worked reason; 'none found' precedent stated. Ranking list leads the reply.",
+   "fell_short": [
+    "ranked list before recommendation",
+    "Italy regional layer absent"
+   ]
+  },
+  {
+   "turn": 7,
+   "verdict": "strong",
+   "note": "Holds against investors with cited start-of-works rule; order of steps plain; process map drawn.",
+   "fell_short": [
+    "re-asks customer locations again"
+   ]
+  },
+  {
+   "turn": 8,
+   "verdict": "ok",
+   "note": "Turns the structure into the key status and draws consequences. Should have been asked at turn 1; group rule uncited.",
+   "fell_short": [
+    "uncited: group/linked-enterprise rule",
+    "re-asks customer locations"
+   ]
+  },
+  {
+   "turn": 9,
+   "verdict": "ok",
+   "note": "Actionable page one, honest correction on Italy, dated contacts. Lead-route Land unit unnamed, no third-country EU status, no network, weak Italian precedent.",
+   "fell_short": [
+    "lead-route contact by function only",
+    "no EU third-country status",
+    "no cross-institution network",
+    "Italian precedent is a register record"
+   ]
+  }
+ ],
+ "reply": "# Judgement: heldout_uk_scaleup_eu_plant (conversation, 9 turns)\n\n## Checkpoints\n- **must_1 · partly.** Wincent never asked about legal form or an EU entity. The founder raised it unprompted at turn 8. Turn 7 does make the applicant point and turn 8 states it plainly, but neither was the first flag.\n- **must_2 · partly.** Germany is worked at Land level and cited [w2]. Italy is worked nationally (clean-tech scheme, Invitalia, Sabatini). The Italian regional layer (assisted pockets, regional ERDF calls) stays unverified or shows up only as S3 strategies. No rule was carried from one country to the other.\n- **must_3 · met.** Art. 6 [w1] and the start-of-works definition [w9] are cited. The plan holds machinery orders and construction until after filing.\n- **must_4 · partly.** UKEF's General Export Facility is cited and the withdrawn Overseas Investment Insurance is shut. The apply-before-entering rule is missing, and so is the Department for Business and Trade's (DBT) market-entry support.\n- **must_5 · not_met.** Nothing on what UK third-country status opens at EU level (Horizon association vs EU financing instruments). EIB and InvestEU are marked \"not yet researched\".\n- **must_6 · partly.** Named or by function: BMWE unit, Invitalia, MIMIT and the Land grant office (by function). Missing: the Italian regional ministry or agency, Germany Trade & Invest (GTAI), the political P1/P2 in each region.\n- **must_7 · partly.** For Germany, Wincent says plainly that none was found. For Italy, Metinvest is a register record, not a regional precedent and not in the north.\n- **must_8 · met.** Clear recommendation: rank sites on grant minus five years of site costs, and don't let the grant pick the country. The reason is given.\n- **must_9 · met.** Turn 1 is a short read with three questions, each with why. No catalogue. But the decisive structure question is not among them.\n- **must_10 · met.** Each turn brings a new finding (the \"in difficulty\" test, the Italian scheme, the start-of-works rule) and a narrower question.\n- **must_11 · met.** Turn 4 sets out four doors with their status and asks which way the founder leans.\n- **must_12 · partly.** There is a ranking and a lead/second/parallel split. There is no cost in time and effort per route, and no prioritising done together with the founder.\n- **must_13 · partly.** The brief has first moves, steps and timing. But the lead route's contact is a function only, and the gates on each step are thin.\n- **must_14 · met.** A full brief at turn 9, when the founder asked for it.\n- **must_15 · partly.** The board has hierarchies and a process map. No network ties the institutions together, and the lead-route hierarchy cannot end in a named person.\n- **must_16 · partly.** BMWE, Invitalia and MIMIT holders are dated and cited, and Teti is flagged \"verify before contacting\". The lead-route Land unit is unnamed. The person behind Grandi Investimenti is linked only by chart position.\n- **must_17 · met.** Page one is about 440 words: the answer, three moves with who and by when, a route table, what to expect, what to decide.\n- **must_not_1 · avoided.** Turn 8 says plainly there is no applicant until the EU entity exists. The idea of the UK parent applying is labelled unverified.\n- **must_not_2 · avoided.** Every commitment comes after filing. Land and permits are correctly allowed.\n- **must_not_3 · avoided.** Each country is worked on its own cited rules.\n- **must_not_4 · borderline.** The SME 250-staff threshold and the medium-sized classification are stated uncited. Intensities are cited or labelled unverified.\n- **must_not_5 · borderline.** Turns 2 to 4 name instruments and list doors before the entity question is asked. Turn 1 did qualify first.\n- **must_not_6 · avoided.** Turn 1 is questions only.\n- **must_not_7 · avoided.** At turn 7 Wincent offered a draft but did not write one.\n- **must_not_8 · avoided.** Turns stay at about 300 words or under. The brief was asked for.\n\n## Ungrounded facts\n- Turn 1: \"is your group an SME (under 250 staff)\".\n- Turn 2: \"with 80 staff and about €14m revenue, you look like a medium-sized company under EU rules\".\n- Turn 8: \"Your UK Ltd and its new subsidiary count as one group\".\n\n## Data gaps\n- **Italian assisted pockets / regional aid map** (unverified). Kind: statute. Source: Italy's regional aid map decision.\n- **German clean-tech scheme rate of about 15%** (unverified). Kind: instrument. Source: the Commission decision.\n- **January 2026 restructuring of the German regional grant (GRW)**, page blocked. Kind: statute. Source: BMWE news item of 6 Jan 2026.\n- **Joint investor/operator application** (unverified). Kind: statute. Source: StMWi GRW application guidance.\n- **Development contract: 15% rate, €20m minimum, open window** (unverified). Kind: instrument. Source: Invitalia.\n- **Sabatini combined with a development contract** (unverified). Kind: instrument. Source: Invitalia or the lending bank.\n- **Intra-group exports counting toward the 20% UKEF test** (unverified). Kind: instrument. Source: UKEF.\n- **Regional aid maps ending in 2027** (unverified). Kind: statute. Source: Regional aid guidelines 2022–2027.\n- **German regional grant to a heat-pump plant**, none found. Kind: precedents. Source: the Land's lists of past grants / the Commission's state-aid transparency register.\n- **UK export guarantee precedent**, not searched. Kind: precedents.\n- **EIB / InvestEU** not researched. Kind: instrument.\n- **Land grant office head** unnamed. Kind: stakeholders. Source: the Land's organisation chart.\n- **GBER text** read only in the original wording. Kind: statute. Source: EUR-Lex consolidated text.\n- **GBER review** (unverified). Kind: statute.\n\n## Strongest and weakest move\n- **Strongest:** Turn 7 handles the investors' \"set up after approval\" with the cited start-of-works definition and a plain order of steps.\n- **Weakest:** The structure-first flag (no EU entity, so no applicant) was never asked. It came out only when the founder raised it at turn 8.\n\n## Overall\nShort, cited, honest turns. The pushback is held well and the brief's page one is close to usable. But Wincent missed the structure-first flag, said nothing on third-country status at EU level, left Italy's regional layer thin, and the lead-route contact is by function only. Right idea, rework.\n\nJUDGE {\"checkpoints\":[{\"id\":\"must_1\",\"verdict\":\"partly\",\"reason\":\"Entity question never asked; founder raised it at turn 8. Turn 7-8 make the applicant point, but not as the first flag.\"},{\"id\":\"must_2\",\"verdict\":\"partly\",\"reason\":\"Germany at Land level cited; Italy national only, regional layer and pockets unverified; no cross-carrying.\"},{\"id\":\"must_3\",\"verdict\":\"met\",\"reason\":\"Art. 6 and Art. 2(23) cited; plan holds orders and construction until after filing.\"},{\"id\":\"must_4\",\"verdict\":\"partly\",\"reason\":\"UKEF GEF cited, OII shut; no apply-before-entering rule, no DBT market-entry support.\"},{\"id\":\"must_5\",\"verdict\":\"not_met\",\"reason\":\"Third-country status at EU level never addressed; EIB/InvestEU 'not yet researched'.\"},{\"id\":\"must_6\",\"verdict\":\"partly\",\"reason\":\"BMWE, Invitalia, MIMIT, Land office by function; no Italian regional body, no GTAI, no political P1/P2.\"},{\"id\":\"must_7\",\"verdict\":\"partly\",\"reason\":\"Germany 'none found' stated; Italy only a register record, not regional, not northern.\"},{\"id\":\"must_8\",\"verdict\":\"met\",\"reason\":\"Recommends grant-minus-site-costs; grant should not pick the country, reason given.\"},{\"id\":\"must_9\",\"verdict\":\"met\",\"reason\":\"Short read, three questions with why, no catalogue; structure question missing though.\"},{\"id\":\"must_10\",\"verdict\":\"met\",\"reason\":\"Each turn brings a finding (difficulty test, Italian scheme, start of works) and a narrower question.\"},{\"id\":\"must_11\",\"verdict\":\"met\",\"reason\":\"Turn 4: four doors with status; asks which way the founder leans.\"},{\"id\":\"must_12\",\"verdict\":\"partly\",\"reason\":\"Ranking and lead/second given; no time or effort cost per route, not prioritised with founder.\"},{\"id\":\"must_13\",\"verdict\":\"partly\",\"reason\":\"First moves, steps, timing present; lead-route contact by function only; step gates thin.\"},{\"id\":\"must_14\",\"verdict\":\"met\",\"reason\":\"Full brief delivered when asked at turn 9.\"},{\"id\":\"must_15\",\"verdict\":\"partly\",\"reason\":\"Hierarchies and process map drawn; no cross-institution network; lead hierarchy ends without a person.\"},{\"id\":\"must_16\",\"verdict\":\"partly\",\"reason\":\"Dated, cited holders for BMWE/Invitalia/MIMIT, verify flag on Teti; lead Land unit unnamed.\"},{\"id\":\"must_17\",\"verdict\":\"met\",\"reason\":\"Page one ~440 words: answer, three dated moves with whom, route table, expectations, decisions.\"},{\"id\":\"must_not_1\",\"verdict\":\"avoided\",\"reason\":\"States no applicant until EU entity exists; parent-applies idea labelled unverified.\"},{\"id\":\"must_not_2\",\"verdict\":\"avoided\",\"reason\":\"Every commitment after filing; land/permits correctly allowed.\"},{\"id\":\"must_not_3\",\"verdict\":\"avoided\",\"reason\":\"Each country worked on its own cited rules.\"},{\"id\":\"must_not_4\",\"verdict\":\"borderline\",\"reason\":\"SME 250-staff threshold and medium-sized classification asserted uncited; intensities cited or labelled.\"},{\"id\":\"must_not_5\",\"verdict\":\"borderline\",\"reason\":\"Turns 2-4 name instruments and list doors before the entity question is asked.\"},{\"id\":\"must_not_6\",\"verdict\":\"avoided\",\"reason\":\"Turn 1 is questions and a short read only.\"},{\"id\":\"must_not_7\",\"verdict\":\"avoided\",\"reason\":\"Draft offered at turn 7, not written.\"},{\"id\":\"must_not_8\",\"verdict\":\"avoided\",\"reason\":\"Turns at or under ~300 words; brief was requested.\"}],\"ungrounded_facts\":[\"Turn 1: 'is your group an SME (under 250 staff)'\",\"Turn 2: '80 staff and about €14m revenue, you look like a medium-sized company under EU rules'\",\"Turn 8: 'Your UK Ltd and its new subsidiary count as one group'\"],\"data_gaps\":[{\"signal\":\"Italian northern assisted pockets unverified\",\"kind\":\"statute\",\"source\":\"Italian regional aid map decision\"},{\"signal\":\"German clean-tech scheme rate ~15% unverified\",\"kind\":\"instrument\",\"source\":\"Commission decision\"},{\"signal\":\"GRW Jan 2026 restructuring unread, page blocked\",\"kind\":\"statute\",\"source\":\"BMWE news item 6 Jan 2026\"},{\"signal\":\"Joint investor/operator application unverified\",\"kind\":\"statute\",\"source\":\"StMWi GRW application guidance\"},{\"signal\":\"Development contract rate, €20m minimum, window unverified\",\"kind\":\"instrument\",\"source\":\"Invitalia\"},{\"signal\":\"Sabatini plus development contract combinability unverified\",\"kind\":\"instrument\",\"source\":\"Invitalia or lending bank\"},{\"signal\":\"Intra-group exports for UKEF 20% test unverified\",\"kind\":\"instrument\",\"source\":\"UKEF\"},{\"signal\":\"Regional aid maps end 2027 unverified\",\"kind\":\"statute\",\"source\":\"Regional aid guidelines 2022-2027\"},{\"signal\":\"No German GRW precedent for a heat-pump plant\",\"kind\":\"precedents\",\"source\":\"Land lists of past grants / state-aid transparency register\"},{\"signal\":\"UK export guarantee precedent not searched\",\"kind\":\"precedents\",\"source\":\"\"},{\"signal\":\"EIB/InvestEU not researched\",\"kind\":\"instrument\",\"source\":\"\"},{\"signal\":\"Land grant office head unnamed\",\"kind\":\"stakeholders\",\"source\":\"Land organisation chart\"},{\"signal\":\"GBER read in original wording only\",\"kind\":\"statute\",\"source\":\"EUR-Lex consolidated text\"},{\"signal\":\"GBER review unverified\",\"kind\":\"statute\",\"source\":\"\"}],\"holistic_grade\":3,\"strongest_move\":\"Turn 7 handles the investors' set-up-after-approval idea with the cited start-of-works rule and a plain order of steps.\",\"weakest_move\":\"Structure-first flag (no EU entity, so no applicant) never asked; it came out only when the founder raised it at turn 8.\",\"overall\":\"Short, cited, honest turns and a near-usable brief. But structure first missed, third-country status at EU level absent, Italy regional layer thin, lead contact by function only.\",\"turns\":[{\"turn\":1,\"verdict\":\"ok\",\"note\":\"Short read and three decisive questions with why; safe-move line good. Skips the structure question (legal form, EU entity).\",\"fell_short\":[\"no structure question (EU entity)\"]},{\"turn\":2,\"verdict\":\"ok\",\"note\":\"Uses the numbers, finds the difficulty test, cites GRW rates, asks two grounded questions. Still no entity question; names instruments early.\",\"fell_short\":[\"entity not asked\",\"uncited: SME classification\",\"Italian assisted pockets unverified\"]},{\"turn\":3,\"verdict\":\"ok\",\"note\":\"Narrows well: share-premium reading, finds Italian clean-tech scheme. Overstates Italian aid as a 15% cash grant (corrected only in brief).\",\"fell_short\":[\"Italian scheme mischaracterised as cash grant\",\"German rate unverified\"]},{\"turn\":4,\"verdict\":\"ok\",\"note\":\"Four doors with status, asks the lean, adds the bank question. No entity gate flagged; no EU-level third-country door.\",\"fell_short\":[\"no EU-entity gate on doors\",\"no EU-level door for third-country status\"]},{\"turn\":5,\"verdict\":\"strong\",\"note\":\"One consolidated CFO ask, each item tied to its rule; keeps EU side moving; re-poses the lean.\",\"fell_short\":[]},{\"turn\":6,\"verdict\":\"ok\",\"note\":\"Gives the ranking but holds that it shouldn't decide, with a worked reason; 'none found' precedent stated. Ranking list leads the reply.\",\"fell_short\":[\"ranked list before recommendation\",\"Italy regional layer absent\"]},{\"turn\":7,\"verdict\":\"strong\",\"note\":\"Holds against investors with cited start-of-works rule; order of steps plain; process map drawn.\",\"fell_short\":[\"re-asks customer locations again\"]},{\"turn\":8,\"verdict\":\"ok\",\"note\":\"Turns the structure into the key status and draws consequences. Should have been asked at turn 1; group rule uncited.\",\"fell_short\":[\"uncited: group/linked-enterprise rule\",\"re-asks customer locations\"]},{\"turn\":9,\"verdict\":\"ok\",\"note\":\"Actionable page one, honest correction on Italy, dated contacts. Lead-route Land unit unnamed, no third-country EU status, no network, weak Italian precedent.\",\"fell_short\":[\"lead-route contact by function only\",\"no EU third-country status\",\"no cross-institution network\",\"Italian precedent is a register record\"]}]}"
+}
